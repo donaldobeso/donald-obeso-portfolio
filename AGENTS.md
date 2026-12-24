@@ -76,19 +76,22 @@ These invariants govern all engineering work, reviews, and user-facing communica
 - Put project-local rules in `.agents/rules/`.
 
 ### Universal 4-Stage Verification Pipeline
-- **Stage 1 — Static Analysis (typecheck, lint, format):** `<configure during kickoff>`
-- **Stage 2 — Automated Tests (unit + integration):** `<configure during kickoff>`
-- **Stage 3 — Build & Security (production build, secret scan, CVE audit):** `<configure during kickoff>`
-- **Stage 4 — Live Behavioral Proof (API/CLI smoke or desktop + mobile UI check):** `<configure during kickoff>`
+*(Scripts will be wired during project scaffolding in the implementation plan.)*
+- **Stage 1 — Static Analysis (typecheck, lint, format):** `npm run typecheck && npm run lint` (`astro check && tsc --noEmit` + ESLint + Prettier check)
+- **Stage 2 — Automated Tests (unit + integration):** `npm test` (Vitest tests for GitHub `portfolio` topic sync, `null` description fallback, CMS+GitHub merging, optional-slot omission, `sanitizeUrl()`, and revalidate auth)
+- **Stage 3 — Build & Security (production build, secret scan, CVE audit):** `npm run build && npm audit --audit-level=high` + Gitleaks (`.github/workflows/secret-scan.yml`)
+- **Stage 4 — Live Behavioral Proof (API/CLI smoke or desktop + mobile UI check):** Playwright checks at desktop (`1440×900`) and mobile (`375×812`): zero horizontal overflow, zero console/network errors, `:focus-visible`, `prefers-reduced-motion`, walkthrough keyboard nav, plus Lighthouse and `axe` accessibility audit
 
 ### Project-Specific Verification Slot (Optional)
-- Add domain checks unique to this repository (for example: live DB/RLS assertions, hook/component audits, role-scoped E2E journeys, or performance budgets): `<none configured yet>`
+- Bundle & portability checks: zero Sanity Studio JS on public routes (`/`, `/projects`), zero `@sanity/client` imports outside `src/lib/content/`, `X-Robots-Tag: noindex, nofollow` on `/studio`, and live response headers (`CSP`, `HSTS`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`).
 
 ## Learned User Preferences
 <!-- Managed by continual-learning: max 12 plain bullets, no secrets or personal paths. -->
 - Use GitHub noreply email (`208366675+donaldobeso@users.noreply.github.com`) for commits in this repository.
 - Use plain wording like "initial setup" instead of jargon like "Day 0" in chat and docs.
 - Explain unfamiliar web and infrastructure acronyms (such as SSR, SSG, ISR, CSP, WCAG, CLS, LCP, CI/CD) and why trade-offs matter in plain English in chat.
+- Keep personal contact fields (email, LinkedIn, photo/avatar, resume PDF) as optional blank CMS slots that hide cleanly when empty rather than hardcoded placeholders.
+- Batch multiple-choice planning questions into one call instead of asking one by one.
 
 ## Learned Workspace Facts
 <!-- Managed by continual-learning: max 12 plain bullets, no secrets or personal paths. -->

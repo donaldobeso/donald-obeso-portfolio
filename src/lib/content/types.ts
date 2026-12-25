@@ -1,0 +1,76 @@
+export type SafeTextBlock =
+  | { type: 'paragraph'; text: string }
+  | { type: 'heading'; level: 2 | 3; text: string }
+  | { type: 'list'; items: string[] }
+  | { type: 'code'; language: string; code: string };
+
+export interface StackGroup {
+  order: number;
+  label: string;
+  rationale: string;
+  tools: string[];
+}
+
+export type ProjectStackGroup = Omit<StackGroup, 'order'>;
+
+export interface WalkthroughImage {
+  url: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface WalkthroughSnippet {
+  label: string;
+  command: string;
+  previewLines: string[];
+}
+
+export interface WalkthroughStep {
+  index: number;
+  label: string;
+  title: string;
+  caption: string;
+  highlights: string[];
+  images: WalkthroughImage[];
+  snippet: WalkthroughSnippet | null;
+}
+
+export interface SiteProfile {
+  name: string;
+  role: string;
+  location: string;
+  availability: string;
+  headline: string;
+  bio: string;
+  githubUrl: string;
+  email: string | null;
+  linkedinUrl: string | null;
+  avatarUrl: string | null;
+  resumeUrl: string | null;
+}
+
+export interface ProjectItem {
+  slug: string;
+  title: string;
+  summary: string;
+  category: 'live' | 'private-system' | 'open-source';
+  detailTier: 'walkthrough' | 'compact';
+  sourceVisibility: 'public' | 'showcase-only';
+  featured: boolean;
+  repoUrl: string | null;
+  liveUrl: string | null;
+  language: string | null;
+  updatedAt: string | null;
+  tags: string[];
+  stackGroups: ProjectStackGroup[];
+  walkthroughSteps: WalkthroughStep[];
+  caseStudyBlocks: SafeTextBlock[];
+}
+
+export interface PortfolioData {
+  profile: SiteProfile;
+  stackGroups: StackGroup[];
+  projects: ProjectItem[];
+  dataSource: 'sanity' | 'seed';
+}

@@ -1,0 +1,164 @@
+import { describe, expect, it } from 'vitest';
+import { getPortfolioData, sortProjects } from '@/lib/content';
+import { getSanityConfig } from '@/lib/content/sanity';
+import type { ProjectItem } from '@/lib/content/types';
+import { sanitizeBareEmail, sanitizeUrl } from '@/lib/security/sanitize';
+
+function makeProject(overrides: Partial<ProjectItem>): ProjectItem {
+  return {
+    slug: 'sample',
+    title: 'Sample',
+    summary: 'Sample summary',
+    category: 'open-source',
+    detailTier: 'compact',
+    sourceVisibility: 'public',
+    featured: false,
+    repoUrl: null,
+    liveUrl: null,
+    language: null,
+    updatedAt: null,
+    tags: [],
+    stackGroups: [],
+    walkthroughSteps: [],
+    caseStudyBlocks: [],
+    ...overrides,
+  };
+}
+
+describe('sanitizeUrl', () => {
+  it('allows https, mailto, and single-leading-slash relative paths', () => {
+    expect(sanitizeUrl('https://github.com/donaldobeso')).toBe(
+      'https://github.com/donaldobeso',
+    );
+    expect(sanitizeUrl('mailto:hi@example.com')).toBe('mailto:hi@example.com');
+    expect(sanitizeUrl('/projects/ignition-kit')).toBe(
+      '/projects/ignition-kit',
+    );
+  });
+
+  it('rejects empty values and unsafe or insecure schemes', () => {
+    for (const value of [
+      null,
+      undefined,
+      '',
+      '   ',
+      'javascript:alert(1)',
+      'data:text/html,<svg>',
+      'vbscript:msgbox(1)',
+      'http://insecure.example',
+      '//evil.example/path',
+    ]) {
+      expect(sanitizeUrl(value)).toBeNull();
+    }
+  });
+});
+
+describe('sanitizeBareEmail', () => {
+  it('strips accidental mailto prefix and returns bare email address', () => {
+    expect(sanitizeBareEmail('hi@example.com')).toBe('hi@example.com');
+    expect(sanitizeBareEmail('mailto:hi@example.com')).toBe('hi@example.com');
+    expect(sanitizeBareEmail('  not-an-email  ')).toBeNull();
+    expect(sanitizeBareEmail('javascript:alert(1)')).toBeNull();
+    expect(sanitizeBareEmail(null)).toBeNull();
+  });
+});
+
+describe('sortProjects', () => {
+  it('orders featured first, then updatedAt desc (nulls last), then title asc', () => {
+    const sorted = sortProjects([
+      makeProject({ slug: 'zeta', title: 'Zeta', updatedAt: '2026-05-01' }),
+      makeProject({ slug: 'alpha', title: 'Alpha', updatedAt: '2026-05-01' }),
+      makeProject({ slug: 'no-date', title: 'No Date', updatedAt: null }),
+      makeProject({ slug: 'newer', title: 'Newer', updatedAt: '2026-11-01' }),
+      makeProject({
+        slug: 'feat-b',
+        title: 'Featured B',
+        featured: true,
+        updatedAt: '2026-01-01',
+      }),
+      makeProject({
+        slug: 'feat-a',
+        title: 'Featured A',
+        featured: true,
+        updatedAt: '2026-12-01',
+      }),
+    ]);
+
+    expect(sorted.map((item) => item.slug)).toEqual([
+      'feat-a',
+      'feat-b',
+      'newer',
+      'alpha',
+      'zeta',
+      'no-date',
+    ]);
+  });
+});
+
+describe('getSanityConfig', () => {
+  it('fails fast naming PUBLIC_SANITY_PROJECT_ID without echoing values', () => {
+    expect(() => getSanityConfig({})).toThrow(/PUBLIC_SANITY_PROJECT_ID/);
+  });
+
+  it('returns default dataset and apiVersion when project id is set', () => {
+    expect(getSanityConfig({ PUBLIC_SANITY_PROJECT_ID: '415z4r4v' })).toEqual({
+      projectId: '415z4r4v',
+      dataset: 'production',
+      apiVersion: '2026-12-01',
+    });
+  });
+});
+
+describe('seed portfolio data', () => {
+  it('loads valid profile, 4 ordered skill groups, and all 4 initial projects', async () => {
+    const prev = process.env.SANITY_USE_SEED_FALLBACK;
+    process.env.SANITY_USE_SEED_FALLBACK = 'true';
+    try {
+      const data = await getPortfolioData();
+      expect(data.dataSource).toBe('seed');
+      expect(data.profile.email).toBeNull();
+      expect(data.profile.linkedinUrl).toBeNull();
+      expect(data.profile.avatarUrl).toBeNull();
+      expect(data.profile.resumeUrl).toBeNull();
+
+      expect(data.stackGroups).toHaveLength(4);
+      expect(data.stackGroups.map((group) => group.order)).toEqual([
+        1, 2, 3, 4,
+      ]);
+
+      const slugs = data.projects.map((project) => project.slug);
+      expect(new Set(slugs).size).toBe(4);
+      expect(slugs).toContain('ignition-kit');
+      expect(slugs).toContain('kleentech');
+      expect(slugs).toContain('studysync');
+      expect(slugs).toContain('pet-adoption-system-vb-net');
+      for (const slug of slugs) {
+        expect(slug).toMatch(/^[a-z0-9-]+$/);
+      }
+
+      const kleentech = data.projects.find((p) => p.slug === 'kleentech');
+      expect(kleentech?.sourceVisibility).toBe('showcase-only');
+      expect(kleentech?.walkthroughSteps).toHaveLength(5);
+      const imageCount =
+        kleentech?.walkthroughSteps.reduce(
+          (sum, step) => sum + step.images.length,
+          0,
+        ) ?? 0;
+      expect(imageCount).toBe(10);
+
+      const ignitionKit = data.projects.find((p) => p.slug === 'ignition-kit');
+      expect(ignitionKit?.walkthroughSteps).toHaveLength(6);
+
+      const studysync = data.projects.find((p) => p.slug === 'studysync');
+      expect(studysync?.detailTier).toBe('compact');
+      expect(studysync?.summary.toLowerCase()).not.toContain('null');
+      expect(studysync?.summary.length).toBeGreaterThan(10);
+    } finally {
+      if (prev === undefined) {
+        delete process.env.SANITY_USE_SEED_FALLBACK;
+      } else {
+        process.env.SANITY_USE_SEED_FALLBACK = prev;
+      }
+    }
+  });
+});

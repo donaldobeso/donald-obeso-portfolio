@@ -1,0 +1,32 @@
+[
+  {
+    "order": 1,
+    "label": "Languages",
+    "rationale": "Typed web and desktop fundamentals used across coursework, tooling, and shipped projects.",
+    "tools": ["TypeScript", "JavaScript", "C#", "VB.NET", "SQL", "HTML/CSS"]
+  },
+  {
+    "order": 2,
+    "label": "Frontend & UI",
+    "rationale": "Static-first HTML with selective interactive islands, accessible tokens, and lightweight motion.",
+    "tools": ["Astro", "React", "Tailwind CSS", "Motion"]
+  },
+  {
+    "order": 3,
+    "label": "Backend & Data",
+    "rationale": "Structured content modeling, HTTP APIs, and relational desktop application workflows.",
+    "tools": ["Node.js", "Sanity CMS", "REST APIs", "Windows Forms"]
+  },
+  {
+    "order": 4,
+    "label": "Tooling & Security",
+    "rationale": "Automated verification, secret scanning, and practical security hygiene built into every repo.",
+    "tools": [
+      "Git & GitHub Actions",
+      "Playwright",
+      "Vitest",
+      "Gitleaks",
+      "OWASP Basics"
+    ]
+  }
+]

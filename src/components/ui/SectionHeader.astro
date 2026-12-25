@@ -1,0 +1,43 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  tone?: 'light' | 'dark';
+}
+
+const { eyebrow, title, description, tone = 'light' } = Astro.props;
+const isDark = tone === 'dark';
+---
+
+<div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b pb-5 border-paper-300/80">
+  <div class="space-y-2 max-w-2xl">
+    <p
+      class={`font-mono text-xs font-medium uppercase tracking-[0.14em] ${
+        isDark ? 'text-amber-400' : 'text-amber-700'
+      }`}
+    >
+      {eyebrow}
+    </p>
+    <h2
+      class={`font-display text-2xl sm:text-3xl font-semibold tracking-tight leading-tight ${
+        isDark ? 'text-canvas-50' : 'text-paper-950'
+      }`}
+    >
+      {title}
+    </h2>
+    {description && (
+      <p
+        class={`text-sm sm:text-base leading-relaxed ${
+          isDark ? 'text-canvas-300' : 'text-paper-700'
+        }`}
+      >
+        {description}
+      </p>
+    )}
+  </div>
+
+  <div class="shrink-0">
+    <slot name="action" />
+  </div>
+</div>

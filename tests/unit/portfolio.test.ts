@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { getPortfolioData, sortProjects } from '@/lib/content';
 import { getSanityConfig } from '@/lib/content/sanity';
-import type { ProjectItem } from '@/lib/content/types';
+import type { ProjectItem, SiteProfile } from '@/lib/content/types';
 import { sanitizeBareEmail, sanitizeUrl } from '@/lib/security/sanitize';
+import {
+  getActiveContactLinks,
+  getSafeAvatarUrl,
+} from '@/lib/ui/profile-slots';
 
 function makeProject(overrides: Partial<ProjectItem>): ProjectItem {
   return {
@@ -21,6 +25,23 @@ function makeProject(overrides: Partial<ProjectItem>): ProjectItem {
     stackGroups: [],
     walkthroughSteps: [],
     caseStudyBlocks: [],
+    ...overrides,
+  };
+}
+
+function makeProfile(overrides: Partial<SiteProfile> = {}): SiteProfile {
+  return {
+    name: 'Donald Obeso',
+    role: 'Developer',
+    location: 'Cebu, Philippines',
+    availability: 'Open to roles',
+    headline: 'Headline',
+    bio: 'Bio',
+    githubUrl: 'https://github.com/donaldobeso',
+    email: null,
+    linkedinUrl: null,
+    avatarUrl: null,
+    resumeUrl: null,
     ...overrides,
   };
 }
@@ -160,5 +181,77 @@ describe('seed portfolio data', () => {
         process.env.SANITY_USE_SEED_FALLBACK = prev;
       }
     }
+  });
+});
+
+describe('profile optional slots', () => {
+  it('returns only GitHub and null avatar when all optional slots are null', () => {
+    const profile = makeProfile();
+    expect(getActiveContactLinks(profile)).toEqual([
+      {
+        kind: 'github',
+        label: 'GitHub',
+        href: 'https://github.com/donaldobeso',
+        external: true,
+      },
+    ]);
+    expect(getSafeAvatarUrl(profile)).toBeNull();
+  });
+
+  it('omits empty, whitespace, and unsafe optional slot values', () => {
+    const profile = makeProfile({
+      email: '   ',
+      linkedinUrl: 'javascript:alert(1)',
+      resumeUrl: '',
+      avatarUrl: 'data:image/svg+xml,<svg>',
+    });
+    expect(getActiveContactLinks(profile).map((link) => link.kind)).toEqual([
+      'github',
+    ]);
+    expect(getSafeAvatarUrl(profile)).toBeNull();
+  });
+
+  it('returns populated slots with a single mailto prefix', () => {
+    const bare = makeProfile({
+      email: 'hi@example.com',
+      linkedinUrl: 'https://linkedin.com/in/donaldobeso',
+      resumeUrl: 'https://cdn.sanity.io/files/demo/resume.pdf',
+      avatarUrl: 'https://cdn.sanity.io/images/demo/avatar.webp',
+    });
+    expect(getActiveContactLinks(bare)).toEqual([
+      {
+        kind: 'github',
+        label: 'GitHub',
+        href: 'https://github.com/donaldobeso',
+        external: true,
+      },
+      {
+        kind: 'email',
+        label: 'Email',
+        href: 'mailto:hi@example.com',
+        external: false,
+      },
+      {
+        kind: 'linkedin',
+        label: 'LinkedIn',
+        href: 'https://linkedin.com/in/donaldobeso',
+        external: true,
+      },
+      {
+        kind: 'resume',
+        label: 'Resume PDF',
+        href: 'https://cdn.sanity.io/files/demo/resume.pdf',
+        external: true,
+      },
+    ]);
+    expect(getSafeAvatarUrl(bare)).toBe(
+      'https://cdn.sanity.io/images/demo/avatar.webp',
+    );
+
+    const prefixed = makeProfile({ email: 'mailto:hi@example.com' });
+    expect(
+      getActiveContactLinks(prefixed).find((link) => link.kind === 'email')
+        ?.href,
+    ).toBe('mailto:hi@example.com');
   });
 });

@@ -1,0 +1,58 @@
+---
+import type { SiteProfile } from '@/lib/content/types';
+import { getActiveContactLinks } from '@/lib/ui/profile-slots';
+
+interface Props {
+  profile: SiteProfile;
+}
+
+const { profile } = Astro.props;
+const contactLinks = getActiveContactLinks(profile);
+const year = new Date().getFullYear();
+---
+
+<footer
+  id="contact"
+  class="paper-surface border-t border-paper-300 bg-paper-50 text-paper-950"
+>
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+    <div class="flex flex-col gap-8 border-b border-paper-300/80 pb-10 md:flex-row md:items-end md:justify-between">
+      <div class="space-y-2 max-w-lg">
+        <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-amber-700">
+          04 / Contact
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-paper-950">
+          Let's build something reliable.
+        </h2>
+        <p class="text-sm leading-relaxed text-paper-700">
+          {profile.role} based in {profile.location}. {profile.availability}.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        {contactLinks.map((link) => (
+          <a
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+            class="inline-flex items-center gap-2 rounded-lg border border-paper-300 bg-paper-100 px-4 py-2.5 text-sm font-medium text-paper-950 transition-colors duration-150 hover:border-paper-950 hover:bg-paper-950 hover:text-paper-50 active:scale-[0.98]"
+          >
+            <span>{link.label}</span>
+            {link.external && (
+              <span aria-hidden="true" class="font-mono text-xs">
+                ↗
+              </span>
+            )}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-2 font-mono text-xs text-paper-700 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © {year} {profile.name}
+      </p>
+      <p>CEBU, PH · UTC+8</p>
+    </div>
+  </div>
+</footer>

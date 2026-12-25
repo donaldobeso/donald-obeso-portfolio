@@ -1,0 +1,21 @@
+---
+interface Props {
+  tone?: 'neutral' | 'amber' | 'cyan' | 'dark';
+  class?: string;
+}
+
+const { tone = 'neutral', class: className = '' } = Astro.props;
+
+const toneClasses: Record<NonNullable<Props['tone']>, string> = {
+  neutral: 'border-paper-300 bg-paper-200/70 text-paper-900',
+  amber: 'border-amber-700/30 bg-amber-400/15 text-amber-700',
+  cyan: 'border-cyan-700/30 bg-cyan-400/15 text-cyan-700',
+  dark: 'border-canvas-700 bg-canvas-800/90 text-canvas-300',
+};
+---
+
+<span
+  class={`inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium leading-4 tracking-wide ${toneClasses[tone]} ${className}`}
+>
+  <slot />
+</span>

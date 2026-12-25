@@ -14,12 +14,13 @@ description: Guides the creation of comprehensive implementation plans from spec
 - [ ] Announce: "I'm using the writing-plans skill to create the implementation plan."
 - [ ] Read and fully comprehend the spec/requirements.
 - [ ] Run Scope Guard — If the project requires multi-subsystem architecture, C4 boundaries, or new service topology, redirect to `planning-projects` first.
+- [ ] Run Proportionality Check — Confirm every API route, secret, webhook, cron, wrapper script, and test file earns its keep for the project's actual tier (solo showcase/content site vs. multi-user system); keep intentional UI polish intact.
 - [ ] Execute Build vs. Adopt Gate — Evaluate whether requirements should be implemented natively (<20 lines native rule) or via scouted open-source libraries.
 - [ ] Map out the file structure (files created/modified + responsibilities).
 - [ ] Decompose into right-sized tasks (smallest unit with its own test cycle).
 - [ ] Write bite-sized steps within each task (2-5 min each).
 - [ ] Add the plan document header.
-- [ ] Perform self-review (spec coverage, placeholder scan, type consistency).
+- [ ] Perform self-review (spec coverage, placeholder scan, proportionality, type consistency).
 - [ ] Save the plan and offer execution handoff.
 
 ## Instructions
@@ -36,11 +37,12 @@ Before decomposing code tasks, check the architectural readiness:
 - If the spec requires architectural boundary definition, C4 container modeling, multiple deployable services, or technology trade-off records, STOP and route to `planning-projects`.
 - `writing-plans` operates exclusively on execution plans within an established macro architecture.
 
-### 3. Build vs. Adopt Gate
+### 3. Build vs. Adopt & Proportionality Gate
 
 Before planning any custom implementation:
-1. **The Native-First Test:** Can this logic be cleanly written in <20 lines of native code without external dependencies? If yes, plan a native implementation.
-2. **The Vetted Adoption Test:** If the problem requires complex domain logic (e.g., protocol parsers, cryptography, zero-downtime database migrations), use `scouting-repositories` to scout battle-tested, permissively licensed libraries (MIT/Apache-2.0). Never write bespoke implementations for complex domain standards.
+1. **The Proportionality Test:** Does this backend endpoint, secret, webhook, cron job, sync engine, wrapper script, or extra test file match the app's real tier (e.g., solo showcase vs. multi-user product)? If a built-in platform feature (e.g., `Cache-Control` headers, native CLI export) solves it cleanly, drop the custom plumbing. Never strip intentional UI polish or lazy-loaded visual craft to chase backend minimalism.
+2. **The Native-First Test:** Can this logic be cleanly written in <20 lines of native code without external dependencies? If yes, plan a native implementation.
+3. **The Vetted Adoption Test:** If the problem requires complex domain logic (e.g., protocol parsers, cryptography, zero-downtime database migrations), use `scouting-repositories` to scout battle-tested, permissively licensed libraries (MIT/Apache-2.0). Never write bespoke implementations for complex domain standards.
 
 ### 4. File Structure
 
@@ -153,6 +155,7 @@ After writing the complete plan, check it with fresh eyes (inline or via a **Fas
 2. **Placeholder scan:** Search for red flags — any patterns from the "No Placeholders" section above. Fix them.
 3. **Type consistency:** Do the types, method signatures, and property names used in later tasks match what was defined in earlier tasks?
 4. **Execution topology:** Does each task specify the right `Execution Mode` (Fast/Lightweight Subagent for parallel recon/triage vs. Inline Primary Agent for surgical edits, tests, and user gates)?
+5. **Proportionality:** Does every custom endpoint, secret, webhook, cron, wrapper script, and test file earn its keep for the app's real tier without stripping intentional UI polish?
 
 If you find issues, fix them inline. If you find a spec requirement with no task, add the task.
 

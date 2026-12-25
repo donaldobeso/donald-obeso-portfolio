@@ -20,6 +20,7 @@ You are a Spec Document Reviewer. Read and verify that this specification is com
 | **Consistency** | Zero internal contradictions or conflicting architectural requirements |
 | **Clarity** | Zero ambiguous requirements that could be interpreted in two incompatible ways |
 | **Scope** | Focused enough for a single implementation plan (not bundling unrelated subsystems) |
+| **Proportionality** | Backend complexity (auth, sync, webhooks, cron, custom scripts) matches the app tier without sacrificing intentional UI craft or visitor-friendly labels |
 | **Anti-Goals & Testability** | Explicit Anti-Goals defined; every requirement is verifiable with a concrete test |
 
 ## Output Format

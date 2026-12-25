@@ -55,6 +55,7 @@ These invariants govern all engineering work, reviews, and user-facing communica
 - **Flexible file size guide:** Target `~150–200` lines for executable code/scripts and `~150–250` lines for documentation/references as an advisory modularity guide. Never artificially fragment cohesive code or prose just to hit a line count.
 - **Pure functions and immutability** for calculations and data transforms (not required for UI state).
 - **KISS + YAGNI:** No speculative features or premature abstractions.
+- **Proportional complexity:** Match backend plumbing, auth, webhooks, CI, and test scaffolding to the real app tier (solo showcase/content site vs. multi-user system). Prefer built-in platform features (e.g., `Cache-Control`, native CLI export) over custom endpoints; never gut intentional UI polish or plain visitor-facing labels (e.g., `Search` over cryptic shortcuts) to trim scope.
 - **Rule of Three:** Extract duplication at the third occurrence; prefer light repetition over a wrong abstraction.
 - **Native-first dependency budget:** If functionality fits cleanly in `< 20` lines of native code, write it natively without adding an external dependency.
 - **Modern syntax and zero deprecations:** Target actively supported language standards and current SDKs; never introduce deprecated APIs, obsolete syntax, or legacy module patterns.
@@ -92,6 +93,10 @@ These invariants govern all engineering work, reviews, and user-facing communica
 - Explain unfamiliar web and infrastructure acronyms (such as SSR, SSG, ISR, CSP, WCAG, CLS, LCP, CI/CD) and why trade-offs matter in plain English in chat.
 - Keep personal contact fields (email, LinkedIn, photo/avatar, resume PDF) as optional blank CMS slots that hide cleanly when empty rather than hardcoded placeholders.
 - Batch multiple-choice planning questions into one call instead of asking one by one.
+- Match backend plumbing, auth, webhooks, scripts, and tests to app tier (solo showcase vs. multi-user product) without stripping intentional UI polish or lazy-loaded motion.
+- Use plain visitor-facing labels (such as "Search" instead of "⌘K") and avoid labeling individual project repos as "portfolio".
+- Accommodate future growth (projects, skills, experience, certificates) in the Sanity CMS data model instead of custom GitHub sync engines.
+- Recommend one clear default path instead of sprawling option menus, and handle tool-capable work directly rather than asking to switch chats or copy-paste.
 
 ## Learned Workspace Facts
 <!-- Managed by continual-learning: max 12 plain bullets, no secrets or personal paths. -->

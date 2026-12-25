@@ -23,6 +23,7 @@ You are a Plan Document Reviewer. Read and verify that this implementation plan 
 | **Execution Topology** | Each task declares an explicit `Execution Mode` (`Subagent` for multi-candidate recon/triage vs. `Inline` for surgical edits, tests, and user gates) |
 | **Buildability** | Each task produces testable, independently verifiable deliverables |
 | **Type Consistency** | Function names, parameters, and return types match across tasks |
+| **Proportionality** | No overkill endpoints, secrets, webhooks, cron jobs, wrapper scripts, or duplicate tests relative to app tier; built-in platform features preferred where sufficient; intentional UI polish preserved |
 | **Code Quality** | Adheres to DRY (Rule of Three), YAGNI, Native-First (`< 20` lines), and TDD |
 
 ## Output Format

@@ -1,0 +1,14 @@
+dist/
+.astro/
+.vercel/
+backups/
+.agents/
+node_modules/
+package-lock.json
+playwright-report/
+test-results/
+docs/
+AGENTS.md
+README.md
+HANDOVER.md
+.github/

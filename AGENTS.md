@@ -77,14 +77,13 @@ These invariants govern all engineering work, reviews, and user-facing communica
 - Put project-local rules in `.agents/rules/`.
 
 ### Universal 4-Stage Verification Pipeline
-*(Scripts will be wired during project scaffolding in the implementation plan.)*
-- **Stage 1 — Static Analysis (typecheck, lint, format):** `npm run typecheck && npm run lint` (`astro check && tsc --noEmit` + ESLint + Prettier check)
-- **Stage 2 — Automated Tests (unit + integration):** `npm test` (Vitest tests for GitHub `portfolio` topic sync, `null` description fallback, CMS+GitHub merging, optional-slot omission, `sanitizeUrl()`, and revalidate auth)
-- **Stage 3 — Build & Security (production build, secret scan, CVE audit):** `npm run build && npm audit --audit-level=high` + Gitleaks (`.github/workflows/secret-scan.yml`)
-- **Stage 4 — Live Behavioral Proof (API/CLI smoke or desktop + mobile UI check):** Playwright checks at desktop (`1440×900`) and mobile (`375×812`): zero horizontal overflow, zero console/network errors, `:focus-visible`, `prefers-reduced-motion`, walkthrough keyboard nav, plus Lighthouse and `axe` accessibility audit
+- **Stage 1 — Static Analysis (typecheck, lint, format):** `SANITY_USE_SEED_FALLBACK=true npm run typecheck && npm run lint` (`astro check && tsc --noEmit` + ESLint + Prettier check)
+- **Stage 2 — Automated Tests (unit):** `npm test` (Vitest `tests/unit/portfolio.test.ts`: `sanitizeUrl()`, `sortProjects()`, `getSanityConfig()`, seed integrity, optional-slot omission)
+- **Stage 3 — Build & Security (production build, secret scan, CVE audit):** `SANITY_USE_SEED_FALLBACK=true npm run build && npm audit --audit-level=high` + Gitleaks (`.github/workflows/secret-scan.yml`)
+- **Stage 4 — Live Behavioral Proof (desktop + mobile UI check):** `npm run test:e2e` (Playwright at `1440×900` and `375×812`: zero horizontal overflow, zero console/network errors, `:focus-visible`, `Search` navigation, `Ctrl+F` DOM copy, `prefers-reduced-motion`, walkthrough keyboard nav, `404` caching, and `axe` zero critical/serious violations)
 
 ### Project-Specific Verification Slot (Optional)
-- Bundle & portability checks: zero Sanity Studio JS on public routes (`/`, `/projects`), zero `@sanity/client` imports outside `src/lib/content/`, `X-Robots-Tag: noindex, nofollow` on `/studio`, and live response headers (`CSP`, `HSTS`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`).
+- Bundle & portability checks: zero Sanity Studio JS or unhashed inline `<script>` tags on public routes, zero `@sanity/client` imports outside `src/lib/content/sanity.ts`, `X-Robots-Tag: noindex, nofollow` + `no-store` on `/studio`, and live response headers (`CSP`, `HSTS`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cache-Control`).
 
 ## Learned User Preferences
 <!-- Managed by continual-learning: max 12 plain bullets, no secrets or personal paths. -->

@@ -32,3 +32,8 @@ build/
 __pycache__/
 target/
 coverage/
+.astro/
+.vercel/
+backups/
+playwright-report/
+test-results/

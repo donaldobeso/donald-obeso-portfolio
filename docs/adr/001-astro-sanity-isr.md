@@ -18,3 +18,9 @@ Build the site with **Astro (`>= 7.5.3`, `output: 'server'`)**, **TypeScript**, 
 ## Consequences
 - **Positive:** Zero custom auth or database maintenance; permanent `$0` free tier with no inactivity pause (10k docs, 100 GB asset CDN); fast mobile HTML/CSS pages with selective React islands; clean one-folder swap boundary if migrating later.
 - **Negative / Risks:** Content lives in Sanity's cloud rather than git until exported; `/studio` pulls React 19 + Studio JS strictly on the `/studio` route (isolated from public pages); Astro SSR adapter requires keeping `@astrojs/vercel` patched (`>= 12.0.3`).
+
+## Revision (2026-12-25)
+Simplified before implementation to match the portfolio's real goal and operational requirements:
+- **Removed:** GitHub auto-sync, `portfolio` topic tag, CMS+GitHub merge engine, `POST /api/revalidate`, Vercel ISR bypass tokens/webhooks/cron, `/api/preview/*` draft-preview cookie auth, Visual Editing overlays, and custom `scripts/export-content.mjs` wrapper (use Sanity's built-in `npx sanity dataset export` directly).
+- **Adopted instead:** Sanity Studio (`/studio`) as the single source of truth for profile, **Skills & Tech Stack**, and projects (4 initial + unlimited future additions), paired with standard edge `Cache-Control: public, max-age=0, s-maxage=300, stale-while-revalidate=86400` on public `< 400` responses (`private, no-store` on `/studio*`). Only 2 public env vars are needed on Vercel.
+

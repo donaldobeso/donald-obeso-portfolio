@@ -64,7 +64,9 @@ async function assertNoOverflowOrClippedFrames(page: Page, route: string) {
       );
     }
 
-    const frames = document.querySelectorAll('.blueprint-frame');
+    const frames = document.querySelectorAll(
+      '.blueprint-frame, .drafting-ledger, .drafting-card',
+    );
     for (const frame of frames) {
       const frameRect = frame.getBoundingClientRect();
       if (frameRect.right > window.innerWidth + 2) {

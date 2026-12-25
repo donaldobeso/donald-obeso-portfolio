@@ -6,9 +6,16 @@ interface Props {
   project: ProjectItem;
   indexLabel?: string;
   variant?: 'dark' | 'light' | 'compact';
+  surface?: 'dark' | 'paper';
 }
 
-const { project, indexLabel, variant = 'dark' } = Astro.props;
+const {
+  project,
+  indexLabel,
+  variant = 'light',
+  surface = 'paper',
+} = Astro.props;
+const isPaper = surface === 'paper';
 const isCompact = variant === 'compact';
 const isShowcaseOnly = project.sourceVisibility === 'showcase-only';
 const leadImage = !isCompact
@@ -21,12 +28,20 @@ const actionLabel =
 
 <a
   href={`/projects/${project.slug}`}
-  class="blueprint-frame group relative flex flex-col justify-between overflow-hidden rounded-xl transition-all duration-200 ease-out hover:border-amber-400/50 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2"
+  class={`group relative flex flex-col justify-between overflow-hidden rounded-xl transition-all duration-200 ease-out active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 ${
+    isPaper
+      ? 'drafting-card hover:border-paper-950'
+      : 'blueprint-frame hover:border-amber-400/50'
+  }`}
 >
   <slot name="accent" />
 
   {leadImage && (
-    <div class="aspect-video w-full overflow-hidden border-b border-canvas-800 bg-canvas-950">
+    <div
+      class={`aspect-video w-full overflow-hidden border-b bg-canvas-950 ${
+        isPaper ? 'border-paper-950/20' : 'border-canvas-800'
+      }`}
+    >
       <img
         src={leadImage.url}
         alt={leadImage.alt}
@@ -42,46 +57,70 @@ const actionLabel =
     <div class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 font-mono text-xs">
-          {indexLabel && <span class="text-amber-400">{indexLabel}</span>}
+          {indexLabel && (
+            <span class={isPaper ? 'text-amber-700' : 'text-amber-400'}>
+              {indexLabel}
+            </span>
+          )}
           {project.language && (
-            <span class="text-canvas-300">{project.language}</span>
+            <span class={isPaper ? 'text-paper-700' : 'text-canvas-300'}>
+              {project.language}
+            </span>
           )}
         </div>
 
         {isShowcaseOnly ? (
-          <Badge tone="amber">Public Showcase · Core Source Private</Badge>
+          <Badge tone={isPaper ? 'paper-amber' : 'amber'}>
+            Public Showcase · Core Source Private
+          </Badge>
         ) : project.detailTier === 'walkthrough' ? (
-          <Badge tone="cyan">Guided Walkthrough</Badge>
+          <Badge tone={isPaper ? 'paper-cyan' : 'cyan'}>
+            Guided Walkthrough
+          </Badge>
         ) : (
-          <Badge tone="dark">Open Source</Badge>
+          <Badge tone={isPaper ? 'paper-neutral' : 'dark'}>Open Source</Badge>
         )}
       </div>
 
       <div class="space-y-2">
         <h3
-          class={`font-display font-semibold tracking-tight text-canvas-50 ${
+          class={`font-display font-semibold tracking-tight ${
             isCompact ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'
-          }`}
+          } ${isPaper ? 'text-paper-950' : 'text-canvas-50'}`}
         >
           {project.title}
         </h3>
-        <p class="text-sm leading-relaxed text-canvas-300">{project.summary}</p>
+        <p
+          class={`text-sm leading-relaxed ${
+            isPaper ? 'text-paper-700' : 'text-canvas-300'
+          }`}
+        >
+          {project.summary}
+        </p>
       </div>
 
       {!isCompact && project.tags.length > 0 && (
         <div class="flex flex-wrap gap-1.5 pt-1">
           {project.tags.slice(0, 4).map((tag) => (
-            <Badge tone="neutral">{tag}</Badge>
+            <Badge tone={isPaper ? 'paper-neutral' : 'neutral'}>{tag}</Badge>
           ))}
         </div>
       )}
     </div>
 
-    <div class="mt-6 flex items-center justify-between border-t border-canvas-800 pt-4 font-mono text-xs font-medium text-canvas-50">
+    <div
+      class={`mt-6 flex items-center justify-between border-t pt-4 font-mono text-xs font-medium ${
+        isPaper
+          ? 'border-paper-900/15 text-paper-950'
+          : 'border-canvas-800 text-canvas-50'
+      }`}
+    >
       <span>{actionLabel}</span>
       <span
         aria-hidden="true"
-        class="inline-flex text-amber-400 transition-transform duration-150 ease-out group-hover:translate-x-1"
+        class={`inline-flex transition-transform duration-150 ease-out group-hover:translate-x-1 ${
+          isPaper ? 'text-amber-700' : 'text-amber-400'
+        }`}
       >
         →
       </span>

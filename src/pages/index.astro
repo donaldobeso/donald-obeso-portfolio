@@ -196,18 +196,27 @@ function getMiniRolePreviews(
     </div>
   </section>
 
-  <div class="workbench-surface text-canvas-50">
+  <div class="drafting-surface">
+    <div class="border-b border-paper-900/15 bg-paper-200/50">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-paper-700 sm:px-6">
+        <span>SHEET 01 // PORTFOLIO SPECIFICATION</span>
+        <span>CEBU 10.3157° N · 123.8854° E</span>
+        <span>{projects.length} SHIPPED SYSTEMS</span>
+      </div>
+    </div>
+
     <section
       id="work"
       class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20"
     >
       <SectionHeader
+        tone="light"
         eyebrow="01 / Featured Work"
         title="Selected Case Studies"
-        description="Real screenshots, interactive profile indexes, and architecture choices behind shipped systems."
+        description="Dark framed screenshots, interactive profile indexes, and real engineering decisions set against an architectural drafting sheet."
       />
 
-      <div class="mt-10 space-y-8">
+      <div class="mt-10 space-y-14">
         {featuredProjects.map((project, idx) => {
           const isReverse = idx % 2 === 1;
           const isShowcaseOnly = project.sourceVisibility === 'showcase-only';
@@ -226,8 +235,10 @@ function getMiniRolePreviews(
             project.walkthroughSteps[0]?.snippet?.command ?? null;
 
           return (
-            <article class="blueprint-frame overflow-hidden rounded-xl p-5 sm:p-7">
-              <div class="grid grid-cols-1 items-center gap-7 lg:grid-cols-12">
+            <article
+              class={idx > 0 ? 'border-t border-paper-900/20 pt-12' : ''}
+            >
+              <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
                 <div
                   class={`min-w-0 lg:col-span-7 ${
                     isReverse ? 'lg:order-2' : ''
@@ -235,8 +246,8 @@ function getMiniRolePreviews(
                 >
                   {leadImage ? (
                     <div class="space-y-3">
-                      <div class="overflow-hidden rounded-lg border border-canvas-700 bg-canvas-950 shadow-xl">
-                        <div class="flex items-center justify-between gap-2 border-b border-canvas-800 bg-canvas-900/90 px-3.5 py-2">
+                      <div class="blueprint-frame overflow-hidden rounded-xl bg-canvas-950 shadow-[0_22px_50px_-16px_rgba(17,19,26,0.34)]">
+                        <div class="flex items-center justify-between gap-2 border-b border-canvas-800 bg-canvas-900/95 px-3.5 py-2.5">
                           <div class="flex min-w-0 items-center gap-2">
                             <span
                               aria-hidden="true"
@@ -273,7 +284,7 @@ function getMiniRolePreviews(
                           {miniPreviews.map((mini) => (
                             <a
                               href={`/projects/${project.slug}`}
-                              class="group overflow-hidden rounded-md border border-canvas-800 bg-canvas-950 transition-colors hover:border-amber-400/60"
+                              class="group overflow-hidden rounded-lg border border-canvas-800 bg-canvas-950 shadow-md transition-colors hover:border-amber-400"
                             >
                               <div class="aspect-video overflow-hidden">
                                 <img
@@ -294,7 +305,7 @@ function getMiniRolePreviews(
                       )}
                     </div>
                   ) : (
-                    <div class="overflow-hidden rounded-lg border border-canvas-700 bg-canvas-950 p-4 sm:p-5">
+                    <div class="blueprint-frame overflow-hidden rounded-xl bg-canvas-950 p-5 text-canvas-50 shadow-[0_22px_50px_-16px_rgba(17,19,26,0.34)] sm:p-6">
                       <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-canvas-800 pb-3">
                         <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-cyan-400">
                           profiles.json · {project.walkthroughSteps.length}{' '}
@@ -307,7 +318,7 @@ function getMiniRolePreviews(
 
                       <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {project.walkthroughSteps.map((step) => (
-                          <div class="min-w-0 rounded-md border border-canvas-800 bg-canvas-900/75 px-3 py-2">
+                          <div class="min-w-0 rounded-md border border-canvas-800 bg-canvas-900/80 px-3 py-2">
                             <p class="font-mono text-[11px] font-medium text-amber-400">
                               {step.label}
                             </p>
@@ -321,7 +332,7 @@ function getMiniRolePreviews(
                       {primaryCommand && (
                         <div
                           tabindex="0"
-                          class="mt-3 overflow-x-auto rounded-md border border-canvas-800 bg-canvas-900/90 px-3.5 py-2.5 font-mono text-xs text-cyan-400"
+                          class="mt-3 overflow-x-auto rounded-md border border-canvas-800 bg-canvas-900/95 px-3.5 py-2.5 font-mono text-xs text-cyan-400"
                         >
                           <code class="whitespace-nowrap">
                             {primaryCommand}
@@ -338,33 +349,33 @@ function getMiniRolePreviews(
                   }`}
                 >
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-mono text-xs font-medium text-amber-400">
+                    <span class="font-mono text-xs font-semibold tracking-wider text-amber-700">
                       {indexText} /{' '}
-                      {isShowcaseOnly ? 'Private System' : 'Open Source'}
+                      {isShowcaseOnly ? 'PRIVATE SYSTEM' : 'OPEN SOURCE'}
                     </span>
                     {isShowcaseOnly ? (
-                      <Badge tone="amber">
+                      <Badge tone="paper-amber">
                         Public Showcase · Core Source Private
                       </Badge>
                     ) : (
-                      <Badge tone="cyan">MIT · Zero Dependencies</Badge>
+                      <Badge tone="paper-cyan">MIT · Zero Dependencies</Badge>
                     )}
                   </div>
 
                   <div class="space-y-2.5">
-                    <h3 class="font-display text-2xl font-semibold leading-tight tracking-tight text-canvas-50 sm:text-3xl">
+                    <h3 class="font-display text-2xl font-semibold leading-tight tracking-tight text-paper-950 sm:text-3xl">
                       {project.title}
                     </h3>
-                    <p class="text-sm leading-relaxed text-canvas-300 sm:text-base">
+                    <p class="text-sm leading-relaxed text-paper-700 sm:text-base">
                       {project.summary}
                     </p>
                   </div>
 
                   {project.stackGroups.length > 0 && (
-                    <ul class="space-y-2 border-l border-canvas-700 pl-4 text-sm text-canvas-300">
+                    <ul class="space-y-2 border-l-2 border-paper-950 pl-4 text-sm text-paper-700">
                       {project.stackGroups.slice(0, 3).map((group) => (
                         <li class="leading-snug">
-                          <span class="font-medium text-canvas-50">
+                          <span class="font-semibold text-paper-950">
                             {group.label}:
                           </span>{' '}
                           {group.rationale}
@@ -376,7 +387,7 @@ function getMiniRolePreviews(
                   {project.tags.length > 0 && (
                     <div class="flex flex-wrap gap-1.5">
                       {project.tags.slice(0, 5).map((tag) => (
-                        <Badge tone="neutral">{tag}</Badge>
+                        <Badge tone="paper-neutral">{tag}</Badge>
                       ))}
                     </div>
                   )}
@@ -384,14 +395,14 @@ function getMiniRolePreviews(
                   <div class="flex flex-wrap items-center gap-3 pt-1">
                     <a
                       href={`/projects/${project.slug}`}
-                      class="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-semibold text-canvas-950 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98]"
+                      class="inline-flex items-center gap-2 rounded-lg bg-canvas-950 px-4 py-2.5 text-sm font-semibold text-canvas-50 transition-transform duration-150 hover:-translate-y-0.5 hover:bg-canvas-800 active:scale-[0.98]"
                     >
                       <span>
                         {leadImage
                           ? `Inspect ${project.walkthroughSteps.length}-Role Walkthrough`
                           : `Explore ${project.walkthroughSteps.length} Profiles`}
                       </span>
-                      <span aria-hidden="true" class="font-mono">
+                      <span aria-hidden="true" class="font-mono text-amber-400">
                         →
                       </span>
                     </a>
@@ -401,7 +412,7 @@ function getMiniRolePreviews(
                         href={safeLiveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-lg border border-canvas-700 bg-canvas-950 px-4 py-2.5 text-sm font-medium text-canvas-50 transition-colors hover:border-cyan-400 hover:text-cyan-400"
+                        class="inline-flex items-center gap-1.5 rounded-lg border border-paper-950/30 bg-paper-100/80 px-4 py-2.5 text-sm font-medium text-paper-950 transition-colors hover:border-paper-950 hover:bg-paper-200/80"
                       >
                         <span>Live Demo</span>
                         <span aria-hidden="true" class="font-mono text-xs">
@@ -414,7 +425,7 @@ function getMiniRolePreviews(
                           href={safeRepoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1.5 rounded-lg border border-canvas-700 bg-canvas-950 px-4 py-2.5 text-sm font-medium text-canvas-50 transition-colors hover:border-cyan-400 hover:text-cyan-400"
+                          class="inline-flex items-center gap-1.5 rounded-lg border border-paper-950/30 bg-paper-100/80 px-4 py-2.5 text-sm font-medium text-paper-950 transition-colors hover:border-paper-950 hover:bg-paper-200/80"
                         >
                           <span>GitHub</span>
                           <span aria-hidden="true" class="font-mono text-xs">
@@ -438,6 +449,7 @@ function getMiniRolePreviews(
         class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-14 sm:px-6 sm:pb-20"
       >
         <SectionHeader
+          tone="light"
           eyebrow="02 / Build Ledger"
           title="Additional Builds"
           description="Cross-platform mobile and desktop applications built with C# .NET MAUI and Visual Basic .NET."
@@ -445,17 +457,17 @@ function getMiniRolePreviews(
           <a
             slot="action"
             href="/projects"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-canvas-700 bg-canvas-900 px-3.5 py-2 font-mono text-xs font-medium text-canvas-50 transition-colors duration-150 hover:border-amber-400 hover:text-amber-400"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-paper-950/30 bg-paper-100/85 px-3.5 py-2 font-mono text-xs font-medium text-paper-950 transition-colors duration-150 hover:bg-canvas-950 hover:text-canvas-50"
           >
             <span>All Projects</span>
             <span aria-hidden="true">→</span>
           </a>
         </SectionHeader>
 
-        <div class="blueprint-frame mt-8 overflow-hidden rounded-xl">
+        <div class="drafting-ledger mt-8 overflow-hidden border-y-2 border-paper-950">
           <div
             aria-hidden="true"
-            class="hidden border-b border-canvas-800 bg-canvas-950/90 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-canvas-400 md:grid md:grid-cols-12 md:gap-4"
+            class="hidden border-b border-paper-900/20 bg-paper-200/60 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paper-700 md:grid md:grid-cols-12 md:gap-4"
           >
             <span class="md:col-span-1">ID</span>
             <span class="md:col-span-5">Project</span>
@@ -464,35 +476,35 @@ function getMiniRolePreviews(
             <span class="md:col-span-1 md:text-right">Link</span>
           </div>
 
-          <div class="divide-y divide-canvas-800">
+          <div class="divide-y divide-paper-900/15">
             {moreProjects.map((project, idx) => (
               <a
                 href={`/projects/${project.slug}`}
-                class="group grid grid-cols-1 items-center gap-3 px-5 py-4 transition-colors hover:bg-canvas-800/50 md:grid-cols-12 md:gap-4"
+                class="group grid grid-cols-1 items-center gap-3 px-4 py-5 transition-colors hover:bg-paper-200/70 md:grid-cols-12 md:gap-4"
               >
-                <span class="font-mono text-xs text-amber-400 md:col-span-1">
+                <span class="font-mono text-xs font-semibold text-amber-700 md:col-span-1">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
 
                 <div class="min-w-0 space-y-1 md:col-span-5">
-                  <h3 class="font-display text-lg font-semibold tracking-tight text-canvas-50 group-hover:text-amber-400">
+                  <h3 class="font-display text-lg font-semibold tracking-tight text-paper-950 group-hover:text-amber-700">
                     {project.title}
                   </h3>
-                  <p class="line-clamp-2 text-xs leading-relaxed text-canvas-300">
+                  <p class="line-clamp-2 text-xs leading-relaxed text-paper-700">
                     {project.summary}
                   </p>
                 </div>
 
-                <p class="min-w-0 font-mono text-xs text-cyan-400 md:col-span-3">
+                <p class="min-w-0 font-mono text-xs font-medium text-cyan-700 md:col-span-3">
                   {project.tags.slice(0, 3).join(' · ')}
                 </p>
 
-                <span class="font-mono text-xs text-canvas-400 md:col-span-2">
+                <span class="font-mono text-xs text-paper-700 md:col-span-2">
                   {project.updatedAt ?? '—'}
                 </span>
 
-                <span class="font-mono text-xs font-medium text-canvas-50 transition-transform group-hover:translate-x-0.5 md:col-span-1 md:text-right">
-                  View <span class="text-amber-400">→</span>
+                <span class="font-mono text-xs font-semibold text-paper-950 transition-transform group-hover:translate-x-0.5 md:col-span-1 md:text-right">
+                  View <span class="text-amber-700">→</span>
                 </span>
               </a>
             ))}
@@ -506,43 +518,44 @@ function getMiniRolePreviews(
       class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24"
     >
       <SectionHeader
+        tone="light"
         eyebrow="03 / Skills Matrix"
         title="Proven Tech Stack"
         description="Languages, frameworks, databases, and tooling linked directly to the projects where they are used."
       />
 
-      <div class="blueprint-frame mt-8 overflow-hidden rounded-xl">
+      <div class="drafting-ledger mt-8 overflow-hidden border-y-2 border-paper-950">
         <div
           aria-hidden="true"
-          class="hidden border-b border-canvas-800 bg-canvas-950/90 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-canvas-400 lg:grid lg:grid-cols-12 lg:gap-5"
+          class="hidden border-b border-paper-900/20 bg-paper-200/60 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paper-700 lg:grid lg:grid-cols-12 lg:gap-5"
         >
           <span class="lg:col-span-4">Domain &amp; Focus</span>
           <span class="lg:col-span-4">Technologies</span>
           <span class="lg:col-span-4">Proven In</span>
         </div>
 
-        <div class="divide-y divide-canvas-800">
+        <div class="divide-y divide-paper-900/15">
           {stackGroups.map((group) => {
             const linkedProjects = getProjectsForStackGroup(group, projects);
             return (
-              <div class="grid grid-cols-1 items-start gap-5 p-5 sm:p-6 lg:grid-cols-12">
+              <div class="grid grid-cols-1 items-start gap-5 px-4 py-6 lg:grid-cols-12">
                 <div class="min-w-0 space-y-1.5 lg:col-span-4">
                   <div class="flex items-center gap-2.5">
-                    <span class="font-mono text-xs font-medium text-amber-400">
+                    <span class="font-mono text-xs font-semibold text-amber-700">
                       {String(group.order).padStart(2, '0')}
                     </span>
-                    <h3 class="font-display text-lg font-semibold tracking-tight text-canvas-50">
+                    <h3 class="font-display text-lg font-semibold tracking-tight text-paper-950">
                       {group.label}
                     </h3>
                   </div>
-                  <p class="text-sm leading-relaxed text-canvas-300">
+                  <p class="text-sm leading-relaxed text-paper-700">
                     {group.rationale}
                   </p>
                 </div>
 
                 <div class="flex min-w-0 flex-wrap gap-2 lg:col-span-4">
                   {group.tools.map((tool) => (
-                    <span class="rounded-md border border-canvas-700 bg-canvas-950/90 px-2.5 py-1 font-mono text-xs text-canvas-50">
+                    <span class="rounded-md border border-paper-900/20 bg-paper-100/90 px-2.5 py-1 font-mono text-xs text-paper-950">
                       {tool}
                     </span>
                   ))}
@@ -552,7 +565,7 @@ function getMiniRolePreviews(
                   {linkedProjects.map((project) => (
                     <a
                       href={`/projects/${project.slug}`}
-                      class="inline-flex max-w-full items-center gap-1.5 rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 font-mono text-xs text-cyan-400 transition-colors hover:border-amber-400 hover:bg-amber-400/10 hover:text-amber-400"
+                      class="inline-flex max-w-full items-center gap-1.5 rounded-md bg-canvas-950 px-2.5 py-1 font-mono text-xs text-canvas-50 transition-colors hover:bg-amber-400 hover:text-canvas-950"
                     >
                       <span class="truncate">{project.title}</span>
                       <span aria-hidden="true" class="shrink-0">

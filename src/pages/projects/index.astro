@@ -74,16 +74,17 @@ const groups = [
     </div>
   </section>
 
-  <div class="workbench-surface text-canvas-50">
+  <div class="drafting-surface">
     <div class="mx-auto max-w-6xl space-y-14 px-4 py-14 sm:px-6 sm:py-16">
       {groups.map((group) => (
         <section id={group.key} class="scroll-mt-20">
           <SectionHeader
+            tone="light"
             eyebrow={group.eyebrow}
             title={group.title}
             description={group.description}
           >
-            <Badge slot="action" tone="neutral">
+            <Badge slot="action" tone="paper-neutral">
               {group.items.length} {group.items.length === 1 ? 'Item' : 'Items'}
             </Badge>
           </SectionHeader>
@@ -93,8 +94,9 @@ const groups = [
               <ProjectCard
                 project={project}
                 indexLabel={String(idx + 1).padStart(2, '0')}
+                surface="paper"
                 variant={
-                  project.detailTier === 'walkthrough' ? 'dark' : 'compact'
+                  project.detailTier === 'walkthrough' ? 'light' : 'compact'
                 }
               />
             ))}

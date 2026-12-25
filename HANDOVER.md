@@ -14,6 +14,7 @@ Written `2026-12-25` so a fresh chat (with newly enabled Stitch and Vercel plugi
   - `docs/specs/001-initial-spec.md` (**Spec `PASS`**, awaiting build planning)
   - `docs/adr/001-astro-sanity-isr.md` (Accepted architecture record)
   - `docs/roadmap.md` (high-level `v1` / `v2` / `v3+` what-to-build guide)
+  - `docs/design/` (chosen visual mockup `concept-kinetic-blueprint.jpg` plus 2 alternate Pass 2 concepts; see `docs/design/README.md`)
   - `README.md`
 - **No app code or npm packages exist yet.** Design Gate is respected until planning & Stitch screens are ready.
 

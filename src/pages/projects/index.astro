@@ -1,0 +1,106 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import ProjectCard from '@/components/ui/ProjectCard.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPortfolioData } from '@/lib/content';
+
+export const prerender = false;
+
+const { profile, stackGroups, projects } = await getPortfolioData();
+
+const groups = [
+  {
+    key: 'live',
+    eyebrow: '01 / Live Deployments',
+    title: 'Live Deployments',
+    description: 'Publicly deployed applications open for direct exploration.',
+    items: projects.filter((project) => project.category === 'live'),
+  },
+  {
+    key: 'private-system',
+    eyebrow: '02 / Private Systems',
+    title: 'Private Systems',
+    description:
+      'Client and capstone platforms showcased through curated walkthroughs while core source remains private.',
+    items: projects.filter((project) => project.category === 'private-system'),
+  },
+  {
+    key: 'open-source',
+    eyebrow: '03 / Open Source',
+    title: 'Open Source',
+    description:
+      'Public repositories spanning developer tooling, mobile productivity, and desktop applications.',
+    items: projects.filter((project) => project.category === 'open-source'),
+  },
+].filter((group) => group.items.length > 0);
+---
+
+<BaseLayout
+  title={`Projects — ${profile.name}`}
+  description={`Categorized archive of web, mobile, desktop, and open-source projects by ${profile.name}.`}
+  profile={profile}
+  projects={projects}
+  stackGroups={stackGroups}
+>
+  <section class="blueprint-grid border-b border-canvas-800 text-canvas-50">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-canvas-300 transition-colors hover:text-amber-400"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Back to Home</span>
+      </a>
+
+      <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl space-y-3">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-cyan-400">
+            Projects Archive
+          </p>
+          <h1 class="font-display text-3xl font-semibold tracking-tight text-canvas-50 sm:text-5xl">
+            Built Systems &amp; Repositories
+          </h1>
+          <p class="text-sm leading-relaxed text-canvas-300 sm:text-base">
+            Every project grouped by delivery type, separating private-core
+            system showcases from public open-source codebases.
+          </p>
+        </div>
+
+        <Badge tone="dark">
+          {projects.length} {projects.length === 1 ? 'Project' : 'Projects'}
+        </Badge>
+      </div>
+    </div>
+  </section>
+
+  <div class="paper-surface blueprint-paper-seam bg-paper-50 text-paper-950">
+    <div class="mx-auto max-w-6xl space-y-14 px-4 py-14 sm:px-6 sm:py-16">
+      {groups.map((group) => (
+        <section id={group.key} class="scroll-mt-20">
+          <SectionHeader
+            eyebrow={group.eyebrow}
+            title={group.title}
+            description={group.description}
+          >
+            <Badge slot="action" tone="neutral">
+              {group.items.length} {group.items.length === 1 ? 'Item' : 'Items'}
+            </Badge>
+          </SectionHeader>
+
+          <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {group.items.map((project, idx) => (
+              <ProjectCard
+                project={project}
+                indexLabel={String(idx + 1).padStart(2, '0')}
+                variant={
+                  project.detailTier === 'walkthrough' ? 'light' : 'compact'
+                }
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPortfolioData } from '@/lib/content';
+
+export const prerender = false;
+Astro.response.status = 404;
+
+const { profile, stackGroups, projects } = await getPortfolioData();
+---
+
+<BaseLayout
+  title={`Page Not Found — ${profile.name}`}
+  description="The requested page could not be found."
+  profile={profile}
+  projects={projects}
+  stackGroups={stackGroups}
+>
+  <section class="blueprint-grid border-b border-canvas-800 text-canvas-50">
+    <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+      <div class="max-w-xl space-y-6">
+        <p class="font-mono text-xs uppercase tracking-[0.16em] text-amber-400">
+          404 / Not Found
+        </p>
+        <h1 class="font-display text-4xl font-semibold tracking-tight text-canvas-50 sm:text-5xl">
+          This route does not exist.
+        </h1>
+        <p class="text-sm leading-relaxed text-canvas-300 sm:text-base">
+          The page or project slug you opened may have moved or never existed.
+          Head back to the home page or browse the full projects archive.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a
+            href="/"
+            class="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-semibold text-canvas-950 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98]"
+          >
+            <span>Return Home</span>
+            <span aria-hidden="true" class="font-mono">
+              →
+            </span>
+          </a>
+          <a
+            href="/projects"
+            class="inline-flex items-center gap-2 rounded-lg border border-canvas-700 bg-canvas-900 px-5 py-2.5 text-sm font-medium text-canvas-50 transition-colors hover:border-canvas-400 hover:bg-canvas-800 active:scale-[0.98]"
+          >
+            <span>Browse Projects</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

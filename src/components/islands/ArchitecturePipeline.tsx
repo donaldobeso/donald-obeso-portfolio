@@ -5,29 +5,29 @@ const NODES = [
   {
     id: 'ui',
     step: '01',
-    title: 'UI',
-    detail: 'Astro + React Islands',
+    title: 'Frontend UI',
+    detail: 'React 19 · TypeScript · Tailwind',
     Icon: Layout,
   },
   {
     id: 'api',
     step: '02',
-    title: 'Content API',
-    detail: 'GROQ Layer',
+    title: 'Edge & APIs',
+    detail: 'Deno Edge · Webhooks & Auth',
     Icon: Server,
   },
   {
     id: 'storage',
     step: '03',
-    title: 'Storage',
-    detail: 'Sanity CMS & CDN',
+    title: 'Database & RLS',
+    detail: 'Supabase · PostgreSQL 17',
     Icon: Database,
   },
   {
     id: 'ci',
     step: '04',
-    title: 'CI/CD',
-    detail: 'GitHub Actions',
+    title: 'Testing & CI',
+    detail: 'Vitest · Playwright · GitHub Actions',
     Icon: GitBranch,
   },
 ] as const;
@@ -38,14 +38,14 @@ export default function ArchitecturePipeline() {
   return (
     <div
       className="blueprint-tick-card rounded-xl border border-paper-300 bg-paper-100 p-5 sm:p-6"
-      aria-label="System architecture pipeline: UI to Content API to Storage to CI/CD"
+      aria-label="Full-stack delivery pipeline: Frontend UI to Edge and APIs to Database and RLS to Verification and CI"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-paper-700">
-          System Architecture Pipeline
+          Full-Stack Delivery Pipeline
         </span>
         <span className="font-mono text-[11px] text-cyan-700">
-          Static-first · Cached at Edge
+          Typed UI · RLS Data · Automated CI
         </span>
       </div>
 

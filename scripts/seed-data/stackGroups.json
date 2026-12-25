@@ -1,32 +1,40 @@
 [
   {
     "order": 1,
-    "label": "Languages",
-    "rationale": "Typed web and desktop fundamentals used across coursework, tooling, and shipped projects.",
-    "tools": ["TypeScript", "JavaScript", "C#", "VB.NET", "SQL", "HTML/CSS"]
+    "label": "Languages & Frontend",
+    "rationale": "Typed web interfaces and component systems used across full-stack applications and showcases.",
+    "tools": ["TypeScript", "JavaScript", "React 19", "Tailwind CSS v4", "Vite"]
   },
   {
     "order": 2,
-    "label": "Frontend & UI",
-    "rationale": "Static-first HTML with selective interactive islands, accessible tokens, and lightweight motion.",
-    "tools": ["Astro", "React", "Tailwind CSS", "Motion"]
+    "label": "Backend, Cloud & Database",
+    "rationale": "Relational schemas with row-level security, serverless edge functions, cloud sync, and local persistence.",
+    "tools": [
+      "Supabase",
+      "PostgreSQL 17",
+      "Deno Edge Functions",
+      "Firebase",
+      "SQLite",
+      "MySQL"
+    ]
   },
   {
     "order": 3,
-    "label": "Backend & Data",
-    "rationale": "Structured content modeling, HTTP APIs, and relational desktop application workflows.",
-    "tools": ["Node.js", "Sanity CMS", "REST APIs", "Windows Forms"]
+    "label": "Mobile & Desktop (.NET)",
+    "rationale": "Cross-platform student productivity apps and role-based Windows desktop workflows built on .NET.",
+    "tools": ["C#", ".NET MAUI", "Visual Basic .NET", "Windows Forms", "XAML"]
   },
   {
     "order": 4,
-    "label": "Tooling & Security",
-    "rationale": "Automated verification, secret scanning, and practical security hygiene built into every repo.",
+    "label": "Testing & Dev Tooling",
+    "rationale": "Automated unit and browser tests, linting, secret scanning, and continuous integration workflows.",
     "tools": [
-      "Git & GitHub Actions",
-      "Playwright",
+      "GitHub Actions",
       "Vitest",
-      "Gitleaks",
-      "OWASP Basics"
+      "Playwright",
+      "ESLint",
+      "Node.js",
+      "Gitleaks"
     ]
   }
 ]

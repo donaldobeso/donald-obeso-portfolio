@@ -110,8 +110,11 @@ const spotlightPreviewLines =
 
                 {spotlightPreviewLines.length > 0 && (
                   <div class="overflow-x-auto rounded-lg border border-canvas-800 bg-canvas-950 p-3.5 font-mono text-[11px] leading-5 text-canvas-300">
-                    {spotlightPreviewLines.map((line) => (
-                      <p class="truncate text-cyan-400/90">$ {line}</p>
+                    {spotlightPreviewLines.slice(0, 5).map((line, idx, arr) => (
+                      <p class="truncate text-cyan-400/90">
+                        {idx === arr.length - 1 ? '└─ ' : '├─ '}
+                        {line}
+                      </p>
                     ))}
                   </div>
                 )}
@@ -165,7 +168,7 @@ const spotlightPreviewLines =
         <SectionHeader
           eyebrow="02 / More Projects"
           title="Additional Builds"
-          description="Concise overviews of desktop and software engineering projects stored in Sanity."
+          description="Cross-platform mobile and desktop applications built with C# .NET MAUI and Visual Basic .NET."
         >
           <a
             slot="action"
@@ -192,7 +195,7 @@ const spotlightPreviewLines =
       <SectionHeader
         eyebrow="03 / Skills & Architecture"
         title="Core Tech Stack"
-        description="Languages, frameworks, and verification tooling managed directly in Sanity Studio."
+        description="Languages, frameworks, databases, and verification tools used across shipped web, mobile, and desktop projects."
       />
 
       <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">

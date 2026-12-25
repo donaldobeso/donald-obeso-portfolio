@@ -146,6 +146,18 @@ describe('seed portfolio data', () => {
       expect(data.stackGroups.map((group) => group.order)).toEqual([
         1, 2, 3, 4,
       ]);
+      const allTools = data.stackGroups.flatMap((group) => group.tools);
+      expect(allTools).not.toContain('Sanity CMS');
+      for (const tool of [
+        'TypeScript',
+        'React 19',
+        'Supabase',
+        'PostgreSQL 17',
+        '.NET MAUI',
+        'Playwright',
+      ]) {
+        expect(allTools).toContain(tool);
+      }
 
       const slugs = data.projects.map((project) => project.slug);
       expect(new Set(slugs).size).toBe(4);
@@ -168,7 +180,7 @@ describe('seed portfolio data', () => {
       expect(imageCount).toBe(10);
 
       const ignitionKit = data.projects.find((p) => p.slug === 'ignition-kit');
-      expect(ignitionKit?.walkthroughSteps).toHaveLength(6);
+      expect(ignitionKit?.walkthroughSteps).toHaveLength(7);
 
       const studysync = data.projects.find((p) => p.slug === 'studysync');
       expect(studysync?.detailTier).toBe('compact');

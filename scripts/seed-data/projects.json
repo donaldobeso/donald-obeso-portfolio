@@ -2,7 +2,7 @@
   {
     "slug": "ignition-kit",
     "title": "ignition-kit",
-    "summary": "Cross-harness AI engineering starter kit with reusable skills, zero-dependency project bootstrapping, verification pipelines, and a curated stack radar.",
+    "summary": "Cross-harness AI engineering starter kit with 19 reusable skills, zero-dependency project bootstrapping, 4-stage verification pipelines, and a monitored tool radar.",
     "category": "open-source",
     "detailTier": "walkthrough",
     "sourceVisibility": "public",
@@ -10,31 +10,36 @@
     "repoUrl": "https://github.com/donaldobeso/ignition-kit",
     "liveUrl": null,
     "language": "JavaScript",
-    "updatedAt": "2026-12-23",
-    "tags": ["CLI", "AI Workflows", "MIT License", "Zero Dependencies"],
+    "updatedAt": "2026-12-25",
+    "tags": ["Node.js CLI", "AI Workflows", "MIT License", "Zero Dependencies"],
     "stackGroups": [
       {
         "label": "Zero-Dependency Bootstrapper",
-        "rationale": "Built strictly on Node.js built-ins so new repositories initialize in seconds without pulling external npm packages.",
+        "rationale": "Uses Node.js built-ins only so new repositories initialize without pulling external npm packages.",
         "tools": ["Node.js >= 18", "node:fs", "node:path", "profiles.json"]
       },
       {
-        "label": "Modular Skill Profiles",
-        "rationale": "Targets only the skills a project needs instead of bloating every repo with unrelated instructions.",
+        "label": "7 Modular Skill Profiles",
+        "rationale": "Copies only the 19 skills requested for a project instead of cluttering every repo with unrelated instructions.",
         "tools": [
           "core",
           "frontend",
-          "security",
-          "recon",
           "backend",
+          "security",
           "ops",
+          "recon",
           "meta"
         ]
       },
       {
-        "label": "Automated Hygiene",
-        "rationale": "Validates skill links, syntax, and profiles while scanning commits with SHA-pinned GitHub Actions.",
-        "tools": ["scripts/audit.js", "Gitleaks", "GitHub Actions"]
+        "label": "Local Radar & CI Audits",
+        "rationale": "Monitors tool links and staleness monthly via GitHub Actions while validating skills, syntax, and secret hygiene.",
+        "tools": [
+          "scripts/audit.js",
+          "scripts/radar.js",
+          "Gitleaks",
+          "GitHub Actions"
+        ]
       }
     ],
     "walkthroughSteps": [
@@ -42,21 +47,28 @@
         "index": 1,
         "label": "01 Core",
         "title": "Core Workflow Profile",
-        "caption": "Always included. Covers brainstorming, implementation planning, clean code, root-cause debugging, testing, verification, PR review, and repo memory.",
+        "caption": "Foundational workflow for every project covering brainstorming, planning, clean code, root-cause debugging, testing, verification, PR review, and repo memory.",
         "highlights": [
-          "8 foundational skills copied cleanly into .agents/skills/",
+          "8 foundational skills copied into .agents/skills/",
           "Generates AGENTS.md, README.md, .editorconfig, .gitignore, and secret-scan.yml",
           "Includes starter docs/specs, docs/plans, docs/adr, and roadmap templates"
         ],
         "images": [],
         "snippet": {
           "label": "Bootstrap core profile",
-          "command": "node /tmp/ignition-kit/scripts/init-project.js . --profile core --name \"My Project\"",
+          "command": "node scripts/init-project.js ../my-app --profile core --name \"My App\"",
           "previewLines": [
             "AGENTS.md",
             ".github/workflows/secret-scan.yml",
             "docs/{specs,plans,adr,roadmap.md}",
-            ".agents/skills/{brainstorming-ideas,writing-plans,writing-clean-code,root-cause-debug,authoring-tests,verify-and-unslop,review-pr,continual-learning}/"
+            ".agents/skills/brainstorming-ideas/",
+            ".agents/skills/writing-plans/",
+            ".agents/skills/writing-clean-code/",
+            ".agents/skills/root-cause-debug/",
+            ".agents/skills/authoring-tests/",
+            ".agents/skills/verify-and-unslop/",
+            ".agents/skills/review-pr/",
+            ".agents/skills/continual-learning/"
           ]
         }
       },
@@ -64,78 +76,37 @@
         "index": 2,
         "label": "02 Frontend",
         "title": "Frontend & Interface Design",
-        "caption": "Adds accessible UI design system workflows, color/spacing tokens, compound component patterns, and reduced-motion rules.",
+        "caption": "Accessible UI design systems, tokens, compound primitives, view states, and lightweight motion.",
         "highlights": [
-          "Enforces WCAG AA contrast and 4pt spacing discipline",
+          "Covers WCAG AA contrast and 4pt spacing discipline",
           "Models rest, hover, focus-visible, active, and disabled states",
-          "Keeps animations lightweight with prefers-reduced-motion resets"
+          "Pairs motion feedback with prefers-reduced-motion resets"
         ],
         "images": [],
         "snippet": {
           "label": "Add frontend profile",
-          "command": "node /tmp/ignition-kit/scripts/init-project.js . --profile core,frontend --name \"My Web App\"",
+          "command": "node scripts/init-project.js ../my-app --profile core,frontend --name \"My Web App\"",
           "previewLines": [
             ".agents/skills/designing-interfaces/",
-            "  ├── SKILL.md",
-            "  └── references/{design-tokens-and-color,layout-and-components,animations-and-feedback}.md"
+            "  SKILL.md",
+            "  references/"
           ]
         }
       },
       {
         "index": 3,
-        "label": "03 Security",
-        "title": "Application Security Profile",
-        "caption": "Adds OWASP Top 10 hardening, authentication and token safety, HTTP security headers, and rate-limiting playbooks.",
-        "highlights": [
-          "Covers injection, IDOR, SSRF, CSP, and session hygiene",
-          "Pairs directly with secret-scan.yml Gitleaks checks",
-          "Enforces workspace-scoped .env hygiene"
-        ],
-        "images": [],
-        "snippet": {
-          "label": "Add security profile",
-          "command": "node /tmp/ignition-kit/scripts/init-project.js . --profile core,frontend,security --name \"My App\"",
-          "previewLines": [
-            ".agents/skills/securing-applications/",
-            "  ├── SKILL.md",
-            "  └── references/{auth-and-tokens,owasp-playbook}.md"
-          ]
-        }
-      },
-      {
-        "index": 4,
-        "label": "04 Recon",
-        "title": "Repository Scouting & Web Reading",
-        "caption": "Zero-clone GitHub repository auditing and SSRF-hardened public web documentation extraction before adopting dependencies.",
-        "highlights": [
-          "Verifies stars, forks, SPDX license, open issues, and last push date",
-          "Requires a concrete ADOPT, CHERRY-PICK, or SKIP verdict",
-          "Extracts clean markdown from public documentation safely"
-        ],
-        "images": [],
-        "snippet": {
-          "label": "Add recon profile",
-          "command": "node /tmp/ignition-kit/scripts/init-project.js . --profile core,recon --name \"Research Repo\"",
-          "previewLines": [
-            ".agents/skills/scouting-repositories/",
-            ".agents/skills/scraping-web/"
-          ]
-        }
-      },
-      {
-        "index": 5,
-        "label": "05 Backend",
+        "label": "03 Backend",
         "title": "Backend Architecture & Data",
-        "caption": "Adds macro C4 architecture modeling, API contract design, database schema patterns, and resilient error handling.",
+        "caption": "Macro C4 architecture modeling, API contracts, database schema safety, and resilient error handling.",
         "highlights": [
-          "Designed for stateful services, APIs, and multi-entity databases",
-          "Pairs ADR records with explicit failure-mode handling",
+          "4 skills for stateful services, APIs, and relational databases",
+          "Pairs architecture decision records with explicit failure modes",
           "Opt-in so lightweight sites stay uncluttered"
         ],
         "images": [],
         "snippet": {
           "label": "Add backend profile",
-          "command": "node /tmp/ignition-kit/scripts/init-project.js . --profile core,backend,security --name \"API Service\"",
+          "command": "node scripts/init-project.js ../my-app --profile core,backend --name \"API Service\"",
           "previewLines": [
             ".agents/skills/planning-projects/",
             ".agents/skills/designing-apis/",
@@ -145,22 +116,84 @@
         }
       },
       {
-        "index": 6,
-        "label": "06 Ops",
-        "title": "Containers & Observability",
-        "caption": "Adds hardened multi-stage containerization, CI/CD checks, structured logging, metrics, and health probe patterns.",
+        "index": 4,
+        "label": "04 Security",
+        "title": "Application Security Profile",
+        "caption": "OWASP Top 10 hardening, auth/OIDC flows, password hashing, security headers, and rate limits.",
         "highlights": [
-          "Focuses on least-privilege container builds and pinned actions",
-          "Documents practical logs, metrics, and readiness checks",
-          "Kept optional until deployment operations demand it"
+          "Covers injection, IDOR, SSRF, CSP, and session hygiene",
+          "Documents Argon2id, scrypt, and bcrypt password storage",
+          "Pairs with SHA-pinned Gitleaks secret scanning"
+        ],
+        "images": [],
+        "snippet": {
+          "label": "Add security profile",
+          "command": "node scripts/init-project.js ../my-app --profile core,frontend,security --name \"My App\"",
+          "previewLines": [
+            ".agents/skills/securing-applications/",
+            "  SKILL.md",
+            "  references/"
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "label": "05 Ops",
+        "title": "Containers & Observability",
+        "caption": "Hardened multi-stage containers, CI/CD, structured NDJSON logs, metrics, W3C traces, and health probes.",
+        "highlights": [
+          "Least-privilege container builds and pinned workflow actions",
+          "Documents logs, metrics, traces, and readiness checks",
+          "Kept optional until deployment operations require it"
         ],
         "images": [],
         "snippet": {
           "label": "Add ops profile",
-          "command": "node /tmp/ignition-kit/scripts/init-project.js . --profile core,backend,ops --name \"Production Service\"",
+          "command": "node scripts/init-project.js ../my-app --profile core,backend,ops --name \"Production Service\"",
           "previewLines": [
             ".agents/skills/containerizing-applications/",
             ".agents/skills/instrumenting-observability/"
+          ]
+        }
+      },
+      {
+        "index": 6,
+        "label": "06 Recon",
+        "title": "Repository Scouting & Web Reading",
+        "caption": "Zero-clone GitHub repository scouting and SSRF-hardened web documentation extraction.",
+        "highlights": [
+          "Audits stars, forks, SPDX license, open issues, and last push date",
+          "Extracts clean markdown from public documentation safely",
+          "Supports build-vs-adopt decisions before adding dependencies"
+        ],
+        "images": [],
+        "snippet": {
+          "label": "Add recon profile",
+          "command": "node scripts/init-project.js ../my-app --profile core,recon --name \"Research Repo\"",
+          "previewLines": [
+            ".agents/skills/scouting-repositories/",
+            ".agents/skills/scraping-web/"
+          ]
+        }
+      },
+      {
+        "index": 7,
+        "label": "07 Meta",
+        "title": "Skill Authoring & Auditing",
+        "caption": "Authoring, modularizing, and auditing reusable agent skills with audit_skills.js.",
+        "highlights": [
+          "Maintains the canonical skill authoring specification",
+          "Validates relative links, JS syntax, and profiles.json coverage",
+          "Keeps shared skill libraries modular and testable"
+        ],
+        "images": [],
+        "snippet": {
+          "label": "Add meta profile",
+          "command": "node scripts/init-project.js ../my-app --profile core,meta --name \"Skill Library\"",
+          "previewLines": [
+            ".agents/skills/creating-skills/",
+            "  SKILL.md",
+            "  scripts/audit_skills.js"
           ]
         }
       }
@@ -171,10 +204,14 @@
         "type": "paragraph",
         "text": "Starting new projects with AI coding assistants often repeats the same setup mistakes: vague specs, skipped verification, inconsistent security hygiene, and bloated instruction files copied blindly from repo to repo."
       },
-      { "type": "heading", "level": 2, "text": "Architecture" },
+      { "type": "heading", "level": 2, "text": "Three-Layer Architecture" },
       {
-        "type": "paragraph",
-        "text": "ignition-kit keeps shared templates, radar notes, and audit scripts in one central hub. Its Node.js bootstrapper copies only AGENTS.md, starter docs, secret scanning, and the exact skill profiles requested in profiles.json."
+        "type": "list",
+        "items": [
+          "Active Kit — AGENTS.md, 19 modular skills across 7 profiles, and stack-agnostic templates copied via scripts/init-project.js",
+          "Local Radar — On-demand index of tools, APIs, motion libraries, hosting platforms, and stack combos kept centralized in radar/",
+          "Applied Learning — Practical kickoff, learning maps, and continual-learning capture durable lessons back into AGENTS.md"
+        ]
       },
       { "type": "heading", "level": 2, "text": "4-Stage Verification" },
       {
@@ -191,7 +228,7 @@
   {
     "slug": "kleentech",
     "title": "KleenTech Multi-Branch Operations",
-    "summary": "Multi-branch automotive detailing operations platform across Cebu supporting five distinct roles from online customer booking to super-admin oversight.",
+    "summary": "Multi-branch automotive detailing operations platform built with React 19, TypeScript, Tailwind CSS v4, Supabase (PostgreSQL 17 + RLS), Deno Edge Functions, and PayMongo across five roles.",
     "category": "private-system",
     "detailTier": "walkthrough",
     "sourceVisibility": "showcase-only",
@@ -200,35 +237,53 @@
     "liveUrl": "https://kleentechcapstone.vercel.app/",
     "language": "TypeScript",
     "updatedAt": "2026-11-15",
-    "tags": ["Capstone", "Multi-Branch", "RBAC", "TypeScript"],
+    "tags": [
+      "React 19",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL 17",
+      "PayMongo",
+      "RBAC"
+    ],
     "stackGroups": [
       {
-        "label": "Role-Based Workflows",
-        "rationale": "Separates booking, front-desk POS, technician floor tasks, branch management, and network-wide admin controls cleanly across 5 roles.",
+        "label": "Frontend & Shop-Floor UI",
+        "rationale": "Responsive desktop workstation and 320px–440px mobile layouts with dual light/dark tokens and WCAG AA contrast.",
+        "tools": ["React 19.2", "TypeScript 6", "Vite 8", "Tailwind CSS v4"]
+      },
+      {
+        "label": "Backend, Realtime & RLS",
+        "rationale": "Enforces branch isolation and 5-role access boundaries across 29 PostgreSQL tables using Row-Level Security.",
         "tools": [
-          "Customer Portal",
-          "Receptionist & POS",
-          "Technician Floor",
-          "Branch Manager",
-          "Super Admin"
+          "Supabase",
+          "PostgreSQL 17",
+          "Row-Level Security",
+          "Supabase Realtime",
+          "Storage"
         ]
       },
       {
-        "label": "Public Showcase Boundary",
-        "rationale": "Core source remains private for operational safety while curated screenshots and the live preview demonstrate each role's workflow.",
-        "tools": ["TypeScript", "Vercel Preview", "Local WebP Assets"]
+        "label": "Payments, Edge & Testing",
+        "rationale": "Handles PayMongo webhooks, Turnstile guest verification, VAPID push notifications, and desktop + mobile E2E checks.",
+        "tools": [
+          "Deno Edge Functions",
+          "PayMongo",
+          "Web Push VAPID",
+          "Vitest",
+          "Playwright"
+        ]
       }
     ],
     "walkthroughSteps": [
       {
         "index": 1,
         "label": "01 Customer Portal",
-        "title": "Customer Portal & Online Booking",
-        "caption": "Public landing experience, service booking flow, appointment tracking, and membership management for detailing customers.",
+        "title": "Customer Experience & 5-Step Booking",
+        "caption": "Landing page, 5-step multi-service booking wizard across 10 services and 5 vehicle tiers, live appointment tracking, vehicle garage, and tiered club plans.",
         "highlights": [
-          "Clear branch and service selection before checkout",
-          "Self-service appointment tracking and status visibility",
-          "Membership plans presented alongside standard detailing packages"
+          "Bundles 1 to 4 detailing services with car-only filtering for motorcycles",
+          "Registered garage owners plus passwordless guest checkout with SHA-256 tracking links",
+          "Tier-scaled pricing, deposits (₱100–₱500), and 3-tier sliding cancellation rules"
         ],
         "images": [
           {
@@ -239,19 +294,19 @@
           },
           {
             "url": "/images/projects/kleentech/screenshot_customer_booking-form.webp",
-            "alt": "KleenTech online booking form for scheduling a detailing appointment",
+            "alt": "KleenTech 5-step online booking wizard for scheduling detailing services",
             "width": 1440,
             "height": 900
           },
           {
             "url": "/images/projects/kleentech/screenshot_customer-appointment.webp",
-            "alt": "KleenTech customer appointment tracking view",
+            "alt": "KleenTech live customer appointment tracking and history view",
             "width": 1440,
             "height": 900
           },
           {
             "url": "/images/projects/kleentech/screenshot_customer_membership.webp",
-            "alt": "KleenTech customer membership overview page",
+            "alt": "KleenTech tiered club memberships and monthly session quotas",
             "width": 1440,
             "height": 900
           }
@@ -261,23 +316,23 @@
       {
         "index": 2,
         "label": "02 Receptionist & POS",
-        "title": "Receptionist & Front-Desk POS",
-        "caption": "Front-desk workspace designed for rapid check-ins, scheduling, and payment tracking in both dark and light modes.",
+        "title": "Front Desk Bay Grid & POS Cashier",
+        "caption": "Real-time detailing bay grid, walk-in registration, post-inspection price adjustments, and cashier settlement in both dark and light modes.",
         "highlights": [
-          "Supports bright counter lighting and dimmer evening shifts",
-          "Keeps queue intake and payment states scannable",
-          "Connects walk-in bookings with the same technician floor board"
+          "Counter settlement (Cash, Card, E-Wallet) and online PayMongo (GCash, Maya, QRPh, Card)",
+          "Walk-in intake synced directly to bay occupancy and lounge queues",
+          "2-strike no-show tracking with pardon appeal submission for managers"
         ],
         "images": [
           {
             "url": "/images/projects/kleentech/screenshot_receptionist_darkmode.webp",
-            "alt": "KleenTech receptionist and POS dashboard in dark mode",
+            "alt": "KleenTech receptionist detailing bay grid in dark mode",
             "width": 1440,
             "height": 900
           },
           {
             "url": "/images/projects/kleentech/screenshot_receptionist_lightmode.webp",
-            "alt": "KleenTech receptionist and POS dashboard in light mode",
+            "alt": "KleenTech receptionist POS cashier dashboard in light mode",
             "width": 1440,
             "height": 900
           }
@@ -287,23 +342,23 @@
       {
         "index": 3,
         "label": "03 Technician Floor",
-        "title": "Technician Floor & Mobile View",
-        "caption": "Task-focused workspace enabling technicians to track assigned vehicles and update job progress on desktop or phone.",
+        "title": "Bay Terminal & Mobile Queue",
+        "caption": "Desktop bay terminal and 320px–440px mobile queue for assigned jobs, interactive QA checklists, bay timers, and Before/After photo uploads.",
         "highlights": [
-          "Mobile-friendly layout tailored for detailing bay use",
-          "Shows active assignments without exposing admin controls",
-          "Updates job status upstream for reception and customers"
+          "Lead and Co-Technician crew views scoped to assigned bay queues",
+          "Interactive checklist steps with undo/redo and mobile camera capture",
+          "Flags stalls or delays upstream in real time to front-desk staff"
         ],
         "images": [
           {
             "url": "/images/projects/kleentech/screenshot_technician.webp",
-            "alt": "KleenTech technician floor desktop workspace",
+            "alt": "KleenTech technician station bay terminal desktop view",
             "width": 1440,
             "height": 900
           },
           {
             "url": "/images/projects/kleentech/screenshot_technician-mobile.webp",
-            "alt": "KleenTech technician mobile job view",
+            "alt": "KleenTech technician mobile queue interface",
             "width": 750,
             "height": 1334
           }
@@ -313,17 +368,17 @@
       {
         "index": 4,
         "label": "04 Branch Manager",
-        "title": "Branch Manager Operations",
-        "caption": "Branch-scoped overview tracking daily operations, staffing, and service performance at a single location.",
+        "title": "Branch Operations & Shift Matrix",
+        "caption": "Branch-scoped console coordinating multi-technician crew dispatch, weekly shift templates, schedule overrides, and tier pricing requests.",
         "highlights": [
-          "Scoped strictly to the assigned branch's operational data",
-          "Highlights daily queues, throughput, and pending reviews",
-          "Eliminates spreadsheet handoffs between floor and desk"
+          "Restricted strictly to the manager's assigned branch via PostgreSQL RLS",
+          "Manages weekly shift templates, leave approvals, and daily routines",
+          "Submits localized tier price proposals for Super Admin review"
         ],
         "images": [
           {
             "url": "/images/projects/kleentech/screenshot_branch-manager.webp",
-            "alt": "KleenTech branch manager dashboard",
+            "alt": "KleenTech branch manager shift schedule matrix",
             "width": 1440,
             "height": 900
           }
@@ -333,17 +388,17 @@
       {
         "index": 5,
         "label": "05 Super Admin",
-        "title": "Super Admin Multi-Branch Oversight",
-        "caption": "Network-wide view coordinating branches, role permissions, service catalogs, and cross-branch reporting.",
+        "title": "Executive Governance & Financial Ledger",
+        "caption": "Cross-branch console managing branch setup, master service and subscription catalogs, global payment ledgers, and immutable audit logs.",
         "highlights": [
-          "Consolidates branch status across the Cebu network",
-          "Centralizes access control and service configuration",
-          "Completes the 5-role chain from customer to leadership"
+          "Add, edit, or remove branches across a single shared multi-branch database",
+          "Maintains master service catalog, club plans, and cross-branch revenue ledger",
+          "Tracks privileged actions inside immutable audit_logs with IP allowlisting"
         ],
         "images": [
           {
             "url": "/images/projects/kleentech/screenshot_super-admin.webp",
-            "alt": "KleenTech super admin multi-branch dashboard",
+            "alt": "KleenTech super admin executive governance and financial ledger",
             "width": 1440,
             "height": 900
           }
@@ -352,17 +407,37 @@
       }
     ],
     "caseStudyBlocks": [
-      { "type": "heading", "level": 2, "text": "Scope & Visibility" },
+      { "type": "heading", "level": 2, "text": "Scope & Private Core" },
       {
         "type": "paragraph",
-        "text": "KleenTech is a multi-branch automotive detailing operations platform built for Cebu branches. Its core source code stays private; this public showcase walks through the 5 operational roles using curated screenshots and a live preview deployment."
+        "text": "KleenTech is a client-based capstone platform engineered for a 4-branch automotive detailing network across Cebu (configurable by Super Admins). The public repository shares documentation, TypeScript domain contracts, and screenshots while application source code stays private."
+      },
+      { "type": "heading", "level": 2, "text": "Operational Highlights" },
+      {
+        "type": "list",
+        "items": [
+          "5-step booking wizard covering 10 detailing services and 5 vehicle tiers with duration multipliers (0.6x–1.8x)",
+          "Dual-gate bay capacity engine, Haversine branch discovery with Leaflet previews, and Lead/Co-Technician dispatch",
+          "30-day tiered club subscriptions, 2-strike no-show tracking, and pardon appeal workflows",
+          "Dual-channel real-time notifications across Supabase Realtime and Web Push VAPID"
+        ]
+      },
+      { "type": "heading", "level": 2, "text": "Database & Security Guardrails" },
+      {
+        "type": "list",
+        "items": [
+          "PostgreSQL 17 Row-Level Security (RLS) enabled across all 29 tables in public",
+          "Database triggers block client-side tampering with role, branch_id, totals, and vehicle-tier compatibility",
+          "PayMongo webhook verification using HMAC-SHA256 inside Deno Edge Functions",
+          "Atomic SECURITY DEFINER RPC locks for booking slots, 5-attempt/15-min login lockouts, and staff IP allowlisting"
+        ]
       }
     ]
   },
   {
     "slug": "studysync",
     "title": "StudySync",
-    "summary": "C# software engineering project focused on structured study organization and collaborative task workflows.",
+    "summary": "Cross-platform .NET MAUI student productivity app featuring smart daily/weekly scheduling, Firebase Auth & Firestore cloud sync, offline SQLite fallback, and local reminder notifications.",
     "category": "open-source",
     "detailTier": "compact",
     "sourceVisibility": "public",
@@ -371,7 +446,7 @@
     "liveUrl": null,
     "language": "C#",
     "updatedAt": "2026-06-12",
-    "tags": ["C#", ".NET", "Study Tool"],
+    "tags": [".NET MAUI", "C#", "XAML / MVVM", "Firebase", "SQLite"],
     "stackGroups": [],
     "walkthroughSteps": [],
     "caseStudyBlocks": []
@@ -379,7 +454,7 @@
   {
     "slug": "pet-adoption-system-vb-net",
     "title": "Pet Adoption System",
-    "summary": "Windows Forms desktop application built with Visual Basic .NET to manage the end-to-end pet adoption workflow.",
+    "summary": "Windows Forms (.NET 8) desktop application in Visual Basic .NET backed by MySQL with Admin, Staff, and Adopter roles, SMTP email verification, and SHA-256 password hashing.",
     "category": "open-source",
     "detailTier": "compact",
     "sourceVisibility": "public",
@@ -388,7 +463,7 @@
     "liveUrl": null,
     "language": "Visual Basic .NET",
     "updatedAt": "2026-01-18",
-    "tags": ["VB.NET", "Windows Forms", "Desktop"],
+    "tags": ["VB.NET", ".NET 8", "Windows Forms", "MySQL", "RBAC"],
     "stackGroups": [],
     "walkthroughSteps": [],
     "caseStudyBlocks": []

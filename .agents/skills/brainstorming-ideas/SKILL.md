@@ -21,13 +21,13 @@ Start by understanding the current project context, then ask concise clarifying 
 
 - **Direct Maintenance Exemption:** Straightforward maintenance tasks (typo fixes, direct configuration tweaks, single-parameter changes, or obvious bugfixes where the user explicitly specifies the change) bypass the brainstorming loop. Execute directly with a concise summary.
 - **Creative & Architectural Features:** For non-trivial work (a new utility, a new endpoint, a schema change, a new UI component), this design loop is mandatory. The design can be concise (a few sentences for smaller features), but you MUST align with the user before implementing.
-- **Proportional Complexity Check:** Classify the app tier before designing infrastructure — *solo showcase / content site* vs. *multi-user production system*. Size auth, webhooks, cron jobs, sync engines, custom scripts, and test scaffolding to match the real risk and audience. Do **not** cut intentional UI polish, accessibility, or lazy-loaded visual craft to look "minimal." Put future content growth in the data model/CMS rather than speculative sync plumbing, and use plain visitor-facing labels (e.g., `Search` instead of `⌘K`, plain project names instead of internal jargon).
+- **Proportional Complexity Check:** Assess the project's **goal, risk, and operational requirements** before choosing infrastructure or tooling (even a solo project can be operationally complex, while a lightweight site rarely needs heavy operational plumbing). Size features, abstractions, integrations, scripts, and test scaffolding to match the real need — across *any* layer, not just backend. Do **not** cut intentional UI polish, accessibility, or clear user-facing labels to look minimal. Design expected content growth into the data model rather than speculative sync or automation layers.
 
 ## Greenfield Kickoff Mode (New Projects)
 
 When starting a brand-new repository from scratch:
-1. Run a compact batched intake: **Goal**, **Target Audience**, **App Tier** (solo showcase/content site vs. multi-user system), **Non-Goals / Anti-Goals**, **Hard Constraints**, and **First Shippable Deliverable**.
-2. Apply **The Algorithm**: question every assumed requirement (e.g., *"Do we need auto-sync if a CMS already exists?"*) and delete unnecessary backend layers before picking a framework or stack.
+1. Run a compact batched intake: **Goal**, **Target Audience**, **Operational Complexity & Risk** (what real reliability, security, data, or scale needs exist?), **Non-Goals / Anti-Goals**, **Hard Constraints**, and **First Shippable Deliverable**.
+2. Apply **The Algorithm**: question every assumed requirement and delete unnecessary scope before picking a framework or stack.
 3. Select the minimal profile set from `profiles.json` (always `core` + only the domain profiles needed now) and check `radar/` on demand to avoid reinventing wheels.
 4. Populate the repo's tailored `AGENTS.md` and initial spec at `docs/specs/001-initial-spec.md`.
 5. Hand off to `writing-plans` (or `planning-projects` first for multi-service architectures).
@@ -51,13 +51,13 @@ You MUST complete these items in order:
 ### 1. Understanding the Idea
 
 - Check out the current project state first (files, docs, recent commits)
-- **Apply The Algorithm first:** Question assumed requirements and cut unnecessary backend features, endpoints, or layers before exploring designs.
+- **Apply The Algorithm first:** Question assumed requirements and cut unnecessary features or layers before exploring designs.
 - Before asking detailed questions, assess scope: if the request describes multiple independent subsystems (e.g., "build a platform with chat, file storage, billing, and analytics"), flag this immediately. Don't spend questions refining details of a project that needs to be decomposed first.
 - If the project is too large for a single spec, help the user decompose into sub-projects: what are the independent pieces, how do they relate, what order should they be built? Then brainstorm the first sub-project through the normal design flow. Each sub-project gets its own spec → plan → implementation cycle.
 - For appropriately-scoped projects, batch independent clarifying questions into one concise message to avoid wasting turns and tokens; ask a single question only when its answer fundamentally changes what to ask next
 - Prefer multiple choice questions when possible, but open-ended is fine too
 - Lead with one clear recommended default when a trade-off is straightforward instead of overwhelming the user with sprawling option menus
-- Focus on understanding: purpose, app tier, constraints, success criteria
+- Focus on understanding: purpose, risk and operational needs, constraints, success criteria
 - **Define Goals, Non-Goals, and Anti-Goals:** Clarify what the feature must achieve (goals), what is out of scope (non-goals), and what would make it an active failure even if it technically works (anti-goals).
 
 ### 2. Prior Art Reconnaissance & Exploring Approaches
@@ -134,7 +134,7 @@ Wait for the user's response. If they request changes, make them and re-run the 
 
 - **Batch independent questions** — Avoid wasting turns on one-by-one prompts; ask a single question only when its answer branches everything else
 - **Multiple choice preferred** — Easier to answer than open-ended when possible
-- **YAGNI ruthlessly on plumbing** — Cut unnecessary backend layers, while preserving intentional UI polish and plain visitor-facing labels
+- **YAGNI ruthlessly** — Remove unnecessary features or layers from all designs, without stripping intentional polish or clear user-facing labels
 - **Explore alternatives** — Always propose 2-3 approaches before settling, leading with one clear default
 - **Incremental validation** — Present design, get approval before moving on
 - **Be flexible** — Go back and clarify when something doesn't make sense

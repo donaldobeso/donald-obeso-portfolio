@@ -13,18 +13,18 @@ const year = new Date().getFullYear();
 
 <footer
   id="contact"
-  class="paper-surface border-t border-paper-300 bg-paper-50 text-paper-950"
+  class="border-t border-canvas-800 bg-canvas-950 text-canvas-50"
 >
   <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
-    <div class="flex flex-col gap-8 border-b border-paper-300/80 pb-10 md:flex-row md:items-end md:justify-between">
-      <div class="space-y-2 max-w-lg">
-        <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-amber-700">
+    <div class="flex flex-col gap-8 border-b border-canvas-800 pb-10 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-lg space-y-2">
+        <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-amber-400">
           04 / Contact
         </p>
-        <h2 class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-paper-950">
-          Let's build something reliable.
+        <h2 class="font-display text-2xl font-semibold tracking-tight text-canvas-50 sm:text-3xl">
+          Let&rsquo;s build something reliable.
         </h2>
-        <p class="text-sm leading-relaxed text-paper-700">
+        <p class="text-sm leading-relaxed text-canvas-300">
           {profile.role} based in {profile.location}. {profile.availability}.
         </p>
       </div>
@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
             href={link.href}
             target={link.external ? '_blank' : undefined}
             rel={link.external ? 'noopener noreferrer' : undefined}
-            class="inline-flex items-center gap-2 rounded-lg border border-paper-300 bg-paper-100 px-4 py-2.5 text-sm font-medium text-paper-950 transition-colors duration-150 hover:border-paper-950 hover:bg-paper-950 hover:text-paper-50 active:scale-[0.98]"
+            class="inline-flex items-center gap-2 rounded-lg border border-canvas-700 bg-canvas-900 px-4 py-2.5 text-sm font-medium text-canvas-50 transition-colors duration-150 hover:border-amber-400 hover:text-amber-400 active:scale-[0.98]"
           >
             <span>{link.label}</span>
             {link.external && (
@@ -48,7 +48,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="mt-6 flex flex-col gap-2 font-mono text-xs text-paper-700 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-6 flex flex-col gap-2 font-mono text-xs text-canvas-400 sm:flex-row sm:items-center sm:justify-between">
       <p>
         © {year} {profile.name}
       </p>

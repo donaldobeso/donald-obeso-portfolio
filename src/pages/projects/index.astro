@@ -74,7 +74,7 @@ const groups = [
     </div>
   </section>
 
-  <div class="paper-surface blueprint-paper-seam bg-paper-50 text-paper-950">
+  <div class="workbench-surface text-canvas-50">
     <div class="mx-auto max-w-6xl space-y-14 px-4 py-14 sm:px-6 sm:py-16">
       {groups.map((group) => (
         <section id={group.key} class="scroll-mt-20">
@@ -94,7 +94,7 @@ const groups = [
                 project={project}
                 indexLabel={String(idx + 1).padStart(2, '0')}
                 variant={
-                  project.detailTier === 'walkthrough' ? 'light' : 'compact'
+                  project.detailTier === 'walkthrough' ? 'dark' : 'compact'
                 }
               />
             ))}

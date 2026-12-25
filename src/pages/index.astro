@@ -1,11 +1,11 @@
 ---
-import ArchitecturePipeline from '@/components/islands/ArchitecturePipeline';
 import BorderBeam from '@/components/islands/BorderBeam';
 import Badge from '@/components/ui/Badge.astro';
-import ProjectCard from '@/components/ui/ProjectCard.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPortfolioData } from '@/lib/content';
+import { sanitizeUrl } from '@/lib/security/sanitize';
+import { getProjectsForStackGroup } from '@/lib/ui/skill-links';
 
 export const prerender = false;
 
@@ -18,6 +18,53 @@ const spotlightProject =
   null;
 const spotlightPreviewLines =
   spotlightProject?.walkthroughSteps[0]?.snippet?.previewLines ?? [];
+const kleentechProject = projects.find(
+  (project) => project.slug === 'kleentech',
+);
+
+const heroSpecs = [
+  {
+    label: 'Projects',
+    value: `${projects.length} Shipped`,
+  },
+  ...(kleentechProject
+    ? [
+        {
+          label: 'KleenTech',
+          value: `${kleentechProject.walkthroughSteps.length} RBAC Roles`,
+        },
+      ]
+    : []),
+  ...(spotlightProject
+    ? [
+        {
+          label: spotlightProject.title,
+          value: `${spotlightProject.walkthroughSteps.length} CLI Profiles`,
+        },
+      ]
+    : []),
+  {
+    label: 'Location',
+    value: 'Cebu · UTC+8',
+  },
+];
+
+function getMiniRolePreviews(
+  steps: (typeof featuredProjects)[number]['walkthroughSteps'],
+) {
+  return [
+    { label: 'Receptionist POS', image: steps[1]?.images[0] ?? null },
+    { label: 'Technician Bay', image: steps[2]?.images[0] ?? null },
+    { label: 'Super Admin', image: steps[4]?.images[0] ?? null },
+  ].filter(
+    (
+      entry,
+    ): entry is {
+      label: string;
+      image: NonNullable<(typeof entry)['image']>;
+    } => entry.image !== null,
+  );
+}
 ---
 
 <BaseLayout
@@ -35,14 +82,14 @@ const spotlightPreviewLines =
           class="h-2 w-2 rounded-full bg-emerald-400"
         ></span>
         <span>CEBU, PH · UTC+8</span>
-        <span aria-hidden="true" class="text-canvas-700">
+        <span aria-hidden="true" class="text-canvas-400">
           •
         </span>
         <span class="text-canvas-50">{profile.availability}</span>
       </div>
 
       <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-        <div class="space-y-6 lg:col-span-7">
+        <div class="min-w-0 space-y-6 lg:col-span-7">
           <div class="space-y-3">
             <p class="font-mono text-xs uppercase tracking-[0.16em] text-cyan-400">
               {profile.role}
@@ -82,7 +129,7 @@ const spotlightPreviewLines =
         </div>
 
         {spotlightProject && (
-          <div class="lg:col-span-5">
+          <div class="min-w-0 lg:col-span-5">
             <a
               href={`/projects/${spotlightProject.slug}`}
               class="group relative block overflow-hidden rounded-xl border border-canvas-700 bg-canvas-900/95 p-6 shadow-2xl transition-colors duration-200 hover:border-cyan-400/60"
@@ -109,7 +156,7 @@ const spotlightPreviewLines =
                 </div>
 
                 {spotlightPreviewLines.length > 0 && (
-                  <div class="overflow-x-auto rounded-lg border border-canvas-800 bg-canvas-950 p-3.5 font-mono text-[11px] leading-5 text-canvas-300">
+                  <div class="overflow-hidden rounded-lg border border-canvas-800 bg-canvas-950 p-3.5 font-mono text-[11px] leading-5 text-canvas-300">
                     {spotlightPreviewLines.slice(0, 5).map((line, idx, arr) => (
                       <p class="truncate text-cyan-400/90">
                         {idx === arr.length - 1 ? '└─ ' : '├─ '}
@@ -123,7 +170,7 @@ const spotlightPreviewLines =
                   <span>Inspect walkthrough</span>
                   <span
                     aria-hidden="true"
-                    class="transition-transform duration-150 group-hover:translate-x-1"
+                    class="text-amber-400 transition-transform duration-150 group-hover:translate-x-1"
                   >
                     →
                   </span>
@@ -133,98 +180,391 @@ const spotlightPreviewLines =
           </div>
         )}
       </div>
+
+      <dl class="mt-12 grid grid-cols-2 gap-4 border-t border-canvas-800/80 pt-6 sm:grid-cols-4">
+        {heroSpecs.map((spec) => (
+          <div class="min-w-0 space-y-1">
+            <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-canvas-400">
+              {spec.label}
+            </dt>
+            <dd class="truncate font-display text-base font-semibold text-canvas-50 sm:text-lg">
+              {spec.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
-  <div class="paper-surface blueprint-paper-seam bg-paper-50 text-paper-950">
+  <div class="workbench-surface text-canvas-50">
     <section
       id="work"
-      class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-16"
+      class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-20"
     >
       <SectionHeader
         eyebrow="01 / Featured Work"
         title="Selected Case Studies"
-        description="Interactive walkthroughs covering system structure, role-based workflows, and engineering decisions."
+        description="Real screenshots, interactive profile indexes, and architecture choices behind shipped systems."
       />
 
-      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-        {featuredProjects.map((project, idx) => (
-          <ProjectCard
-            project={project}
-            indexLabel={`0${idx + 1}`}
-            variant={idx === 0 ? 'dark' : 'light'}
-          >
-            {idx === 0 && <BorderBeam client:visible slot="accent" />}
-          </ProjectCard>
-        ))}
+      <div class="mt-10 space-y-8">
+        {featuredProjects.map((project, idx) => {
+          const isReverse = idx % 2 === 1;
+          const isShowcaseOnly = project.sourceVisibility === 'showcase-only';
+          const leadImage = project.walkthroughSteps[0]?.images[0] ?? null;
+          const miniPreviews = leadImage
+            ? getMiniRolePreviews(project.walkthroughSteps)
+            : [];
+          const totalViews = project.walkthroughSteps.reduce(
+            (sum, step) => sum + step.images.length,
+            0,
+          );
+          const safeLiveUrl = sanitizeUrl(project.liveUrl);
+          const safeRepoUrl = sanitizeUrl(project.repoUrl);
+          const indexText = String(idx + 1).padStart(2, '0');
+          const primaryCommand =
+            project.walkthroughSteps[0]?.snippet?.command ?? null;
+
+          return (
+            <article class="blueprint-frame overflow-hidden rounded-xl p-5 sm:p-7">
+              <div class="grid grid-cols-1 items-center gap-7 lg:grid-cols-12">
+                <div
+                  class={`min-w-0 lg:col-span-7 ${
+                    isReverse ? 'lg:order-2' : ''
+                  }`}
+                >
+                  {leadImage ? (
+                    <div class="space-y-3">
+                      <div class="overflow-hidden rounded-lg border border-canvas-700 bg-canvas-950 shadow-xl">
+                        <div class="flex items-center justify-between gap-2 border-b border-canvas-800 bg-canvas-900/90 px-3.5 py-2">
+                          <div class="flex min-w-0 items-center gap-2">
+                            <span
+                              aria-hidden="true"
+                              class="h-2 w-2 shrink-0 rounded-full bg-emerald-400"
+                            />
+                            <span class="truncate font-mono text-[11px] text-canvas-300">
+                              {safeLiveUrl
+                                ? safeLiveUrl.replace(/^https:\/\//, '')
+                                : project.slug}
+                            </span>
+                          </div>
+                          <span class="shrink-0 font-mono text-[11px] text-cyan-400">
+                            {project.walkthroughSteps.length} Roles ·{' '}
+                            {totalViews} Views
+                          </span>
+                        </div>
+                        <a
+                          href={`/projects/${project.slug}`}
+                          class="block overflow-hidden"
+                        >
+                          <img
+                            src={leadImage.url}
+                            alt={leadImage.alt}
+                            width={leadImage.width}
+                            height={leadImage.height}
+                            loading="eager"
+                            class="aspect-video w-full object-cover object-top transition-transform duration-300 ease-out hover:scale-[1.015]"
+                          />
+                        </a>
+                      </div>
+
+                      {miniPreviews.length > 0 && (
+                        <div class="grid grid-cols-3 gap-2.5">
+                          {miniPreviews.map((mini) => (
+                            <a
+                              href={`/projects/${project.slug}`}
+                              class="group overflow-hidden rounded-md border border-canvas-800 bg-canvas-950 transition-colors hover:border-amber-400/60"
+                            >
+                              <div class="aspect-video overflow-hidden">
+                                <img
+                                  src={mini.image.url}
+                                  alt={mini.image.alt}
+                                  width={mini.image.width}
+                                  height={mini.image.height}
+                                  loading="eager"
+                                  class="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.03]"
+                                />
+                              </div>
+                              <p class="truncate border-t border-canvas-800 px-2 py-1 font-mono text-[10px] text-canvas-300">
+                                {mini.label}
+                              </p>
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div class="overflow-hidden rounded-lg border border-canvas-700 bg-canvas-950 p-4 sm:p-5">
+                      <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-canvas-800 pb-3">
+                        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-cyan-400">
+                          profiles.json · {project.walkthroughSteps.length}{' '}
+                          Profiles
+                        </span>
+                        <span class="font-mono text-[11px] text-canvas-400">
+                          19 modular skills
+                        </span>
+                      </div>
+
+                      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {project.walkthroughSteps.map((step) => (
+                          <div class="min-w-0 rounded-md border border-canvas-800 bg-canvas-900/75 px-3 py-2">
+                            <p class="font-mono text-[11px] font-medium text-amber-400">
+                              {step.label}
+                            </p>
+                            <p class="truncate text-xs text-canvas-300">
+                              {step.title}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      {primaryCommand && (
+                        <div
+                          tabindex="0"
+                          class="mt-3 overflow-x-auto rounded-md border border-canvas-800 bg-canvas-900/90 px-3.5 py-2.5 font-mono text-xs text-cyan-400"
+                        >
+                          <code class="whitespace-nowrap">
+                            {primaryCommand}
+                          </code>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <div
+                  class={`min-w-0 space-y-5 lg:col-span-5 ${
+                    isReverse ? 'lg:order-1' : ''
+                  }`}
+                >
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs font-medium text-amber-400">
+                      {indexText} /{' '}
+                      {isShowcaseOnly ? 'Private System' : 'Open Source'}
+                    </span>
+                    {isShowcaseOnly ? (
+                      <Badge tone="amber">
+                        Public Showcase · Core Source Private
+                      </Badge>
+                    ) : (
+                      <Badge tone="cyan">MIT · Zero Dependencies</Badge>
+                    )}
+                  </div>
+
+                  <div class="space-y-2.5">
+                    <h3 class="font-display text-2xl font-semibold leading-tight tracking-tight text-canvas-50 sm:text-3xl">
+                      {project.title}
+                    </h3>
+                    <p class="text-sm leading-relaxed text-canvas-300 sm:text-base">
+                      {project.summary}
+                    </p>
+                  </div>
+
+                  {project.stackGroups.length > 0 && (
+                    <ul class="space-y-2 border-l border-canvas-700 pl-4 text-sm text-canvas-300">
+                      {project.stackGroups.slice(0, 3).map((group) => (
+                        <li class="leading-snug">
+                          <span class="font-medium text-canvas-50">
+                            {group.label}:
+                          </span>{' '}
+                          {group.rationale}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {project.tags.length > 0 && (
+                    <div class="flex flex-wrap gap-1.5">
+                      {project.tags.slice(0, 5).map((tag) => (
+                        <Badge tone="neutral">{tag}</Badge>
+                      ))}
+                    </div>
+                  )}
+
+                  <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a
+                      href={`/projects/${project.slug}`}
+                      class="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-semibold text-canvas-950 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98]"
+                    >
+                      <span>
+                        {leadImage
+                          ? `Inspect ${project.walkthroughSteps.length}-Role Walkthrough`
+                          : `Explore ${project.walkthroughSteps.length} Profiles`}
+                      </span>
+                      <span aria-hidden="true" class="font-mono">
+                        →
+                      </span>
+                    </a>
+
+                    {safeLiveUrl ? (
+                      <a
+                        href={safeLiveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 rounded-lg border border-canvas-700 bg-canvas-950 px-4 py-2.5 text-sm font-medium text-canvas-50 transition-colors hover:border-cyan-400 hover:text-cyan-400"
+                      >
+                        <span>Live Demo</span>
+                        <span aria-hidden="true" class="font-mono text-xs">
+                          ↗
+                        </span>
+                      </a>
+                    ) : (
+                      safeRepoUrl && (
+                        <a
+                          href={safeRepoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 rounded-lg border border-canvas-700 bg-canvas-950 px-4 py-2.5 text-sm font-medium text-canvas-50 transition-colors hover:border-cyan-400 hover:text-cyan-400"
+                        >
+                          <span>GitHub</span>
+                          <span aria-hidden="true" class="font-mono text-xs">
+                            ↗
+                          </span>
+                        </a>
+                      )
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
 
     {moreProjects.length > 0 && (
       <section
         id="projects"
-        class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-14 sm:px-6 sm:pb-16"
+        class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-14 sm:px-6 sm:pb-20"
       >
         <SectionHeader
-          eyebrow="02 / More Projects"
+          eyebrow="02 / Build Ledger"
           title="Additional Builds"
           description="Cross-platform mobile and desktop applications built with C# .NET MAUI and Visual Basic .NET."
         >
           <a
             slot="action"
             href="/projects"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-paper-300 bg-paper-100 px-3.5 py-2 font-mono text-xs font-medium text-paper-950 transition-colors duration-150 hover:border-paper-950 hover:bg-paper-950 hover:text-paper-50"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-canvas-700 bg-canvas-900 px-3.5 py-2 font-mono text-xs font-medium text-canvas-50 transition-colors duration-150 hover:border-amber-400 hover:text-amber-400"
           >
             <span>All Projects</span>
             <span aria-hidden="true">→</span>
           </a>
         </SectionHeader>
 
-        <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {moreProjects.map((project) => (
-            <ProjectCard project={project} variant="compact" />
-          ))}
+        <div class="blueprint-frame mt-8 overflow-hidden rounded-xl">
+          <div
+            aria-hidden="true"
+            class="hidden border-b border-canvas-800 bg-canvas-950/90 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-canvas-400 md:grid md:grid-cols-12 md:gap-4"
+          >
+            <span class="md:col-span-1">ID</span>
+            <span class="md:col-span-5">Project</span>
+            <span class="md:col-span-3">Stack</span>
+            <span class="md:col-span-2">Updated</span>
+            <span class="md:col-span-1 md:text-right">Link</span>
+          </div>
+
+          <div class="divide-y divide-canvas-800">
+            {moreProjects.map((project, idx) => (
+              <a
+                href={`/projects/${project.slug}`}
+                class="group grid grid-cols-1 items-center gap-3 px-5 py-4 transition-colors hover:bg-canvas-800/50 md:grid-cols-12 md:gap-4"
+              >
+                <span class="font-mono text-xs text-amber-400 md:col-span-1">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+
+                <div class="min-w-0 space-y-1 md:col-span-5">
+                  <h3 class="font-display text-lg font-semibold tracking-tight text-canvas-50 group-hover:text-amber-400">
+                    {project.title}
+                  </h3>
+                  <p class="line-clamp-2 text-xs leading-relaxed text-canvas-300">
+                    {project.summary}
+                  </p>
+                </div>
+
+                <p class="min-w-0 font-mono text-xs text-cyan-400 md:col-span-3">
+                  {project.tags.slice(0, 3).join(' · ')}
+                </p>
+
+                <span class="font-mono text-xs text-canvas-400 md:col-span-2">
+                  {project.updatedAt ?? '—'}
+                </span>
+
+                <span class="font-mono text-xs font-medium text-canvas-50 transition-transform group-hover:translate-x-0.5 md:col-span-1 md:text-right">
+                  View <span class="text-amber-400">→</span>
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
     )}
 
     <section
       id="skills"
-      class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-20"
+      class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24"
     >
       <SectionHeader
-        eyebrow="03 / Skills & Architecture"
-        title="Core Tech Stack"
-        description="Languages, frameworks, databases, and verification tools used across shipped web, mobile, and desktop projects."
+        eyebrow="03 / Skills Matrix"
+        title="Proven Tech Stack"
+        description="Languages, frameworks, databases, and tooling linked directly to the projects where they are used."
       />
 
-      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {stackGroups.map((group) => (
-          <article class="blueprint-tick-card rounded-xl border border-paper-300 bg-paper-100 p-6">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-display text-lg font-semibold tracking-tight text-paper-950">
-                  {group.label}
-                </h3>
-                <span class="font-mono text-xs text-amber-700">
-                  {String(group.order).padStart(2, '0')}
-                </span>
-              </div>
-              <p class="text-sm leading-relaxed text-paper-700">
-                {group.rationale}
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                {group.tools.map((tool) => (
-                  <Badge tone="neutral">{tool}</Badge>
-                ))}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+      <div class="blueprint-frame mt-8 overflow-hidden rounded-xl">
+        <div
+          aria-hidden="true"
+          class="hidden border-b border-canvas-800 bg-canvas-950/90 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-canvas-400 lg:grid lg:grid-cols-12 lg:gap-5"
+        >
+          <span class="lg:col-span-4">Domain &amp; Focus</span>
+          <span class="lg:col-span-4">Technologies</span>
+          <span class="lg:col-span-4">Proven In</span>
+        </div>
 
-      <div class="mt-6">
-        <ArchitecturePipeline client:visible />
+        <div class="divide-y divide-canvas-800">
+          {stackGroups.map((group) => {
+            const linkedProjects = getProjectsForStackGroup(group, projects);
+            return (
+              <div class="grid grid-cols-1 items-start gap-5 p-5 sm:p-6 lg:grid-cols-12">
+                <div class="min-w-0 space-y-1.5 lg:col-span-4">
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-xs font-medium text-amber-400">
+                      {String(group.order).padStart(2, '0')}
+                    </span>
+                    <h3 class="font-display text-lg font-semibold tracking-tight text-canvas-50">
+                      {group.label}
+                    </h3>
+                  </div>
+                  <p class="text-sm leading-relaxed text-canvas-300">
+                    {group.rationale}
+                  </p>
+                </div>
+
+                <div class="flex min-w-0 flex-wrap gap-2 lg:col-span-4">
+                  {group.tools.map((tool) => (
+                    <span class="rounded-md border border-canvas-700 bg-canvas-950/90 px-2.5 py-1 font-mono text-xs text-canvas-50">
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+
+                <div class="flex min-w-0 flex-wrap gap-2 lg:col-span-4">
+                  {linkedProjects.map((project) => (
+                    <a
+                      href={`/projects/${project.slug}`}
+                      class="inline-flex max-w-full items-center gap-1.5 rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 font-mono text-xs text-cyan-400 transition-colors hover:border-amber-400 hover:bg-amber-400/10 hover:text-amber-400"
+                    >
+                      <span class="truncate">{project.title}</span>
+                      <span aria-hidden="true" class="shrink-0">
+                        →
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   </div>

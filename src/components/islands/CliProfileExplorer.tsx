@@ -69,14 +69,14 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
       className="space-y-6"
       aria-label="ignition-kit CLI profile explorer"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper-300/80 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-canvas-800 pb-4">
         <div className="space-y-1">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-amber-700">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-amber-400">
             Interactive Profile Explorer
           </p>
-          <p className="text-sm text-paper-700">
+          <p className="text-sm text-canvas-300">
             Select any of the {steps.length} profiles from{' '}
-            <code className="font-mono text-xs text-paper-950">
+            <code className="font-mono text-xs text-cyan-400">
               profiles.json
             </code>{' '}
             to preview copied files and bootstrap command.
@@ -88,7 +88,7 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
             href={repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-paper-300 bg-paper-100 px-3.5 py-2 font-mono text-xs font-medium text-paper-950 transition-colors hover:border-paper-950"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-canvas-700 bg-canvas-900 px-3.5 py-2 font-mono text-xs font-medium text-canvas-50 transition-colors hover:border-cyan-400 hover:text-cyan-400"
           >
             <span>View on GitHub</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -112,8 +112,8 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
               onClick={() => selectStep(idx)}
               className={`rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition-colors cursor-pointer ${
                 selected
-                  ? 'border-canvas-950 bg-canvas-950 text-amber-400'
-                  : 'border-paper-300 bg-paper-100 text-paper-900 hover:border-paper-900/50 hover:bg-paper-200/70'
+                  ? 'border-amber-400 bg-amber-400/15 text-amber-400'
+                  : 'border-canvas-700 bg-canvas-900/90 text-canvas-300 hover:border-canvas-400 hover:text-canvas-50'
               }`}
             >
               {step.label}
@@ -122,30 +122,30 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
         })}
       </div>
 
-      <div className="blueprint-tick-card overflow-hidden rounded-xl border border-paper-300 bg-paper-100">
+      <div className="blueprint-frame overflow-hidden rounded-xl">
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="space-y-4 p-6 lg:col-span-5">
+          <div className="min-w-0 space-y-4 p-6 lg:col-span-5">
             <div className="flex items-center justify-between gap-2 font-mono text-xs">
-              <span className="text-amber-700">{activeStep.label}</span>
-              <span className="text-paper-700">
+              <span className="text-amber-400">{activeStep.label}</span>
+              <span className="text-canvas-400">
                 Profile {activeIndex + 1} of {steps.length}
               </span>
             </div>
 
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-paper-950">
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-canvas-50">
               {activeStep.title}
             </h2>
 
-            <p className="text-sm leading-relaxed text-paper-700">
+            <p className="text-sm leading-relaxed text-canvas-300">
               {activeStep.caption}
             </p>
 
-            <ul className="space-y-2.5 pt-1 text-sm leading-relaxed text-paper-900">
+            <ul className="space-y-2.5 pt-1 text-sm leading-relaxed text-canvas-300">
               {activeStep.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-700"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400"
                   />
                   <span>{item}</span>
                 </li>
@@ -153,7 +153,7 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
             </ul>
           </div>
 
-          <div className="flex flex-col justify-between gap-4 bg-canvas-950 p-5 text-canvas-50 sm:p-6 lg:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between gap-4 border-t border-canvas-800 bg-canvas-950 p-5 text-canvas-50 sm:p-6 lg:col-span-7 lg:border-l lg:border-t-0">
             {activeStep.snippet && (
               <>
                 <div className="space-y-2">
@@ -185,7 +185,10 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
                     </button>
                   </div>
 
-                  <pre className="overflow-x-auto rounded-lg border border-canvas-800 bg-canvas-900/80 p-3.5 font-mono text-xs leading-6 text-amber-400">
+                  <pre
+                    tabIndex={0}
+                    className="overflow-x-auto rounded-lg border border-canvas-800 bg-canvas-900/80 p-3.5 font-mono text-xs leading-6 text-amber-400"
+                  >
                     <code>{activeStep.snippet.command}</code>
                   </pre>
                 </div>
@@ -194,7 +197,10 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
                   <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-canvas-400">
                     Files Copied into Target Repo
                   </p>
-                  <div className="overflow-x-auto rounded-lg border border-canvas-800 bg-canvas-900/50 p-4 font-mono text-xs leading-6 text-canvas-300">
+                  <div
+                    tabIndex={0}
+                    className="overflow-x-auto rounded-lg border border-canvas-800 bg-canvas-900/50 p-4 font-mono text-xs leading-6 text-canvas-300"
+                  >
                     {activeStep.snippet.previewLines.map((line, idx, arr) => (
                       <p key={line} className="whitespace-pre">
                         <span className="text-canvas-400">

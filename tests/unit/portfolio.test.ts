@@ -7,6 +7,7 @@ import {
   getActiveContactLinks,
   getSafeAvatarUrl,
 } from '@/lib/ui/profile-slots';
+import { getProjectsForStackGroup } from '@/lib/ui/skill-links';
 
 function makeProject(overrides: Partial<ProjectItem>): ProjectItem {
   return {
@@ -265,5 +266,64 @@ describe('profile optional slots', () => {
       getActiveContactLinks(prefixed).find((link) => link.kind === 'email')
         ?.href,
     ).toBe('mailto:hi@example.com');
+  });
+});
+
+describe('getProjectsForStackGroup', () => {
+  it('links each seeded stack group to the exact matching projects', async () => {
+    const prev = process.env.SANITY_USE_SEED_FALLBACK;
+    process.env.SANITY_USE_SEED_FALLBACK = 'true';
+    try {
+      const data = await getPortfolioData();
+      const byLabel = new Map(
+        data.stackGroups.map((group) => [
+          group.label,
+          getProjectsForStackGroup(group, data.projects).map(
+            (project) => project.slug,
+          ),
+        ]),
+      );
+
+      expect(byLabel.get('Languages & Frontend')).toEqual([
+        'ignition-kit',
+        'kleentech',
+      ]);
+      expect(byLabel.get('Backend, Cloud & Database')).toEqual([
+        'kleentech',
+        'studysync',
+        'pet-adoption-system-vb-net',
+      ]);
+      expect(byLabel.get('Mobile & Desktop (.NET)')).toEqual([
+        'studysync',
+        'pet-adoption-system-vb-net',
+      ]);
+      expect(byLabel.get('Testing & Dev Tooling')).toEqual([
+        'ignition-kit',
+        'kleentech',
+      ]);
+    } finally {
+      if (prev === undefined) {
+        delete process.env.SANITY_USE_SEED_FALLBACK;
+      } else {
+        process.env.SANITY_USE_SEED_FALLBACK = prev;
+      }
+    }
+  });
+
+  it('links future custom projects dynamically without hardcoded slugs', () => {
+    const group = {
+      order: 2,
+      label: 'Backend, Cloud & Database',
+      rationale: 'Relational data and cloud sync.',
+      tools: ['PostgreSQL 17', 'Supabase'],
+    };
+    const futureProject = makeProject({
+      slug: 'future-uptime-monitor',
+      title: 'Uptime Monitor',
+      tags: ['PostgreSQL', 'API'],
+    });
+    expect(getProjectsForStackGroup(group, [futureProject])).toEqual([
+      { slug: 'future-uptime-monitor', title: 'Uptime Monitor' },
+    ]);
   });
 });

@@ -154,7 +154,7 @@ const metadataRows = [
     </div>
   </section>
 
-  <div class="paper-surface blueprint-paper-seam bg-paper-50 text-paper-950">
+  <div class="workbench-surface text-canvas-50">
     <div class="mx-auto max-w-6xl space-y-12 px-4 py-14 sm:px-6 sm:py-16">
       {project.detailTier === 'walkthrough' && hasImages ? (
         <ScreenshotWalkthrough
@@ -174,28 +174,28 @@ const metadataRows = [
       ) : (
         <section
           aria-label="Project overview"
-          class="blueprint-tick-card rounded-xl border border-paper-300 bg-paper-100 p-6 sm:p-8"
+          class="blueprint-frame rounded-xl p-6 sm:p-8"
         >
-          <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-amber-700">
+          <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-amber-400">
             Repository Snapshot
           </p>
-          <h2 class="mt-1 font-display text-2xl font-semibold tracking-tight text-paper-950">
+          <h2 class="mt-1 font-display text-2xl font-semibold tracking-tight text-canvas-50">
             Technical Summary
           </h2>
 
-          <dl class="mt-6 grid grid-cols-1 gap-5 border-t border-paper-200 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+          <dl class="mt-6 grid grid-cols-1 gap-5 border-t border-canvas-800 pt-6 sm:grid-cols-2 lg:grid-cols-4">
             {metadataRows.map((row) => (
-              <div class="space-y-1">
-                <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-700">
+              <div class="min-w-0 space-y-1">
+                <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-canvas-400">
                   {row.label}
                 </dt>
-                <dd class="text-sm font-medium text-paper-950">{row.value}</dd>
+                <dd class="text-sm font-medium text-canvas-50">{row.value}</dd>
               </div>
             ))}
           </dl>
 
           {project.tags.length > 0 && (
-            <div class="mt-6 flex flex-wrap gap-1.5 border-t border-paper-200 pt-5">
+            <div class="mt-6 flex flex-wrap gap-1.5 border-t border-canvas-800 pt-5">
               {project.tags.map((tag) => (
                 <Badge tone="neutral">{tag}</Badge>
               ))}
@@ -203,13 +203,13 @@ const metadataRows = [
           )}
 
           {(safeLiveUrl || safeRepoUrl) && (
-            <div class="mt-6 flex flex-wrap gap-3 border-t border-paper-200 pt-5">
+            <div class="mt-6 flex flex-wrap gap-3 border-t border-canvas-800 pt-5">
               {safeRepoUrl && (
                 <a
                   href={safeRepoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-lg bg-canvas-950 px-4 py-2 font-mono text-xs font-medium text-canvas-50 transition-colors hover:bg-canvas-800"
+                  class="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2 font-mono text-xs font-semibold text-canvas-950 transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
                 >
                   <span>View Repository</span>
                   <span aria-hidden="true">↗</span>
@@ -220,7 +220,7 @@ const metadataRows = [
                   href={safeLiveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-lg border border-paper-300 bg-paper-50 px-4 py-2 font-mono text-xs font-medium text-paper-950 transition-colors hover:border-paper-950"
+                  class="inline-flex items-center gap-2 rounded-lg border border-canvas-700 bg-canvas-950 px-4 py-2 font-mono text-xs font-medium text-canvas-50 transition-colors hover:border-cyan-400 hover:text-cyan-400"
                 >
                   <span>Open Live Demo</span>
                   <span aria-hidden="true">↗</span>
@@ -232,13 +232,13 @@ const metadataRows = [
       )}
 
       {project.caseStudyBlocks.length > 0 && (
-        <section class="border-t border-paper-300/80 pt-10">
+        <section class="border-t border-canvas-800 pt-10">
           <SafeBlockRenderer blocks={project.caseStudyBlocks} />
         </section>
       )}
 
       {project.stackGroups.length > 0 && (
-        <section class="border-t border-paper-300/80 pt-10">
+        <section class="border-t border-canvas-800 pt-10">
           <StackRationale groups={project.stackGroups} />
         </section>
       )}
@@ -246,17 +246,17 @@ const metadataRows = [
       {(prevProject || nextProject) && (
         <nav
           aria-label="Adjacent projects"
-          class="grid grid-cols-1 gap-4 border-t border-paper-300/80 pt-10 sm:grid-cols-2"
+          class="grid grid-cols-1 gap-4 border-t border-canvas-800 pt-10 sm:grid-cols-2"
         >
           {prevProject ? (
             <a
               href={`/projects/${prevProject.slug}`}
-              class="group rounded-xl border border-paper-300 bg-paper-100 p-5 transition-colors hover:border-paper-950"
+              class="blueprint-frame group rounded-xl p-5 transition-colors hover:border-amber-400/60"
             >
-              <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-700">
+              <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-canvas-400">
                 ← Previous Project
               </p>
-              <p class="mt-1 font-display text-lg font-semibold text-paper-950 group-hover:text-amber-700">
+              <p class="mt-1 font-display text-lg font-semibold text-canvas-50 group-hover:text-amber-400">
                 {prevProject.title}
               </p>
             </a>
@@ -267,12 +267,12 @@ const metadataRows = [
           {nextProject && (
             <a
               href={`/projects/${nextProject.slug}`}
-              class="group rounded-xl border border-paper-300 bg-paper-100 p-5 text-left transition-colors hover:border-paper-950 sm:text-right"
+              class="blueprint-frame group rounded-xl p-5 text-left transition-colors hover:border-amber-400/60 sm:text-right"
             >
-              <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-700">
+              <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-canvas-400">
                 Next Project →
               </p>
-              <p class="mt-1 font-display text-lg font-semibold text-paper-950 group-hover:text-amber-700">
+              <p class="mt-1 font-display text-lg font-semibold text-canvas-50 group-hover:text-amber-400">
                 {nextProject.title}
               </p>
             </a>

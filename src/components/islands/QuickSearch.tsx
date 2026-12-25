@@ -248,7 +248,7 @@ export default function QuickSearch({ projects, stackGroups }: Props) {
           />
 
           <motion.div
-            className="relative z-[var(--z-base)] w-full max-w-xl overflow-hidden rounded-xl border border-paper-300 bg-paper-100 text-paper-950 shadow-2xl"
+            className="relative z-[var(--z-base)] w-full max-w-xl overflow-hidden rounded-xl border border-canvas-700 bg-canvas-900 text-canvas-50 shadow-2xl"
             initial={
               prefersReducedMotion ? false : { opacity: 0, y: -8, scale: 0.98 }
             }
@@ -260,9 +260,9 @@ export default function QuickSearch({ projects, stackGroups }: Props) {
             }
             transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
           >
-            <div className="flex items-center gap-3 border-b border-paper-200 px-4 py-3">
+            <div className="flex items-center gap-3 border-b border-canvas-800 px-4 py-3">
               <Search
-                className="h-4 w-4 shrink-0 text-amber-700"
+                className="h-4 w-4 shrink-0 text-amber-400"
                 aria-hidden="true"
               />
               <input
@@ -276,13 +276,13 @@ export default function QuickSearch({ projects, stackGroups }: Props) {
                 onKeyDown={handleInputKeyDown}
                 placeholder="Search projects, skills, or sections..."
                 aria-label="Search projects, skills, or sections"
-                className="w-full bg-transparent text-sm text-paper-950 placeholder:text-paper-700 focus-visible:outline-none"
+                className="w-full bg-transparent text-sm text-canvas-50 placeholder:text-canvas-400 focus-visible:outline-none"
               />
               <button
                 type="button"
                 onClick={closeDialog}
                 aria-label="Close search"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-paper-300 bg-paper-50 text-paper-700 transition-colors hover:bg-paper-200 hover:text-paper-950 cursor-pointer"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-canvas-700 bg-canvas-950 text-canvas-300 transition-colors hover:border-amber-400 hover:text-canvas-50 cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -290,7 +290,7 @@ export default function QuickSearch({ projects, stackGroups }: Props) {
 
             <div className="max-h-80 overflow-y-auto p-2" role="listbox">
               {filtered.length === 0 ? (
-                <p className="px-3 py-8 text-center text-sm text-paper-700">
+                <p className="px-3 py-8 text-center text-sm text-canvas-300">
                   No matches found for &ldquo;{query}&rdquo;.
                 </p>
               ) : (
@@ -309,43 +309,39 @@ export default function QuickSearch({ projects, stackGroups }: Props) {
                       }}
                       className={`flex items-start justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${
                         isActive
-                          ? 'bg-canvas-950 text-canvas-50'
-                          : 'text-paper-950 hover:bg-paper-200/80'
+                          ? 'bg-canvas-800 text-canvas-50 ring-1 ring-amber-400/40'
+                          : 'text-canvas-300 hover:bg-canvas-850/70'
                       }`}
                     >
                       <div className="flex min-w-0 items-start gap-3">
                         <span
                           className={`mt-0.5 ${
-                            isActive ? 'text-amber-400' : 'text-cyan-700'
+                            isActive ? 'text-amber-400' : 'text-cyan-400'
                           }`}
                         >
                           {groupIcon(item.group)}
                         </span>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="truncate text-sm font-medium">
+                            <span className="truncate text-sm font-medium text-canvas-50">
                               {item.title}
                             </span>
                             <span
                               className={`shrink-0 font-mono text-[10px] uppercase tracking-wider ${
-                                isActive ? 'text-canvas-300' : 'text-paper-700'
+                                isActive ? 'text-amber-400' : 'text-canvas-400'
                               }`}
                             >
                               {item.group}
                             </span>
                           </div>
-                          <p
-                            className={`truncate text-xs ${
-                              isActive ? 'text-canvas-300' : 'text-paper-700'
-                            }`}
-                          >
+                          <p className="truncate text-xs text-canvas-300">
                             {item.subtitle}
                           </p>
                         </div>
                       </div>
                       <ArrowUpRight
                         className={`mt-1 h-4 w-4 shrink-0 ${
-                          isActive ? 'text-amber-400' : 'text-paper-400'
+                          isActive ? 'text-amber-400' : 'text-canvas-400'
                         }`}
                         aria-hidden="true"
                       />

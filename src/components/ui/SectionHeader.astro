@@ -6,11 +6,15 @@ interface Props {
   tone?: 'light' | 'dark';
 }
 
-const { eyebrow, title, description, tone = 'light' } = Astro.props;
+const { eyebrow, title, description, tone = 'dark' } = Astro.props;
 const isDark = tone === 'dark';
 ---
 
-<div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b pb-5 border-paper-300/80">
+<div
+  class={`flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b pb-5 ${
+    isDark ? 'border-canvas-800' : 'border-paper-300/80'
+  }`}
+>
   <div class="space-y-2 max-w-2xl">
     <p
       class={`font-mono text-xs font-medium uppercase tracking-[0.14em] ${

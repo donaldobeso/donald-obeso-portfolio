@@ -199,12 +199,20 @@
       }
     ],
     "caseStudyBlocks": [
-      { "type": "heading", "level": 2, "text": "Problem" },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Problem"
+      },
       {
         "type": "paragraph",
         "text": "Starting new projects with AI coding assistants often repeats the same setup mistakes: vague specs, skipped verification, inconsistent security hygiene, and bloated instruction files copied blindly from repo to repo."
       },
-      { "type": "heading", "level": 2, "text": "Three-Layer Architecture" },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Three-Layer Architecture"
+      },
       {
         "type": "list",
         "items": [
@@ -213,7 +221,11 @@
           "Applied Learning — Practical kickoff, learning maps, and continual-learning capture durable lessons back into AGENTS.md"
         ]
       },
-      { "type": "heading", "level": 2, "text": "4-Stage Verification" },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "4-Stage Verification"
+      },
       {
         "type": "list",
         "items": [
@@ -290,25 +302,25 @@
             "url": "/images/projects/kleentech/screenshot_customer-landing-page.webp",
             "alt": "KleenTech customer landing page showcasing multi-branch automotive detailing services",
             "width": 1440,
-            "height": 900
+            "height": 680
           },
           {
             "url": "/images/projects/kleentech/screenshot_customer_booking-form.webp",
             "alt": "KleenTech 5-step online booking wizard for scheduling detailing services",
             "width": 1440,
-            "height": 900
+            "height": 674
           },
           {
             "url": "/images/projects/kleentech/screenshot_customer-appointment.webp",
             "alt": "KleenTech live customer appointment tracking and history view",
             "width": 1440,
-            "height": 900
+            "height": 684
           },
           {
             "url": "/images/projects/kleentech/screenshot_customer_membership.webp",
             "alt": "KleenTech tiered club memberships and monthly session quotas",
             "width": 1440,
-            "height": 900
+            "height": 681
           }
         ],
         "snippet": null
@@ -328,13 +340,13 @@
             "url": "/images/projects/kleentech/screenshot_receptionist_darkmode.webp",
             "alt": "KleenTech receptionist detailing bay grid in dark mode",
             "width": 1440,
-            "height": 900
+            "height": 688
           },
           {
             "url": "/images/projects/kleentech/screenshot_receptionist_lightmode.webp",
             "alt": "KleenTech receptionist POS cashier dashboard in light mode",
             "width": 1440,
-            "height": 900
+            "height": 687
           }
         ],
         "snippet": null
@@ -354,13 +366,13 @@
             "url": "/images/projects/kleentech/screenshot_technician.webp",
             "alt": "KleenTech technician station bay terminal desktop view",
             "width": 1440,
-            "height": 900
+            "height": 690
           },
           {
             "url": "/images/projects/kleentech/screenshot_technician-mobile.webp",
             "alt": "KleenTech technician mobile queue interface",
-            "width": 750,
-            "height": 1334
+            "width": 1440,
+            "height": 648
           }
         ],
         "snippet": null
@@ -380,7 +392,7 @@
             "url": "/images/projects/kleentech/screenshot_branch-manager.webp",
             "alt": "KleenTech branch manager shift schedule matrix",
             "width": 1440,
-            "height": 900
+            "height": 688
           }
         ],
         "snippet": null
@@ -400,19 +412,27 @@
             "url": "/images/projects/kleentech/screenshot_super-admin.webp",
             "alt": "KleenTech super admin executive governance and financial ledger",
             "width": 1440,
-            "height": 900
+            "height": 690
           }
         ],
         "snippet": null
       }
     ],
     "caseStudyBlocks": [
-      { "type": "heading", "level": 2, "text": "Scope & Private Core" },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Scope & Private Core"
+      },
       {
         "type": "paragraph",
         "text": "KleenTech is a client-based capstone platform engineered for a 4-branch automotive detailing network across Cebu (configurable by Super Admins). The public repository shares documentation, TypeScript domain contracts, and screenshots while application source code stays private."
       },
-      { "type": "heading", "level": 2, "text": "Operational Highlights" },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Operational Highlights"
+      },
       {
         "type": "list",
         "items": [
@@ -422,7 +442,11 @@
           "Dual-channel real-time notifications across Supabase Realtime and Web Push VAPID"
         ]
       },
-      { "type": "heading", "level": 2, "text": "Database & Security Guardrails" },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Database & Security Guardrails"
+      },
       {
         "type": "list",
         "items": [

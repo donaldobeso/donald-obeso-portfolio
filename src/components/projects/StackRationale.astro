@@ -1,0 +1,49 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import type { ProjectStackGroup } from '@/lib/content/types';
+
+interface Props {
+  groups: ProjectStackGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+{groups.length > 0 && (
+  <section class="space-y-5">
+    <div class="border-b border-paper-300/80 pb-3">
+      <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-amber-700">
+        Architecture &amp; Stack Decisions
+      </p>
+      <h2 class="mt-1 font-display text-2xl font-semibold tracking-tight text-paper-950">
+        Why These Tools
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {groups.map((group, idx) => (
+        <article class="blueprint-tick-card flex flex-col justify-between rounded-xl border border-paper-300 bg-paper-100 p-5">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-display text-lg font-semibold leading-snug tracking-tight text-paper-950">
+                {group.label}
+              </h3>
+              <span class="shrink-0 font-mono text-xs font-medium text-amber-700">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+            </div>
+            <p class="text-sm leading-relaxed text-paper-700">
+              {group.rationale}
+            </p>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-1.5 border-t border-paper-200 pt-3">
+            {group.tools.map((tool) => (
+              <Badge tone="neutral">{tool}</Badge>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

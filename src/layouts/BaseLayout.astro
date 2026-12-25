@@ -1,0 +1,83 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import QuickSearch from '@/components/islands/QuickSearch';
+import SiteFooter from '@/components/ui/SiteFooter.astro';
+import SiteNav from '@/components/ui/SiteNav.astro';
+import type { ProjectItem, SiteProfile, StackGroup } from '@/lib/content/types';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  profile: SiteProfile;
+  projects: ProjectItem[];
+  stackGroups: StackGroup[];
+}
+
+const { title, description, profile, projects, stackGroups } = Astro.props;
+
+const searchProjects = projects.map((project) => ({
+  slug: project.slug,
+  title: project.title,
+  summary: project.summary,
+  tags: project.tags,
+  language: project.language,
+  detailTier: project.detailTier,
+}));
+
+const searchStacks = stackGroups.map((group) => ({
+  label: group.label,
+  tools: group.tools,
+}));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link
+      rel="preconnect"
+      href="https://cdn.fontshare.com"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&f[]=jetbrains-mono@400,500&display=swap"
+    />
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen bg-paper-50 text-paper-950 font-sans antialiased selection:bg-amber-400/30 selection:text-paper-950">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[var(--z-skip-link)] focus:rounded-lg focus:bg-canvas-950 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-canvas-50"
+    >
+      Skip to content
+    </a>
+
+    <SiteNav profile={profile} />
+
+    <main id="main-content" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+
+    <SiteFooter profile={profile} />
+
+    <QuickSearch
+      client:idle
+      projects={searchProjects}
+      stackGroups={searchStacks}
+    />
+
+    <script>
+      document.addEventListener('astro:after-swap', () => {
+        if (!window.location.hash) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      });
+    </script>
+  </body>
+</html>

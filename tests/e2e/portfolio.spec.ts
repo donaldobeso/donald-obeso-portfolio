@@ -138,7 +138,7 @@ test('home page shows clean hero, 2 LIVE radar, About Me, compact Projects table
     hero.getByRole('heading', { name: /Donald Obeso/i }),
   ).toBeVisible();
   await expect(
-    hero.getByText(/Specializing in web development/i),
+    hero.getByText(/entry-level jobs and open to internships/i),
   ).toBeVisible();
   await expect(hero.getByText(/virtual assistant/i)).toBeVisible();
   await expect(hero.locator('a', { hasText: /^GitHub/i })).toHaveCount(0);

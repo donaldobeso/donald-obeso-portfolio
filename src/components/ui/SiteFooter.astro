@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
           Contact me.
         </h2>
         <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
-          {profile.role} based in {profile.location}. {profile.availability}.
+          {profile.availability.replace(/\.$/, '')}.
         </p>
         {bareEmail && (
           <p class="pt-1 font-mono text-xs text-ink-muted sm:text-sm">

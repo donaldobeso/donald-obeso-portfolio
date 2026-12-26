@@ -43,6 +43,12 @@ function makeProfile(overrides: Partial<SiteProfile> = {}): SiteProfile {
     linkedinUrl: null,
     avatarUrl: null,
     resumeUrl: null,
+    aboutParagraphs: [],
+    languagesSpoken: [],
+    strengths: [],
+    timeline: [],
+    credentials: [],
+    testimonials: [],
     ...overrides,
   };
 }
@@ -138,10 +144,28 @@ describe('seed portfolio data', () => {
     try {
       const data = await getPortfolioData();
       expect(data.dataSource).toBe('seed');
-      expect(data.profile.email).toBeNull();
+      expect(data.profile.email).toBe('donaldobeso15@gmail.com');
       expect(data.profile.linkedinUrl).toBeNull();
       expect(data.profile.avatarUrl).toBeNull();
       expect(data.profile.resumeUrl).toBeNull();
+      expect(data.profile.aboutParagraphs.length).toBeGreaterThanOrEqual(2);
+      expect(data.profile.languagesSpoken).toEqual([
+        'English',
+        'Filipino',
+        'Cebuano',
+      ]);
+      expect(data.profile.strengths.length).toBeGreaterThanOrEqual(4);
+      expect(data.profile.timeline).toHaveLength(2);
+      expect(data.profile.timeline[0]?.organization).toContain(
+        'Cebu Technological University',
+      );
+      expect(data.profile.credentials).toEqual([]);
+      expect(data.profile.testimonials).toEqual([]);
+
+      const serializedProfile = JSON.stringify(data.profile).toLowerCase();
+      for (const secret of ['0929', '0922', 'lipata', 'minglanilla']) {
+        expect(serializedProfile).not.toContain(secret);
+      }
 
       expect(data.stackGroups).toHaveLength(4);
       expect(data.stackGroups.map((group) => group.order)).toEqual([

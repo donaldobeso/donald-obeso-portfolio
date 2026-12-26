@@ -64,7 +64,9 @@ async function assertNoOverflowOrClippedFrames(page: Page, route: string) {
       );
     }
 
-    const frames = document.querySelectorAll('.atelier-panel, .media-bezel');
+    const frames = document.querySelectorAll(
+      '[data-floating-nav], .beam-wrap, .atelier-panel, .media-bezel',
+    );
     for (const frame of frames) {
       const frameRect = frame.getBoundingClientRect();
       if (frameRect.right > window.innerWidth + 2) {
@@ -111,15 +113,39 @@ test('all public routes render without overflow, frame clipping, or runtime erro
   expect(errors.failedRequests, 'failed local requests').toEqual([]);
 });
 
-test('home page shows compact panel grid, inline project switcher, proven skills, and Search nav', async ({
+test('home page shows radar, complete about/education timeline, inline work switcher, skills ledger, and Search nav', async ({
   page,
 }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
 
   const bodyText = await page.evaluate(() => document.body.innerText);
-  expect(bodyText.toLowerCase()).not.toContain('sanity');
-  expect(bodyText.toLowerCase()).not.toContain('groq');
+  const lower = bodyText.toLowerCase();
+  for (const forbidden of [
+    'sanity',
+    'groq',
+    '0929',
+    '0922',
+    'lipata',
+    'minglanilla',
+  ]) {
+    expect(lower).not.toContain(forbidden);
+  }
   expect(bodyText).not.toContain('⌘K');
+
+  await expect(page.getByText('Cebu City, Philippines')).toBeVisible();
+  await expect(page.getByText('10.3157° N, 123.8854° E')).toBeVisible();
+  await expect(
+    page.locator('[aria-label="Current local time in Cebu"]'),
+  ).toHaveText(/\b\d{2}:\d{2}:\d{2}\b/);
+
+  const aboutSection = page.locator('#about');
+  await expect(aboutSection).toBeVisible();
+  await expect(
+    aboutSection.getByText(/Cebu Technological University/i).first(),
+  ).toBeVisible();
+  await expect(
+    aboutSection.getByText(/KleenTech Auto Detailing/i).first(),
+  ).toBeVisible();
 
   const skillsSection = page.locator('#skills');
   await expect(skillsSection).toBeVisible();
@@ -128,6 +154,10 @@ test('home page shows compact panel grid, inline project switcher, proven skills
   ).toBeVisible();
   await expect(
     skillsSection.locator('a[href="/projects/studysync"]').first(),
+  ).toBeVisible();
+
+  await expect(
+    page.locator('#contact [data-copy-email="donaldobeso15@gmail.com"]'),
   ).toBeVisible();
 
   const workSection = page.locator('#work');
@@ -148,7 +178,6 @@ test('home page shows compact panel grid, inline project switcher, proven skills
       };
     }),
   );
-  // 1 lead image + 4 preview thumbnails = 5 img nodes on initial render
   expect(homeImages.length).toBe(5);
   for (const img of homeImages) {
     expect(img.complete && img.width > 0, `home image loaded: ${img.src}`).toBe(
@@ -182,31 +211,36 @@ test('home page shows compact panel grid, inline project switcher, proven skills
   await expect(page).toHaveURL(/\/projects\/kleentech$/);
 });
 
-test('dark and light theme toggle updates surfaces and persists across navigation and reload', async ({
+test('dark and light theme toggle restores Option A dark, elevates light floating pill, and persists', async ({
   page,
 }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+  const darkBg = await page.evaluate(
+    () => window.getComputedStyle(document.body).backgroundColor,
+  );
+  expect(darkBg).toBe('rgb(7, 11, 10)');
 
   const toggle = page.locator('[data-theme-toggle]');
   await toggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
 
-  const lightBg = await page.evaluate(
-    () => window.getComputedStyle(document.body).backgroundColor,
-  );
-  expect(lightBg).toBe('rgb(233, 240, 236)');
+  const lightStyles = await page.evaluate(() => {
+    const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+    const nav = document.querySelector('[data-floating-nav]');
+    const navBg = nav ? window.getComputedStyle(nav).backgroundColor : '';
+    return { bodyBg, navBg };
+  });
+  expect(lightStyles.bodyBg).toBe('rgb(238, 243, 240)');
+  expect(lightStyles.navBg).not.toBe(lightStyles.bodyBg);
 
   await assertNoOverflowOrClippedFrames(page, '/ (light)');
 
   await page.locator('nav[aria-label="Primary"] a[href="/projects"]').click();
   await expect(page).toHaveURL(/\/projects$/);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  const projectsLightBg = await page.evaluate(
-    () => window.getComputedStyle(document.body).backgroundColor,
-  );
-  expect(projectsLightBg).toBe('rgb(233, 240, 236)');
 
   await page.reload({ waitUntil: 'networkidle' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');

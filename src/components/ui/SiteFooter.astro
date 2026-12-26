@@ -1,5 +1,6 @@
 ---
 import type { SiteProfile } from '@/lib/content/types';
+import { sanitizeBareEmail } from '@/lib/security/sanitize';
 import { getActiveContactLinks } from '@/lib/ui/profile-slots';
 
 interface Props {
@@ -8,31 +9,39 @@ interface Props {
 
 const { profile } = Astro.props;
 const contactLinks = getActiveContactLinks(profile);
+const bareEmail = sanitizeBareEmail(profile.email);
 const year = new Date().getFullYear();
 ---
 
-<footer id="contact" class="border-t border-line bg-surface-alt/60 text-ink">
-  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
-    <div class="flex flex-col gap-8 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
-      <div class="max-w-lg space-y-2">
+<footer
+  id="contact"
+  class="scroll-mt-24 border-t border-line bg-surface-alt/50 text-ink"
+>
+  <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16">
+    <div class="flex flex-col gap-8 border-b border-line pb-10 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-lg space-y-2.5">
         <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-text">
           04 / Contact
         </p>
-        <h2 class="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          Let&rsquo;s build something reliable.
+        <h2 class="font-display text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+          Let&rsquo;s build something worth shipping.
         </h2>
-        <p class="text-sm leading-relaxed text-ink-muted">
+        <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
           {profile.role} based in {profile.location}. {profile.availability}.
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
         {contactLinks.map((link) => (
           <a
             href={link.href}
             target={link.external ? '_blank' : undefined}
             rel={link.external ? 'noopener noreferrer' : undefined}
-            class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent-text hover:text-accent-text active:scale-[0.98]"
+            class={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors duration-150 active:scale-[0.98] ${
+              link.kind === 'email'
+                ? 'bg-accent font-semibold text-accent-fg hover:opacity-95'
+                : 'border border-line bg-surface text-ink hover:border-accent-text hover:text-accent-text'
+            }`}
           >
             <span>{link.label}</span>
             {link.external && (
@@ -42,12 +51,34 @@ const year = new Date().getFullYear();
             )}
           </a>
         ))}
+
+        {bareEmail && (
+          <button
+            type="button"
+            data-copy-email={bareEmail}
+            class="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface px-4 py-2.5 font-mono text-xs font-medium text-ink transition-colors hover:border-accent-text hover:text-accent-text active:scale-[0.98] cursor-pointer"
+          >
+            Copy Email
+          </button>
+        )}
       </div>
     </div>
 
     <div class="mt-6 flex flex-col gap-2 font-mono text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
       <p>
         © {year} {profile.name}
+        {bareEmail && (
+          <>
+            {' '}
+            ·{' '}
+            <a
+              href={`mailto:${bareEmail}`}
+              class="text-ink transition-colors hover:text-accent-text"
+            >
+              {bareEmail}
+            </a>
+          </>
+        )}
       </p>
       <p>CEBU, PH · UTC+8</p>
     </div>

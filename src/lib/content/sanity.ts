@@ -2,6 +2,9 @@ import { createClient } from '@sanity/client';
 import { sanitizeBareEmail, sanitizeUrl } from '@/lib/security/sanitize';
 import type {
   PortfolioData,
+  ProfileCredential,
+  ProfileTestimonial,
+  ProfileTimelineEntry,
   ProjectItem,
   ProjectStackGroup,
   SafeTextBlock,
@@ -32,7 +35,13 @@ const PORTFOLIO_QUERY = `{
     email,
     linkedinUrl,
     "avatarUrl": avatar.asset->url,
-    "resumeUrl": resumeFile.asset->url
+    "resumeUrl": resumeFile.asset->url,
+    aboutParagraphs,
+    languagesSpoken,
+    strengths,
+    timeline[]{period, title, organization, kind, summary, highlights},
+    credentials[]{title, issuer, year, url},
+    testimonials[]{quote, author, role}
   },
   "stackGroups": *[_type == "stackGroup"] | order(order asc){
     order,
@@ -93,6 +102,66 @@ function asString(value: unknown, fallback = ''): string {
   return typeof value === 'string' ? value : fallback;
 }
 
+function asStringList(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string')
+    : [];
+}
+
+function mapTimeline(raw: unknown): ProfileTimelineEntry[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((entry) => {
+      const record = (entry ?? {}) as Record<string, unknown>;
+      const title = asString(record.title).trim();
+      const period = asString(record.period).trim();
+      if (!title || !period) return null;
+      return {
+        period,
+        title,
+        organization: asString(record.organization),
+        kind: record.kind === 'education' ? 'education' : 'experience',
+        summary: asString(record.summary),
+        highlights: asStringList(record.highlights),
+      } satisfies ProfileTimelineEntry;
+    })
+    .filter((entry): entry is ProfileTimelineEntry => entry !== null);
+}
+
+function mapCredentials(raw: unknown): ProfileCredential[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((entry) => {
+      const record = (entry ?? {}) as Record<string, unknown>;
+      const title = asString(record.title).trim();
+      if (!title) return null;
+      return {
+        title,
+        issuer: asString(record.issuer),
+        year: asString(record.year),
+        url: sanitizeUrl(asString(record.url, '') || null),
+      } satisfies ProfileCredential;
+    })
+    .filter((entry): entry is ProfileCredential => entry !== null);
+}
+
+function mapTestimonials(raw: unknown): ProfileTestimonial[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((entry) => {
+      const record = (entry ?? {}) as Record<string, unknown>;
+      const quote = asString(record.quote).trim();
+      const author = asString(record.author).trim();
+      if (!quote || !author) return null;
+      return {
+        quote,
+        author,
+        role: asString(record.role),
+      } satisfies ProfileTestimonial;
+    })
+    .filter((entry): entry is ProfileTestimonial => entry !== null);
+}
+
 function mapProfile(raw: Record<string, unknown>): SiteProfile {
   return {
     name: asString(raw.name),
@@ -107,6 +176,12 @@ function mapProfile(raw: Record<string, unknown>): SiteProfile {
     linkedinUrl: sanitizeUrl(asString(raw.linkedinUrl, '') || null),
     avatarUrl: sanitizeUrl(asString(raw.avatarUrl, '') || null),
     resumeUrl: sanitizeUrl(asString(raw.resumeUrl, '') || null),
+    aboutParagraphs: asStringList(raw.aboutParagraphs),
+    languagesSpoken: asStringList(raw.languagesSpoken),
+    strengths: asStringList(raw.strengths),
+    timeline: mapTimeline(raw.timeline),
+    credentials: mapCredentials(raw.credentials),
+    testimonials: mapTestimonials(raw.testimonials),
   };
 }
 

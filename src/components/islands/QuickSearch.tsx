@@ -39,6 +39,14 @@ interface SearchItem {
 
 const SECTION_ITEMS: SearchItem[] = [
   {
+    id: 'sec-about',
+    group: 'Sections',
+    title: 'About & Education',
+    subtitle: 'Background, CTU-Naga BSIT, and capstone role',
+    href: '/#about',
+    keywords: 'about education ctu naga bsit resume bio languages strengths',
+  },
+  {
     id: 'sec-work',
     group: 'Sections',
     title: 'Featured Work',

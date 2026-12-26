@@ -36,6 +36,28 @@ export interface WalkthroughStep {
   snippet: WalkthroughSnippet | null;
 }
 
+export interface ProfileTimelineEntry {
+  period: string;
+  title: string;
+  organization: string;
+  kind: 'education' | 'experience';
+  summary: string;
+  highlights: string[];
+}
+
+export interface ProfileCredential {
+  title: string;
+  issuer: string;
+  year: string;
+  url: string | null;
+}
+
+export interface ProfileTestimonial {
+  quote: string;
+  author: string;
+  role: string;
+}
+
 export interface SiteProfile {
   name: string;
   role: string;
@@ -48,6 +70,12 @@ export interface SiteProfile {
   linkedinUrl: string | null;
   avatarUrl: string | null;
   resumeUrl: string | null;
+  aboutParagraphs: string[];
+  languagesSpoken: string[];
+  strengths: string[];
+  timeline: ProfileTimelineEntry[];
+  credentials: ProfileCredential[];
+  testimonials: ProfileTestimonial[];
 }
 
 export interface ProjectItem {

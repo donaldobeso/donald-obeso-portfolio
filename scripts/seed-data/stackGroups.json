@@ -3,7 +3,15 @@
     "order": 1,
     "label": "Languages & Frontend",
     "rationale": "Typed web interfaces and component systems used across full-stack applications and showcases.",
-    "tools": ["TypeScript", "JavaScript", "React 19", "Tailwind CSS v4", "Vite"]
+    "tools": [
+      "TypeScript",
+      "JavaScript",
+      "React 19",
+      "Tailwind CSS v4",
+      "Vite",
+      "HTML",
+      "CSS"
+    ]
   },
   {
     "order": 2,
@@ -12,6 +20,7 @@
     "tools": [
       "Supabase",
       "PostgreSQL 17",
+      "SQL",
       "Deno Edge Functions",
       "Firebase",
       "SQLite",
@@ -22,13 +31,22 @@
     "order": 3,
     "label": "Mobile & Desktop (.NET)",
     "rationale": "Cross-platform student productivity apps and role-based Windows desktop workflows built on .NET.",
-    "tools": ["C#", ".NET MAUI", "Visual Basic .NET", "Windows Forms", "XAML"]
+    "tools": [
+      "C#",
+      ".NET",
+      ".NET MAUI",
+      "Visual Basic .NET",
+      "Windows Forms",
+      "XAML"
+    ]
   },
   {
     "order": 4,
     "label": "Testing & Dev Tooling",
     "rationale": "Automated unit and browser tests, linting, secret scanning, and continuous integration workflows.",
     "tools": [
+      "Git",
+      "GitHub",
       "GitHub Actions",
       "Vitest",
       "Playwright",

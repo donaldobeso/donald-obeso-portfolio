@@ -84,15 +84,15 @@ export default function ScreenshotWalkthrough({
 
   return (
     <section className="space-y-6" aria-label={`${projectTitle} walkthrough`}>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper-900/20 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div className="flex flex-wrap items-center gap-2.5">
           {sourceVisibility === 'showcase-only' && (
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-700/35 bg-amber-400/20 px-2.5 py-1 font-mono text-[11px] font-medium text-amber-700">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-warn/35 bg-warn-soft px-2.5 py-1 font-mono text-[11px] font-medium text-warn">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
               Public Showcase · Core Source Private
             </span>
           )}
-          <span className="font-mono text-xs text-paper-700">
+          <span className="font-mono text-xs text-ink-muted">
             Use Arrow keys to switch roles · Esc for all projects
           </span>
         </div>
@@ -103,13 +103,10 @@ export default function ScreenshotWalkthrough({
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-canvas-950 px-3.5 py-2 font-mono text-xs font-semibold text-canvas-50 transition-transform hover:-translate-y-0.5 hover:bg-canvas-800 active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 font-mono text-xs font-semibold text-accent-fg transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             >
               <span>Live Demo</span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 text-amber-400"
-                aria-hidden="true"
-              />
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           )}
           {repoUrl && (
@@ -117,7 +114,7 @@ export default function ScreenshotWalkthrough({
               href={repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-paper-950/30 bg-paper-100/90 px-3.5 py-2 font-mono text-xs font-medium text-paper-950 transition-colors hover:border-paper-950"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3.5 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-accent-text/60 hover:bg-surface-hover"
             >
               <span>Architecture Docs</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -142,8 +139,8 @@ export default function ScreenshotWalkthrough({
               onClick={() => goToStep(idx)}
               className={`rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition-colors cursor-pointer ${
                 selected
-                  ? 'border-canvas-950 bg-canvas-950 text-amber-400'
-                  : 'border-paper-900/25 bg-paper-100/90 text-paper-950 hover:border-paper-950'
+                  ? 'border-accent bg-accent text-accent-fg'
+                  : 'border-line bg-surface-alt text-ink hover:border-accent-text/50'
               }`}
             >
               {step.label}
@@ -152,10 +149,10 @@ export default function ScreenshotWalkthrough({
         })}
       </div>
 
-      <div className="drafting-card overflow-hidden rounded-xl shadow-[0_20px_50px_-20px_rgba(17,19,26,0.28)]">
+      <div className="atelier-panel overflow-hidden rounded-xl">
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="flex min-w-0 flex-col justify-between bg-canvas-950 p-4 sm:p-6 lg:col-span-8">
-            <div className="flex min-h-[260px] items-center justify-center rounded-lg border border-canvas-800 bg-canvas-900/60 p-3 sm:min-h-[420px]">
+          <div className="flex min-w-0 flex-col justify-between bg-bezel p-4 sm:p-6 lg:col-span-8">
+            <div className="flex min-h-[260px] items-center justify-center rounded-lg border border-bezel-line bg-black/25 p-3 sm:min-h-[420px]">
               <AnimatePresence mode="wait">
                 {activeImage && (
                   <motion.img
@@ -177,37 +174,37 @@ export default function ScreenshotWalkthrough({
             </div>
 
             {activeImage && (
-              <p className="mt-3 font-mono text-[11px] text-canvas-300">
+              <p className="mt-3 font-mono text-[11px] text-bezel-muted">
                 {activeImage.alt}
               </p>
             )}
           </div>
 
-          <div className="flex min-w-0 flex-col justify-between gap-6 border-t border-paper-900/15 bg-paper-100/90 p-6 lg:col-span-4 lg:border-l lg:border-t-0">
+          <div className="flex min-w-0 flex-col justify-between gap-6 border-t border-line bg-surface p-6 lg:col-span-4 lg:border-l lg:border-t-0">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2 font-mono text-xs">
-                <span className="font-semibold text-amber-700">
+                <span className="font-semibold text-accent-text">
                   {activeStep.label}
                 </span>
-                <span className="text-paper-700">
+                <span className="text-ink-muted">
                   Step {activeStepIndex + 1} of {steps.length}
                 </span>
               </div>
 
-              <h2 className="font-display text-2xl font-semibold leading-tight tracking-tight text-paper-950">
+              <h2 className="font-display text-2xl font-semibold leading-tight tracking-tight text-ink">
                 {activeStep.title}
               </h2>
 
-              <p className="text-sm leading-relaxed text-paper-700">
+              <p className="text-sm leading-relaxed text-ink-muted">
                 {activeStep.caption}
               </p>
 
-              <ul className="space-y-2.5 pt-1 text-sm leading-relaxed text-paper-950">
+              <ul className="space-y-2.5 pt-1 text-sm leading-relaxed text-ink">
                 {activeStep.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-700"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2"
                     />
                     <span>{item}</span>
                   </li>
@@ -215,11 +212,11 @@ export default function ScreenshotWalkthrough({
               </ul>
             </div>
 
-            <div className="flex items-center justify-between gap-2 border-t border-paper-900/15 pt-4">
+            <div className="flex items-center justify-between gap-2 border-t border-line pt-4">
               <button
                 type="button"
                 onClick={() => goToStep(activeStepIndex - 1)}
-                className="inline-flex items-center gap-1 rounded-lg border border-paper-950/30 bg-paper-50 px-3 py-2 font-mono text-xs font-medium text-paper-950 transition-colors hover:bg-canvas-950 hover:text-canvas-50 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface-alt px-3 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-accent-text/60 hover:bg-surface-hover cursor-pointer"
               >
                 <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Previous</span>
@@ -227,7 +224,7 @@ export default function ScreenshotWalkthrough({
               <button
                 type="button"
                 onClick={() => goToStep(activeStepIndex + 1)}
-                className="inline-flex items-center gap-1 rounded-lg border border-paper-950/30 bg-paper-50 px-3 py-2 font-mono text-xs font-medium text-paper-950 transition-colors hover:bg-canvas-950 hover:text-canvas-50 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface-alt px-3 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-accent-text/60 hover:bg-surface-hover cursor-pointer"
               >
                 <span>Next</span>
                 <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -238,7 +235,7 @@ export default function ScreenshotWalkthrough({
       </div>
 
       <div className="space-y-2.5">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-paper-700">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
           All {flatImages.length} Captured Views
         </p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
@@ -257,11 +254,11 @@ export default function ScreenshotWalkthrough({
                 }}
                 className={`group overflow-hidden rounded-lg border p-1.5 text-left transition-colors cursor-pointer ${
                   isSelected
-                    ? 'border-paper-950 bg-paper-200 ring-2 ring-amber-700/40'
-                    : 'border-paper-900/20 bg-paper-100/90 hover:border-paper-950'
+                    ? 'border-accent bg-accent-soft ring-1 ring-accent-text/40'
+                    : 'border-line bg-surface hover:border-accent-text/50'
                 }`}
               >
-                <div className="flex h-16 items-center justify-center overflow-hidden rounded bg-canvas-950">
+                <div className="flex h-16 items-center justify-center overflow-hidden rounded bg-bezel">
                   <img
                     src={img.url}
                     alt={img.alt}
@@ -271,7 +268,11 @@ export default function ScreenshotWalkthrough({
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <p className="mt-1.5 truncate font-mono text-[10px] font-medium text-paper-950">
+                <p
+                  className={`mt-1.5 truncate font-mono text-[10px] font-medium ${
+                    isSelected ? 'text-accent-text' : 'text-ink-muted'
+                  }`}
+                >
                   {img.stepLabel}
                 </p>
               </button>

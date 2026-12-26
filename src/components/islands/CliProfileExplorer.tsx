@@ -69,14 +69,14 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
       className="space-y-6"
       aria-label="ignition-kit CLI profile explorer"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper-900/20 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div className="space-y-1">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-amber-700">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
             Interactive Profile Explorer
           </p>
-          <p className="text-sm text-paper-700">
+          <p className="text-sm text-ink-muted">
             Select any of the {steps.length} profiles from{' '}
-            <code className="font-mono text-xs font-semibold text-cyan-700">
+            <code className="font-mono text-xs font-semibold text-accent-2">
               profiles.json
             </code>{' '}
             to preview copied files and bootstrap command.
@@ -88,7 +88,7 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
             href={repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-paper-950/30 bg-paper-100/90 px-3.5 py-2 font-mono text-xs font-medium text-paper-950 transition-colors hover:border-paper-950"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3.5 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-accent-text/60 hover:bg-surface-hover"
           >
             <span>View on GitHub</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -112,8 +112,8 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
               onClick={() => selectStep(idx)}
               className={`rounded-lg border px-3.5 py-2 font-mono text-xs font-medium transition-colors cursor-pointer ${
                 selected
-                  ? 'border-canvas-950 bg-canvas-950 text-amber-400'
-                  : 'border-paper-900/25 bg-paper-100/90 text-paper-950 hover:border-paper-950'
+                  ? 'border-accent bg-accent text-accent-fg'
+                  : 'border-line bg-surface-alt text-ink hover:border-accent-text/50'
               }`}
             >
               {step.label}
@@ -122,32 +122,32 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
         })}
       </div>
 
-      <div className="drafting-card overflow-hidden rounded-xl shadow-[0_20px_50px_-20px_rgba(17,19,26,0.28)]">
+      <div className="atelier-panel overflow-hidden rounded-xl">
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="min-w-0 space-y-4 bg-paper-100/90 p-6 lg:col-span-5">
+          <div className="min-w-0 space-y-4 bg-surface p-6 lg:col-span-5">
             <div className="flex items-center justify-between gap-2 font-mono text-xs">
-              <span className="font-semibold text-amber-700">
+              <span className="font-semibold text-accent-text">
                 {activeStep.label}
               </span>
-              <span className="text-paper-700">
+              <span className="text-ink-muted">
                 Profile {activeIndex + 1} of {steps.length}
               </span>
             </div>
 
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-paper-950">
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
               {activeStep.title}
             </h2>
 
-            <p className="text-sm leading-relaxed text-paper-700">
+            <p className="text-sm leading-relaxed text-ink-muted">
               {activeStep.caption}
             </p>
 
-            <ul className="space-y-2.5 pt-1 text-sm leading-relaxed text-paper-950">
+            <ul className="space-y-2.5 pt-1 text-sm leading-relaxed text-ink">
               {activeStep.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-700"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2"
                   />
                   <span>{item}</span>
                 </li>
@@ -155,12 +155,12 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
             </ul>
           </div>
 
-          <div className="flex min-w-0 flex-col justify-between gap-4 border-t border-paper-900/15 bg-canvas-950 p-5 text-canvas-50 sm:p-6 lg:col-span-7 lg:border-l lg:border-t-0">
+          <div className="flex min-w-0 flex-col justify-between gap-4 border-t border-line bg-bezel p-5 text-bezel-ink sm:p-6 lg:col-span-7 lg:border-l lg:border-t-0">
             {activeStep.snippet && (
               <>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-cyan-400">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#5eead4]">
                       <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
                       {activeStep.snippet.label}
                     </span>
@@ -168,12 +168,12 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-canvas-700 bg-canvas-900 px-2.5 py-1 font-mono text-[11px] text-canvas-50 transition-colors hover:border-amber-400 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-bezel-line bg-white/5 px-2.5 py-1 font-mono text-[11px] text-bezel-ink transition-colors hover:border-[#34d399] cursor-pointer"
                     >
                       {copied ? (
                         <>
                           <Check
-                            className="h-3.5 w-3.5 text-emerald-400"
+                            className="h-3.5 w-3.5 text-[#34d399]"
                             aria-hidden="true"
                           />
                           <span>Copied</span>
@@ -189,30 +189,30 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
 
                   <pre
                     tabIndex={0}
-                    className="overflow-x-auto rounded-lg border border-canvas-800 bg-canvas-900/80 p-3.5 font-mono text-xs leading-6 text-amber-400"
+                    className="overflow-x-auto rounded-lg border border-bezel-line bg-black/35 p-3.5 font-mono text-xs leading-6 text-[#34d399]"
                   >
                     <code>{activeStep.snippet.command}</code>
                   </pre>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-canvas-400">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-bezel-muted">
                     Files Copied into Target Repo
                   </p>
                   <div
                     tabIndex={0}
-                    className="overflow-x-auto rounded-lg border border-canvas-800 bg-canvas-900/50 p-4 font-mono text-xs leading-6 text-canvas-300"
+                    className="overflow-x-auto rounded-lg border border-bezel-line bg-black/25 p-4 font-mono text-xs leading-6 text-bezel-muted"
                   >
                     {activeStep.snippet.previewLines.map((line, idx, arr) => (
                       <p key={line} className="whitespace-pre">
-                        <span className="text-canvas-400">
+                        <span>
                           {line.startsWith('  ')
                             ? '   '
                             : idx === arr.length - 1
                               ? '└─ '
                               : '├─ '}
                         </span>
-                        <span className="text-cyan-400/90">{line.trim()}</span>
+                        <span className="text-[#5eead4]">{line.trim()}</span>
                       </p>
                     ))}
                   </div>

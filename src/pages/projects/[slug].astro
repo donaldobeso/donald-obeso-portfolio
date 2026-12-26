@@ -75,35 +75,33 @@ const metadataRows = [
   projects={allProjects}
   stackGroups={stackGroups}
 >
-  <section class="blueprint-grid border-b border-canvas-800 text-canvas-50">
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+  <section class="atelier-hero-glow border-b border-line">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <a
         href="/projects"
-        class="inline-flex items-center gap-1.5 font-mono text-xs text-canvas-300 transition-colors hover:text-amber-400"
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-accent-text"
       >
         <span aria-hidden="true">←</span>
         <span>All Projects</span>
       </a>
 
-      <div class="mt-6 space-y-5">
+      <div class="mt-5 space-y-5">
         <div class="flex flex-wrap items-center gap-2">
-          <Badge tone="dark">{categoryLabels[project.category]}</Badge>
-          {project.language && <Badge tone="dark">{project.language}</Badge>}
+          <Badge tone="neutral">{categoryLabels[project.category]}</Badge>
+          {project.language && <Badge tone="neutral">{project.language}</Badge>}
           {project.updatedAt && (
-            <Badge tone="dark">Updated {project.updatedAt}</Badge>
+            <Badge tone="neutral">Updated {project.updatedAt}</Badge>
           )}
           {isShowcaseOnly && (
-            <span class="inline-flex items-center rounded-md border border-amber-400/40 bg-amber-400/15 px-2 py-0.5 font-mono text-[11px] font-medium leading-4 tracking-wide text-amber-400">
-              Public Showcase · Core Source Private
-            </span>
+            <Badge tone="warn">Public Showcase · Core Source Private</Badge>
           )}
         </div>
 
         <div class="max-w-3xl space-y-3">
-          <h1 class="font-display text-3xl font-semibold tracking-tight text-canvas-50 sm:text-5xl">
+          <h1 class="font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
             {project.title}
           </h1>
-          <p class="text-sm leading-relaxed text-canvas-300 sm:text-lg">
+          <p class="text-sm leading-relaxed text-ink-muted sm:text-lg">
             {project.summary}
           </p>
         </div>
@@ -115,7 +113,7 @@ const metadataRows = [
                 href={safeLiveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-semibold text-canvas-950 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98]"
+                class="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 <span>Open Live Demo</span>
                 <span aria-hidden="true" class="font-mono text-xs">
@@ -128,7 +126,7 @@ const metadataRows = [
                 href={safeRepoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-lg border border-canvas-700 bg-canvas-900 px-4 py-2.5 text-sm font-medium text-canvas-50 transition-colors hover:border-canvas-400 hover:bg-canvas-800 active:scale-[0.98]"
+                class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent-text/60 hover:bg-surface-hover active:scale-[0.98]"
               >
                 <span>
                   {isShowcaseOnly
@@ -146,7 +144,7 @@ const metadataRows = [
         {project.tags.length > 0 && (
           <div class="flex flex-wrap gap-1.5 pt-1">
             {project.tags.map((tag) => (
-              <Badge tone="dark">{tag}</Badge>
+              <Badge tone="emerald">{tag}</Badge>
             ))}
           </div>
         )}
@@ -154,135 +152,129 @@ const metadataRows = [
     </div>
   </section>
 
-  <div class="drafting-surface">
-    <div class="mx-auto max-w-6xl space-y-12 px-4 py-14 sm:px-6 sm:py-16">
-      {project.detailTier === 'walkthrough' && hasImages ? (
-        <ScreenshotWalkthrough
-          client:visible
-          steps={project.walkthroughSteps}
-          projectTitle={project.title}
-          liveUrl={safeLiveUrl}
-          repoUrl={safeRepoUrl}
-          sourceVisibility={project.sourceVisibility}
-        />
-      ) : project.detailTier === 'walkthrough' && hasSnippets ? (
-        <CliProfileExplorer
-          client:visible
-          steps={project.walkthroughSteps}
-          repoUrl={safeRepoUrl}
-        />
-      ) : (
-        <section
-          aria-label="Project overview"
-          class="drafting-card rounded-xl p-6 sm:p-8"
-        >
-          <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-amber-700">
-            Repository Snapshot
-          </p>
-          <h2 class="mt-1 font-display text-2xl font-semibold tracking-tight text-paper-950">
-            Technical Summary
-          </h2>
+  <div class="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-14">
+    {project.detailTier === 'walkthrough' && hasImages ? (
+      <ScreenshotWalkthrough
+        client:visible
+        steps={project.walkthroughSteps}
+        projectTitle={project.title}
+        liveUrl={safeLiveUrl}
+        repoUrl={safeRepoUrl}
+        sourceVisibility={project.sourceVisibility}
+      />
+    ) : project.detailTier === 'walkthrough' && hasSnippets ? (
+      <CliProfileExplorer
+        client:visible
+        steps={project.walkthroughSteps}
+        repoUrl={safeRepoUrl}
+      />
+    ) : (
+      <section
+        aria-label="Project overview"
+        class="atelier-panel rounded-xl p-6 sm:p-8"
+      >
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
+          Repository Snapshot
+        </p>
+        <h2 class="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">
+          Technical Summary
+        </h2>
 
-          <dl class="mt-6 grid grid-cols-1 gap-5 border-t border-paper-900/15 pt-6 sm:grid-cols-2 lg:grid-cols-4">
-            {metadataRows.map((row) => (
-              <div class="min-w-0 space-y-1">
-                <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-700">
-                  {row.label}
-                </dt>
-                <dd class="text-sm font-semibold text-paper-950">
-                  {row.value}
-                </dd>
-              </div>
+        <dl class="mt-6 grid grid-cols-1 gap-5 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4">
+          {metadataRows.map((row) => (
+            <div class="min-w-0 space-y-1">
+              <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+                {row.label}
+              </dt>
+              <dd class="text-sm font-semibold text-ink">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {project.tags.length > 0 && (
+          <div class="mt-6 flex flex-wrap gap-1.5 border-t border-line pt-5">
+            {project.tags.map((tag) => (
+              <Badge tone="neutral">{tag}</Badge>
             ))}
-          </dl>
+          </div>
+        )}
 
-          {project.tags.length > 0 && (
-            <div class="mt-6 flex flex-wrap gap-1.5 border-t border-paper-900/15 pt-5">
-              {project.tags.map((tag) => (
-                <Badge tone="paper-neutral">{tag}</Badge>
-              ))}
-            </div>
-          )}
+        {(safeLiveUrl || safeRepoUrl) && (
+          <div class="mt-6 flex flex-wrap gap-3 border-t border-line pt-5">
+            {safeRepoUrl && (
+              <a
+                href={safeRepoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-mono text-xs font-semibold text-accent-fg transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+              >
+                <span>View Repository</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {safeLiveUrl && (
+              <a
+                href={safeLiveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-alt px-4 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-accent-text/60"
+              >
+                <span>Open Live Demo</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        )}
+      </section>
+    )}
 
-          {(safeLiveUrl || safeRepoUrl) && (
-            <div class="mt-6 flex flex-wrap gap-3 border-t border-paper-900/15 pt-5">
-              {safeRepoUrl && (
-                <a
-                  href={safeRepoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-lg bg-canvas-950 px-4 py-2 font-mono text-xs font-semibold text-canvas-50 transition-transform hover:-translate-y-0.5 hover:bg-canvas-800 active:scale-[0.98]"
-                >
-                  <span>View Repository</span>
-                  <span aria-hidden="true" class="text-amber-400">
-                    ↗
-                  </span>
-                </a>
-              )}
-              {safeLiveUrl && (
-                <a
-                  href={safeLiveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-lg border border-paper-950/30 bg-paper-100/80 px-4 py-2 font-mono text-xs font-medium text-paper-950 transition-colors hover:border-paper-950"
-                >
-                  <span>Open Live Demo</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
-          )}
-        </section>
-      )}
+    {project.caseStudyBlocks.length > 0 && (
+      <section class="border-t border-line pt-10">
+        <SafeBlockRenderer blocks={project.caseStudyBlocks} />
+      </section>
+    )}
 
-      {project.caseStudyBlocks.length > 0 && (
-        <section class="border-t border-paper-900/20 pt-10">
-          <SafeBlockRenderer blocks={project.caseStudyBlocks} />
-        </section>
-      )}
+    {project.stackGroups.length > 0 && (
+      <section class="border-t border-line pt-10">
+        <StackRationale groups={project.stackGroups} />
+      </section>
+    )}
 
-      {project.stackGroups.length > 0 && (
-        <section class="border-t border-paper-900/20 pt-10">
-          <StackRationale groups={project.stackGroups} />
-        </section>
-      )}
+    {(prevProject || nextProject) && (
+      <nav
+        aria-label="Adjacent projects"
+        class="grid grid-cols-1 gap-4 border-t border-line pt-10 sm:grid-cols-2"
+      >
+        {prevProject ? (
+          <a
+            href={`/projects/${prevProject.slug}`}
+            class="atelier-panel group rounded-xl p-5 transition-colors hover:border-accent-text/60"
+          >
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+              ← Previous Project
+            </p>
+            <p class="mt-1 font-display text-lg font-semibold text-ink group-hover:text-accent-text">
+              {prevProject.title}
+            </p>
+          </a>
+        ) : (
+          <div />
+        )}
 
-      {(prevProject || nextProject) && (
-        <nav
-          aria-label="Adjacent projects"
-          class="grid grid-cols-1 gap-4 border-t border-paper-900/20 pt-10 sm:grid-cols-2"
-        >
-          {prevProject ? (
-            <a
-              href={`/projects/${prevProject.slug}`}
-              class="drafting-card group rounded-xl p-5 transition-colors hover:border-paper-950"
-            >
-              <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-700">
-                ← Previous Project
-              </p>
-              <p class="mt-1 font-display text-lg font-semibold text-paper-950 group-hover:text-amber-700">
-                {prevProject.title}
-              </p>
-            </a>
-          ) : (
-            <div />
-          )}
-
-          {nextProject && (
-            <a
-              href={`/projects/${nextProject.slug}`}
-              class="drafting-card group rounded-xl p-5 text-left transition-colors hover:border-paper-950 sm:text-right"
-            >
-              <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-700">
-                Next Project →
-              </p>
-              <p class="mt-1 font-display text-lg font-semibold text-paper-950 group-hover:text-amber-700">
-                {nextProject.title}
-              </p>
-            </a>
-          )}
-        </nav>
-      )}
-    </div>
+        {nextProject && (
+          <a
+            href={`/projects/${nextProject.slug}`}
+            class="atelier-panel group rounded-xl p-5 text-left transition-colors hover:border-accent-text/60 sm:text-right"
+          >
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+              Next Project →
+            </p>
+            <p class="mt-1 font-display text-lg font-semibold text-ink group-hover:text-accent-text">
+              {nextProject.title}
+            </p>
+          </a>
+        )}
+      </nav>
+    )}
   </div>
 </BaseLayout>

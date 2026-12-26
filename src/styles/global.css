@@ -1,40 +1,29 @@
 @import 'tailwindcss';
 
-@theme {
-  /* Smoked charcoal-indigo dark surface scale (no pure #000) */
-  --color-canvas-950: oklch(0.175 0.015 264);
-  --color-canvas-900: oklch(0.215 0.018 264);
-  --color-canvas-850: oklch(0.235 0.019 264);
-  --color-canvas-800: oklch(0.26 0.02 264);
-  --color-canvas-700: oklch(0.34 0.02 264);
-  --color-canvas-400: oklch(0.71 0.015 264);
-  --color-canvas-300: oklch(0.82 0.012 264);
-  --color-canvas-50: oklch(0.955 0.008 90);
+:root,
+[data-theme='dark'] {
+  --theme-bg: #0e1210;
+  --theme-surface: #151b18;
+  --theme-surface-alt: #111614;
+  --theme-surface-hover: #1b231f;
+  --theme-border: rgba(148, 210, 184, 0.14);
+  --theme-border-strong: rgba(148, 210, 184, 0.28);
+  --theme-text: #eef4f1;
+  --theme-muted: #96aba2;
+  --theme-accent: #10b981;
+  --theme-accent-text: #34d399;
+  --theme-accent-fg: #041f16;
+  --theme-accent-soft: rgba(16, 185, 129, 0.13);
+  --theme-accent-2: #2dd4bf;
+  --theme-accent-2-soft: rgba(45, 212, 191, 0.13);
+  --theme-warn: #fbbf24;
+  --theme-warn-soft: rgba(251, 191, 36, 0.13);
+  --theme-bezel-bg: #0a0e0d;
+  --theme-bezel-border: rgba(238, 244, 241, 0.12);
+  --theme-panel-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.65);
+  --theme-glow-a: rgba(16, 185, 129, 0.11);
+  --theme-glow-b: rgba(45, 212, 191, 0.06);
 
-  /* Warm architectural limestone drafting paper & ink scale */
-  --color-paper-50: oklch(0.952 0.011 86);
-  --color-paper-100: oklch(0.972 0.008 86);
-  --color-paper-200: oklch(0.905 0.013 84);
-  --color-paper-300: oklch(0.83 0.015 84);
-  --color-paper-400: oklch(0.68 0.016 84);
-  --color-paper-700: oklch(0.39 0.016 264);
-  --color-paper-900: oklch(0.23 0.018 264);
-  --color-paper-950: oklch(0.175 0.015 264);
-
-  /* WCAG AA paired accents */
-  --color-amber-400: oklch(0.79 0.16 74);
-  --color-amber-700: oklch(0.46 0.14 60);
-  --color-cyan-400: oklch(0.78 0.13 212);
-  --color-cyan-700: oklch(0.42 0.11 215);
-  --color-emerald-400: oklch(0.76 0.16 155);
-
-  /* Typography */
-  --font-display: 'Clash Display', system-ui, sans-serif;
-  --font-sans: 'Satoshi', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-}
-
-:root {
   --z-behind: -1;
   --z-base: 0;
   --z-sticky: 100;
@@ -43,9 +32,61 @@
   --z-skip-link: 600;
 }
 
+[data-theme='light'] {
+  --theme-bg: #e9f0ec;
+  --theme-surface: #f6faf8;
+  --theme-surface-alt: #dfeae4;
+  --theme-surface-hover: #e3ede7;
+  --theme-border: rgba(15, 34, 27, 0.14);
+  --theme-border-strong: rgba(15, 34, 27, 0.28);
+  --theme-text: #0f1d18;
+  --theme-muted: #3f544c;
+  --theme-accent: #047857;
+  --theme-accent-text: #046c4e;
+  --theme-accent-fg: #f6faf8;
+  --theme-accent-soft: rgba(4, 120, 87, 0.11);
+  --theme-accent-2: #0d655f;
+  --theme-accent-2-soft: rgba(13, 101, 95, 0.11);
+  --theme-warn: #92400e;
+  --theme-warn-soft: rgba(180, 83, 9, 0.12);
+  --theme-bezel-bg: #0f1412;
+  --theme-bezel-border: rgba(15, 34, 27, 0.18);
+  --theme-panel-shadow: 0 16px 36px -24px rgba(15, 29, 24, 0.18);
+  --theme-glow-a: rgba(4, 120, 87, 0.07);
+  --theme-glow-b: rgba(13, 101, 95, 0.045);
+}
+
+@theme inline {
+  --color-canvas: var(--theme-bg);
+  --color-surface: var(--theme-surface);
+  --color-surface-alt: var(--theme-surface-alt);
+  --color-surface-hover: var(--theme-surface-hover);
+  --color-line: var(--theme-border);
+  --color-line-strong: var(--theme-border-strong);
+  --color-ink: var(--theme-text);
+  --color-ink-muted: var(--theme-muted);
+  --color-accent: var(--theme-accent);
+  --color-accent-text: var(--theme-accent-text);
+  --color-accent-fg: var(--theme-accent-fg);
+  --color-accent-soft: var(--theme-accent-soft);
+  --color-accent-2: var(--theme-accent-2);
+  --color-accent-2-soft: var(--theme-accent-2-soft);
+  --color-warn: var(--theme-warn);
+  --color-warn-soft: var(--theme-warn-soft);
+  --color-bezel: var(--theme-bezel-bg);
+  --color-bezel-line: var(--theme-bezel-border);
+  --color-bezel-ink: #eef4f1;
+  --color-bezel-muted: #96aba2;
+
+  /* Typography */
+  --font-display: 'Clash Display', system-ui, sans-serif;
+  --font-sans: 'Satoshi', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
 html {
-  background-color: var(--color-canvas-950);
-  color: var(--color-canvas-50);
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
   font-family: var(--font-sans);
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
@@ -54,167 +95,47 @@ html {
 body {
   margin: 0;
   overflow-x: clip;
-  background-color: var(--color-canvas-950);
-  color: var(--color-canvas-50);
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-amber-400);
+  outline: 2px solid var(--theme-accent-text);
   outline-offset: 2px;
 }
 
-.blueprint-grid {
-  background-color: var(--color-canvas-950);
+.atelier-hero-glow {
+  background-color: var(--theme-bg);
   background-image:
     radial-gradient(
-      ellipse 70% 60% at 72% 28%,
-      color-mix(in oklch, var(--color-cyan-400) 9%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 50% 45% at 18% 82%,
-      color-mix(in oklch, var(--color-amber-400) 7%, transparent),
+      ellipse 60% 65% at 78% 12%,
+      var(--theme-glow-a),
       transparent 68%
     ),
-    linear-gradient(
-      to right,
-      color-mix(in oklch, var(--color-canvas-700) 28%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklch, var(--color-canvas-700) 28%, transparent) 1px,
-      transparent 1px
+    radial-gradient(
+      ellipse 48% 55% at 14% 88%,
+      var(--theme-glow-b),
+      transparent 68%
     );
-  background-size:
-    100% 100%,
-    100% 100%,
-    48px 48px,
-    48px 48px;
 }
 
-.workbench-surface {
-  background-color: var(--color-canvas-950);
-  background-image:
-    radial-gradient(
-      ellipse 60% 35% at 85% 15%,
-      color-mix(in oklch, var(--color-amber-400) 4%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      color-mix(in oklch, var(--color-canvas-700) 24%, transparent) 1px,
-      transparent 1px
-    );
-  background-size:
-    100% 100%,
-    24px 24px;
-  border-top: 1px solid var(--color-canvas-800);
+.atelier-panel {
+  background-color: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  box-shadow: var(--theme-panel-shadow);
 }
 
-.drafting-surface {
-  background-color: var(--color-paper-50);
-  color: var(--color-paper-950);
-  background-image:
-    radial-gradient(
-      ellipse 65% 40% at 12% 10%,
-      color-mix(in oklch, var(--color-paper-200) 65%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 35% at 92% 75%,
-      color-mix(in oklch, var(--color-amber-400) 6%, transparent),
-      transparent 70%
-    ),
-    linear-gradient(
-      to right,
-      color-mix(in oklch, var(--color-paper-900) 7%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklch, var(--color-paper-900) 7%, transparent) 1px,
-      transparent 1px
-    );
-  background-size:
-    100% 100%,
-    100% 100%,
-    48px 48px,
-    48px 48px;
+.media-bezel {
+  background-color: var(--theme-bezel-bg);
+  border: 1px solid var(--theme-bezel-border);
 }
 
-.drafting-surface :focus-visible {
-  outline-color: var(--color-cyan-700);
+[data-theme='light'] .theme-only-dark {
+  display: none;
 }
 
-.blueprint-frame {
-  position: relative;
-  background-color: color-mix(
-    in oklch,
-    var(--color-canvas-900) 88%,
-    transparent
-  );
-  border: 1px solid var(--color-canvas-800);
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.04);
-}
-
-.blueprint-frame::before,
-.blueprint-frame::after {
-  content: '';
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-  border-color: var(--color-canvas-700);
-  z-index: 1;
-}
-
-.blueprint-frame::before {
-  top: -1px;
-  left: -1px;
-  border-top: 1px solid;
-  border-left: 1px solid;
-}
-
-.blueprint-frame::after {
-  right: -1px;
-  bottom: -1px;
-  border-right: 1px solid;
-  border-bottom: 1px solid;
-}
-
-.drafting-card {
-  position: relative;
-  background-color: color-mix(
-    in oklch,
-    var(--color-paper-100) 92%,
-    transparent
-  );
-  border: 1px solid color-mix(in oklch, var(--color-paper-950) 18%, transparent);
-}
-
-.drafting-card::before,
-.drafting-card::after {
-  content: '';
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  pointer-events: none;
-  border-color: var(--color-paper-950);
-  z-index: 1;
-}
-
-.drafting-card::before {
-  top: -1px;
-  left: -1px;
-  border-top: 1px solid;
-  border-left: 1px solid;
-}
-
-.drafting-card::after {
-  right: -1px;
-  bottom: -1px;
-  border-right: 1px solid;
-  border-bottom: 1px solid;
+:root:not([data-theme='light']) .theme-only-light {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

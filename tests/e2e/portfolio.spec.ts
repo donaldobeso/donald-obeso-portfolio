@@ -64,9 +64,7 @@ async function assertNoOverflowOrClippedFrames(page: Page, route: string) {
       );
     }
 
-    const frames = document.querySelectorAll(
-      '.blueprint-frame, .drafting-ledger, .drafting-card',
-    );
+    const frames = document.querySelectorAll('.atelier-panel, .media-bezel');
     for (const frame of frames) {
       const frameRect = frame.getBoundingClientRect();
       if (frameRect.right > window.innerWidth + 2) {
@@ -113,7 +111,7 @@ test('all public routes render without overflow, frame clipping, or runtime erro
   expect(errors.failedRequests, 'failed local requests').toEqual([]);
 });
 
-test('home page shows dark workbench, KleenTech image preview, proven skills, and Search nav', async ({
+test('home page shows compact panel grid, inline project switcher, proven skills, and Search nav', async ({
   page,
 }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
@@ -121,7 +119,7 @@ test('home page shows dark workbench, KleenTech image preview, proven skills, an
   const bodyText = await page.evaluate(() => document.body.innerText);
   expect(bodyText.toLowerCase()).not.toContain('sanity');
   expect(bodyText.toLowerCase()).not.toContain('groq');
-  expect(bodyText).not.toContain('Full-Stack Delivery Pipeline');
+  expect(bodyText).not.toContain('⌘K');
 
   const skillsSection = page.locator('#skills');
   await expect(skillsSection).toBeVisible();
@@ -132,20 +130,40 @@ test('home page shows dark workbench, KleenTech image preview, proven skills, an
     skillsSection.locator('a[href="/projects/studysync"]').first(),
   ).toBeVisible();
 
+  const workSection = page.locator('#work');
+  await expect(workSection).toBeVisible();
+  await workSection
+    .getByRole('button', { name: /Receptionist/i })
+    .waitFor({ state: 'visible' });
+
   const homeImages = await page.evaluate(() =>
     [
       ...document.querySelectorAll('img[src*="/images/projects/kleentech/"]'),
     ].map((img) => {
       const el = img as HTMLImageElement;
-      return { src: el.src, complete: el.complete, width: el.naturalWidth };
+      return {
+        src: el.getAttribute('src'),
+        complete: el.complete,
+        width: el.naturalWidth,
+      };
     }),
   );
-  expect(homeImages.length).toBe(4);
+  // 1 lead image + 4 preview thumbnails = 5 img nodes on initial render
+  expect(homeImages.length).toBe(5);
   for (const img of homeImages) {
     expect(img.complete && img.width > 0, `home image loaded: ${img.src}`).toBe(
       true,
     );
   }
+
+  await workSection.getByRole('button', { name: /Receptionist/i }).click();
+  await expect(
+    workSection.locator('a[href="/projects/kleentech"] img').first(),
+  ).toHaveAttribute('src', /receptionist/);
+
+  await workSection.getByRole('tab', { name: /ignition-kit/i }).click();
+  await expect(workSection.getByText('01 Core').first()).toBeVisible();
+  await expect(workSection.getByText(/init-project\.js/).first()).toBeVisible();
 
   await page.keyboard.press('Tab');
   const hasFocusOutline = await page.evaluate(() => {
@@ -155,13 +173,46 @@ test('home page shows dark workbench, KleenTech image preview, proven skills, an
   });
   expect(hasFocusOutline).toBe(true);
 
-  await page.locator('[data-open-search]').click();
+  await page.locator('[data-open-search]').first().click();
   const dialog = page.locator('[role="dialog"]');
   await expect(dialog).toBeVisible();
   const input = dialog.locator('input[type="search"]');
   await input.fill('kleen');
   await input.press('Enter');
   await expect(page).toHaveURL(/\/projects\/kleentech$/);
+});
+
+test('dark and light theme toggle updates surfaces and persists across navigation and reload', async ({
+  page,
+}) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+  const toggle = page.locator('[data-theme-toggle]');
+  await toggle.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+
+  const lightBg = await page.evaluate(
+    () => window.getComputedStyle(document.body).backgroundColor,
+  );
+  expect(lightBg).toBe('rgb(233, 240, 236)');
+
+  await assertNoOverflowOrClippedFrames(page, '/ (light)');
+
+  await page.locator('nav[aria-label="Primary"] a[href="/projects"]').click();
+  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  const projectsLightBg = await page.evaluate(
+    () => window.getComputedStyle(document.body).backgroundColor,
+  );
+  expect(projectsLightBg).toBe('rgb(233, 240, 236)');
+
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+  await page.locator('[data-theme-toggle]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
 test('KleenTech walkthrough loads all 10 WebP images and supports keyboard navigation', async ({
@@ -228,23 +279,30 @@ test('missing slug returns HTTP 404 without public caching', async ({
   expect(cacheControl.toLowerCase()).not.toContain('public');
 });
 
-test('zero critical or serious axe violations on key routes', async ({
-  page,
-}) => {
-  for (const route of AXE_ROUTES) {
-    await page.goto(route, { waitUntil: 'networkidle' });
-    const results = await new AxeBuilder({ page })
-      .disableRules(['region'])
-      .analyze();
-    const blocking = results.violations.filter(
-      (v) => v.impact === 'critical' || v.impact === 'serious',
-    );
-    expect(
-      blocking.map(
-        (v) =>
-          `${v.id} (${v.impact}): ${v.help} [${v.nodes.map((n) => n.target.join(' ')).join('; ')}]`,
-      ),
-      `axe violations on ${route}`,
-    ).toEqual([]);
-  }
-});
+for (const theme of ['dark', 'light'] as const) {
+  test(`zero critical or serious axe violations in ${theme} mode`, async ({
+    page,
+  }) => {
+    for (const route of AXE_ROUTES) {
+      await page.goto(route, { waitUntil: 'networkidle' });
+      const current = await page.locator('html').getAttribute('data-theme');
+      if (current !== theme) {
+        await page.locator('[data-theme-toggle]').click();
+        await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      }
+      const results = await new AxeBuilder({ page })
+        .disableRules(['region'])
+        .analyze();
+      const blocking = results.violations.filter(
+        (v) => v.impact === 'critical' || v.impact === 'serious',
+      );
+      expect(
+        blocking.map(
+          (v) =>
+            `${v.id} (${v.impact}): ${v.help} [${v.nodes.map((n) => n.target.join(' ')).join('; ')}]`,
+        ),
+        `axe violations on ${route} (${theme})`,
+      ).toEqual([]);
+    }
+  });
+}

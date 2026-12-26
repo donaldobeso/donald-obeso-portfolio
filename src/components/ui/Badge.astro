@@ -1,28 +1,17 @@
 ---
 interface Props {
-  tone?:
-    | 'neutral'
-    | 'amber'
-    | 'cyan'
-    | 'dark'
-    | 'ink'
-    | 'paper-amber'
-    | 'paper-cyan'
-    | 'paper-neutral';
+  tone?: 'neutral' | 'emerald' | 'teal' | 'warn' | 'bezel';
   class?: string;
 }
 
-const { tone = 'dark', class: className = '' } = Astro.props;
+const { tone = 'neutral', class: className = '' } = Astro.props;
 
 const toneClasses: Record<NonNullable<Props['tone']>, string> = {
-  neutral: 'border-canvas-700 bg-canvas-850/90 text-canvas-300',
-  amber: 'border-amber-400/35 bg-amber-400/10 text-amber-400',
-  cyan: 'border-cyan-400/35 bg-cyan-400/10 text-cyan-400',
-  dark: 'border-canvas-700 bg-canvas-900/90 text-canvas-300',
-  ink: 'border-canvas-800 bg-canvas-950 text-canvas-50',
-  'paper-amber': 'border-amber-700/35 bg-amber-400/20 text-amber-700',
-  'paper-cyan': 'border-cyan-700/35 bg-cyan-400/20 text-cyan-700',
-  'paper-neutral': 'border-paper-900/20 bg-paper-200/75 text-paper-950',
+  neutral: 'border-line bg-surface-alt text-ink-muted',
+  emerald: 'border-accent-text/30 bg-accent-soft text-accent-text',
+  teal: 'border-accent-2/30 bg-accent-2-soft text-accent-2',
+  warn: 'border-warn/35 bg-warn-soft text-warn',
+  bezel: 'border-bezel-line bg-bezel text-bezel-ink',
 };
 ---
 

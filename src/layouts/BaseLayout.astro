@@ -39,6 +39,7 @@ const searchStacks = stackGroups.map((group) => ({
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <script is:inline src="/theme-init.js"></script>
     <link
       rel="preconnect"
       href="https://cdn.fontshare.com"
@@ -50,10 +51,10 @@ const searchStacks = stackGroups.map((group) => ({
     />
     <ClientRouter />
   </head>
-  <body class="min-h-screen bg-canvas-950 text-canvas-50 font-sans antialiased selection:bg-amber-400/25 selection:text-canvas-50">
+  <body class="min-h-screen bg-canvas text-ink font-sans antialiased selection:bg-accent/25 selection:text-ink">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[var(--z-skip-link)] focus:rounded-lg focus:bg-amber-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas-950"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[var(--z-skip-link)] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-fg"
     >
       Skip to content
     </a>
@@ -73,11 +74,63 @@ const searchStacks = stackGroups.map((group) => ({
     />
 
     <script>
-      document.addEventListener('astro:after-swap', () => {
-        if (!window.location.hash) {
-          window.scrollTo({ top: 0, behavior: 'auto' });
+      const THEME_STORAGE_KEY = 'portfolio-theme';
+
+      function getCurrentTheme(): 'dark' | 'light' {
+        return document.documentElement.dataset.theme === 'light'
+          ? 'light'
+          : 'dark';
+      }
+
+      function syncThemeButtons(theme: 'dark' | 'light') {
+        const isLight = theme === 'light';
+        for (const button of document.querySelectorAll<HTMLButtonElement>(
+          '[data-theme-toggle]',
+        )) {
+          button.setAttribute(
+            'aria-label',
+            isLight ? 'Switch to dark mode' : 'Switch to light mode',
+          );
+          button.setAttribute('aria-pressed', String(isLight));
         }
-      });
+      }
+
+      function setTheme(theme: 'dark' | 'light') {
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        try {
+          window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+        } catch {
+          // Ignore storage quota or privacy-mode failures.
+        }
+        syncThemeButtons(theme);
+      }
+
+      const globalState = window as unknown as Record<string, boolean>;
+      if (!globalState.__portfolioNavBound) {
+        globalState.__portfolioNavBound = true;
+
+        document.addEventListener('click', (event) => {
+          if (!(event.target instanceof Element)) return;
+          const toggle = event.target.closest('[data-theme-toggle]');
+          if (!toggle) return;
+          const next = getCurrentTheme() === 'light' ? 'dark' : 'light';
+          setTheme(next);
+        });
+
+        document.addEventListener('astro:after-swap', () => {
+          if (!window.location.hash) {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          }
+          syncThemeButtons(getCurrentTheme());
+        });
+
+        document.addEventListener('astro:page-load', () => {
+          syncThemeButtons(getCurrentTheme());
+        });
+      }
+
+      syncThemeButtons(getCurrentTheme());
     </script>
   </body>
 </html>

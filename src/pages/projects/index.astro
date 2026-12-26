@@ -43,66 +43,62 @@ const groups = [
   projects={projects}
   stackGroups={stackGroups}
 >
-  <section class="blueprint-grid border-b border-canvas-800 text-canvas-50">
-    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+  <section class="atelier-hero-glow border-b border-line">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <a
         href="/"
-        class="inline-flex items-center gap-1.5 font-mono text-xs text-canvas-300 transition-colors hover:text-amber-400"
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-accent-text"
       >
         <span aria-hidden="true">←</span>
         <span>Back to Home</span>
       </a>
 
-      <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div class="max-w-2xl space-y-3">
-          <p class="font-mono text-xs uppercase tracking-[0.16em] text-cyan-400">
+      <div class="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl space-y-2.5">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">
             Projects Archive
           </p>
-          <h1 class="font-display text-3xl font-semibold tracking-tight text-canvas-50 sm:text-5xl">
+          <h1 class="font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
             Built Systems &amp; Repositories
           </h1>
-          <p class="text-sm leading-relaxed text-canvas-300 sm:text-base">
+          <p class="text-sm leading-relaxed text-ink-muted sm:text-base">
             Every project grouped by delivery type, separating private-core
             system showcases from public open-source codebases.
           </p>
         </div>
 
-        <Badge tone="dark">
+        <Badge tone="emerald">
           {projects.length} {projects.length === 1 ? 'Project' : 'Projects'}
         </Badge>
       </div>
     </div>
   </section>
 
-  <div class="drafting-surface">
-    <div class="mx-auto max-w-6xl space-y-14 px-4 py-14 sm:px-6 sm:py-16">
-      {groups.map((group) => (
-        <section id={group.key} class="scroll-mt-20">
-          <SectionHeader
-            tone="light"
-            eyebrow={group.eyebrow}
-            title={group.title}
-            description={group.description}
-          >
-            <Badge slot="action" tone="paper-neutral">
-              {group.items.length} {group.items.length === 1 ? 'Item' : 'Items'}
-            </Badge>
-          </SectionHeader>
+  <div class="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-14">
+    {groups.map((group) => (
+      <section id={group.key} class="scroll-mt-20">
+        <SectionHeader
+          eyebrow={group.eyebrow}
+          title={group.title}
+          description={group.description}
+        >
+          <Badge slot="action" tone="neutral">
+            {group.items.length} {group.items.length === 1 ? 'Item' : 'Items'}
+          </Badge>
+        </SectionHeader>
 
-          <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {group.items.map((project, idx) => (
-              <ProjectCard
-                project={project}
-                indexLabel={String(idx + 1).padStart(2, '0')}
-                surface="paper"
-                variant={
-                  project.detailTier === 'walkthrough' ? 'light' : 'compact'
-                }
-              />
-            ))}
-          </div>
-        </section>
-      ))}
-    </div>
+        <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {group.items.map((project, idx) => (
+            <ProjectCard
+              project={project}
+              indexLabel={String(idx + 1).padStart(2, '0')}
+              variant={
+                project.detailTier === 'walkthrough' ? 'default' : 'compact'
+              }
+            />
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </BaseLayout>

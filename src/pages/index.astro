@@ -118,8 +118,8 @@ const tableProjects: TableProject[] = projects.map((project) => ({
     id="about"
     class="mx-auto max-w-5xl scroll-mt-24 border-t border-line px-4 py-14 sm:px-6 sm:py-20"
   >
-    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-      <div class="min-w-0 space-y-6 lg:col-span-6">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-stretch lg:gap-14">
+      <div class="flex min-w-0 flex-col gap-6 lg:col-span-6">
         <div class="space-y-2">
           <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-text">
             01 / About
@@ -140,15 +140,15 @@ const tableProjects: TableProject[] = projects.map((project) => ({
           </div>
         </div>
 
-        <div class="space-y-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+        <div class="space-y-3.5 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
           {profile.aboutParagraphs.map((paragraph) => (
             <p>{paragraph}</p>
           ))}
         </div>
 
-        <dl class="divide-y divide-line border-y border-line text-sm">
+        <dl class="divide-y divide-line border-y border-line text-sm lg:mt-auto">
           {profile.languagesSpoken.length > 0 && (
-            <div class="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <div class="flex flex-col gap-1.5 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <dt class="inline-flex shrink-0 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink">
                 <span
                   aria-hidden="true"
@@ -163,7 +163,7 @@ const tableProjects: TableProject[] = projects.map((project) => ({
           )}
 
           {profile.strengths.length > 0 && (
-            <div class="flex flex-col gap-2 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <div class="flex flex-col gap-2 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <dt class="inline-flex shrink-0 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink">
                 <span
                   aria-hidden="true"
@@ -177,7 +177,7 @@ const tableProjects: TableProject[] = projects.map((project) => ({
             </div>
           )}
 
-          <div class="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+          <div class="flex flex-col gap-1.5 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
             <dt class="inline-flex shrink-0 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink">
               <span
                 aria-hidden="true"
@@ -210,12 +210,12 @@ const tableProjects: TableProject[] = projects.map((project) => ({
         </dl>
       </div>
 
-      <div class="min-w-0 space-y-6 lg:col-span-6">
+      <div class="flex min-w-0 flex-col gap-6 lg:col-span-6 lg:pt-6">
         <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink">
           Education &amp; Experience
         </p>
 
-        <ol class="space-y-8 border-l border-line pl-6">
+        <ol class="flex flex-1 flex-col justify-between gap-8 border-l border-line pl-6">
           {profile.timeline.map((entry) => (
             <li class="relative space-y-2">
               <span

@@ -128,26 +128,6 @@ const searchStacks = stackGroups.map((group) => ({
           if (toggle) {
             const next = getCurrentTheme() === 'light' ? 'dark' : 'light';
             setTheme(next);
-            return;
-          }
-
-          const copyBtn =
-            event.target.closest<HTMLButtonElement>('[data-copy-email]');
-          if (copyBtn) {
-            const email = copyBtn.getAttribute('data-copy-email');
-            if (!email) return;
-            const prevLabel = copyBtn.textContent ?? 'Copy Email';
-            navigator.clipboard
-              ?.writeText(email)
-              .then(() => {
-                copyBtn.textContent = 'Copied';
-                window.setTimeout(() => {
-                  copyBtn.textContent = prevLabel;
-                }, 1800);
-              })
-              .catch(() => {
-                copyBtn.textContent = prevLabel;
-              });
           }
         });
 

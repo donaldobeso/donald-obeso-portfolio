@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Lint, Test, Build & Security Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Typecheck
+        env:
+          SANITY_USE_SEED_FALLBACK: 'true'
+        run: npm run typecheck
+
+      - name: Lint & Format Check
+        run: npm run lint
+
+      - name: Unit Tests
+        run: npm test
+
+      - name: Production Build
+        env:
+          SANITY_USE_SEED_FALLBACK: 'true'
+        run: npm run build
+
+      - name: Dependency Vulnerability Audit
+        # Gate on critical: transitive upstream advisories in astro -> svgo -> domutils
+        # have no non-breaking patch yet (audit fix --force downgrades Astro 7 to 5).
+        run: npm audit --audit-level=critical
+
+      - name: Validate vercel.json and Sanity Client Boundary
+        run: |
+          node -e "JSON.parse(require('node:fs').readFileSync('vercel.json', 'utf8')); console.log('vercel.json OK');"
+          MATCHES=$(grep -rn "@sanity/client" src/ || true)
+          echo "$MATCHES"
+          COUNT=$(echo "$MATCHES" | sed '/^$/d' | wc -l)
+          test "$COUNT" -eq 1
+          echo "$MATCHES" | grep -q "^src/lib/content/sanity.ts:"

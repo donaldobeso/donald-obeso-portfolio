@@ -376,6 +376,27 @@ test('missing slug returns HTTP 404 without public caching', async ({
   expect(cacheControl.toLowerCase()).not.toContain('public');
 });
 
+test('/studio disables indexing and public caching', async ({ request }) => {
+  const response = await request.get('/studio');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['x-robots-tag']).toBe('noindex, nofollow');
+  expect(response.headers()['cache-control']).toBe('private, no-store');
+});
+
+test('public routes exclude Sanity Studio JS bundles', async ({ request }) => {
+  for (const route of PUBLIC_ROUTES) {
+    const response = await request.get(route);
+    expect(response.status(), `${route} status`).toBe(200);
+    const html = await response.text();
+    const lower = html.toLowerCase();
+    expect(lower, `${route} studio bundle ref`).not.toContain('structuretool');
+    expect(lower, `${route} studio chunk ref`).not.toContain('sanity-studio');
+    expect(html, `${route} /studio script src`).not.toMatch(
+      /<script[^>]+src=["'][^"']*\/studio\//i,
+    );
+  }
+});
+
 for (const theme of ['dark', 'light'] as const) {
   test(`zero critical or serious axe violations in ${theme} mode`, async ({
     page,

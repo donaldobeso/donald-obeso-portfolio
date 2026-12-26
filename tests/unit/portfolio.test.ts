@@ -1,7 +1,13 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { buildSeedDocuments } from '../../scripts/seed-sanity.mjs';
+import seedProjects from '../../scripts/seed-data/projects.json';
+import seedProfile from '../../scripts/seed-data/siteProfile.json';
+import seedStackGroups from '../../scripts/seed-data/stackGroups.json';
 import { getPortfolioData, sortProjects } from '@/lib/content';
 import { getSanityConfig } from '@/lib/content/sanity';
-import type { ProjectItem, SiteProfile } from '@/lib/content/types';
+import type { ProjectItem, SiteProfile, StackGroup } from '@/lib/content/types';
 import { sanitizeBareEmail, sanitizeUrl } from '@/lib/security/sanitize';
 import {
   getActiveContactLinks,
@@ -366,5 +372,107 @@ describe('getProjectsForStackGroup', () => {
     expect(getProjectsForStackGroup(group, [futureProject])).toEqual([
       { slug: 'future-uptime-monitor', title: 'Uptime Monitor' },
     ]);
+  });
+});
+
+describe('buildSeedDocuments', () => {
+  it('transforms seed data into 9 valid Sanity documents with no null optional fields and unique _key values', () => {
+    const docs = buildSeedDocuments({
+      profile: seedProfile as SiteProfile,
+      stackGroups: seedStackGroups as StackGroup[],
+      projects: seedProjects as ProjectItem[],
+    });
+
+    expect(docs).toHaveLength(9);
+    const ids = docs.map((doc) => doc._id);
+    expect(new Set(ids).size).toBe(9);
+    expect(ids).toContain('siteProfile');
+    expect(ids).toContain('stackGroup-1');
+    expect(ids).toContain('project-kleentech');
+
+    const profileDoc = docs.find((doc) => doc._id === 'siteProfile');
+    expect(profileDoc?.email).toBe('donaldobeso15@gmail.com');
+    expect(profileDoc).not.toHaveProperty('linkedinUrl');
+    expect(profileDoc).not.toHaveProperty('avatarUrl');
+    expect(profileDoc).not.toHaveProperty('resumeUrl');
+
+    const kleentechDoc = docs.find((doc) => doc._id === 'project-kleentech');
+    expect(kleentechDoc?.slug).toEqual({ _type: 'slug', current: 'kleentech' });
+    expect(kleentechDoc?.demoVideo).toBeTruthy();
+
+    const studysyncDoc = docs.find((doc) => doc._id === 'project-studysync');
+    expect(studysyncDoc).not.toHaveProperty('liveUrl');
+    expect(studysyncDoc).not.toHaveProperty('demoVideo');
+
+    const assertClean = (value: unknown, pathLabel: string) => {
+      expect(value, pathLabel).not.toBeNull();
+      if (Array.isArray(value)) {
+        const keys = new Set<string>();
+        value.forEach((item, idx) => {
+          if (item && typeof item === 'object') {
+            const key = (item as Record<string, unknown>)._key;
+            expect(typeof key, `${pathLabel}[${idx}]._key`).toBe('string');
+            expect(keys.has(key as string), `${pathLabel}[${idx}] dup`).toBe(
+              false,
+            );
+            keys.add(key as string);
+          }
+          assertClean(item, `${pathLabel}[${idx}]`);
+        });
+      } else if (value && typeof value === 'object') {
+        for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+          assertClean(v, `${pathLabel}.${k}`);
+        }
+      }
+    };
+
+    for (const doc of docs) {
+      assertClean(doc, String(doc._id));
+    }
+  });
+});
+
+describe('vercel.json security headers', () => {
+  it('defines split public vs /studio CSP without unsafe-inline scripts and keeps Studio unindexed', () => {
+    const raw = fs.readFileSync(
+      path.resolve(process.cwd(), 'vercel.json'),
+      'utf8',
+    );
+    const config = JSON.parse(raw) as {
+      headers: Array<{
+        source: string;
+        headers: Array<{ key: string; value: string }>;
+      }>;
+    };
+
+    const getHeader = (source: string, key: string) =>
+      config.headers
+        .find((rule) => rule.source === source)
+        ?.headers.find((h) => h.key.toLowerCase() === key.toLowerCase())?.value;
+
+    const sources = config.headers.map((rule) => rule.source);
+    expect(sources.indexOf('/(.*)')).toBe(0);
+    expect(sources.indexOf('/studio')).toBeGreaterThan(0);
+    expect(sources.indexOf('/studio/(.*)')).toBeGreaterThan(0);
+
+    const publicCsp = getHeader('/(.*)', 'Content-Security-Policy') ?? '';
+    expect(publicCsp).toContain("media-src 'self'");
+    expect(publicCsp).not.toMatch(/script-src[^;]*'unsafe-inline'/);
+    expect(getHeader('/(.*)', 'Strict-Transport-Security')).toContain(
+      'max-age=',
+    );
+    expect(getHeader('/(.*)', 'X-Content-Type-Options')).toBe('nosniff');
+    expect(getHeader('/(.*)', 'Referrer-Policy')).toBe(
+      'strict-origin-when-cross-origin',
+    );
+    expect(getHeader('/(.*)', 'Permissions-Policy')).toContain('camera=()');
+
+    for (const studioRoute of ['/studio', '/studio/(.*)']) {
+      const studioCsp = getHeader(studioRoute, 'Content-Security-Policy') ?? '';
+      expect(studioCsp).not.toMatch(/script-src[^;]*'unsafe-inline'/);
+      expect(studioCsp).toContain('design-system-static.sanity.io');
+      expect(getHeader(studioRoute, 'X-Robots-Tag')).toBe('noindex, nofollow');
+      expect(getHeader(studioRoute, 'Cache-Control')).toBe('private, no-store');
+    }
   });
 });

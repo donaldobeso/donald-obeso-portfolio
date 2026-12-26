@@ -17,7 +17,7 @@ const avatarUrl = getSafeAvatarUrl(profile);
 const bareEmail = sanitizeBareEmail(profile.email);
 const safeResumeUrl = sanitizeUrl(profile.resumeUrl);
 
-const nameParts = profile.name.trim().split(/\s+/);
+const nameParts = (profile.headline || profile.name).trim().split(/\s+/);
 const firstName = nameParts.slice(0, -1).join(' ') || profile.name;
 const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : '';
 

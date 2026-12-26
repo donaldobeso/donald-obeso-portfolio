@@ -209,13 +209,13 @@ test('home page shows clean hero, 2 LIVE radar, About Me, compact Projects table
 
   const footer = page.locator('#contact');
   await expect(
-    footer.getByRole('heading', { name: 'Connect with me.' }),
+    footer.getByRole('heading', { name: 'Contact me.' }),
   ).toBeVisible();
   await expect(footer.getByText(/Email me:/i)).toBeVisible();
   await expect(
     footer.locator('a[href="mailto:donaldobeso15@gmail.com"]').first(),
   ).toBeVisible();
-  await expect(footer.locator('a[aria-label="GitHub"]')).toBeVisible();
+  await expect(footer.getByRole('link', { name: /GitHub/i })).toBeVisible();
   await expect(footer.locator('[data-copy-email]')).toHaveCount(0);
   await expect(footer.getByText('CEBU, PH · UTC+8')).toHaveCount(0);
 

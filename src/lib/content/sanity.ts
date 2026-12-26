@@ -5,6 +5,7 @@ import type {
   ProfileCredential,
   ProfileTestimonial,
   ProfileTimelineEntry,
+  ProjectDemoVideo,
   ProjectItem,
   ProjectStackGroup,
   SafeTextBlock,
@@ -53,6 +54,7 @@ const PORTFOLIO_QUERY = `{
     "slug": slug.current,
     title,
     summary,
+    tagline,
     category,
     detailTier,
     sourceVisibility,
@@ -72,6 +74,7 @@ const PORTFOLIO_QUERY = `{
       images[]{url, alt, width, height},
       snippet{label, command, previewLines}
     },
+    demoVideo{mp4Url, webmUrl, posterUrl, caption},
     caseStudyBlocks[]{type, level, text, items, language, code}
   }
 }`;
@@ -232,6 +235,20 @@ function mapWalkthroughSteps(raw: unknown): WalkthroughStep[] {
   });
 }
 
+function mapDemoVideo(raw: unknown): ProjectDemoVideo | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const record = raw as Record<string, unknown>;
+  const mp4Url = sanitizeUrl(asString(record.mp4Url, '') || null);
+  const posterUrl = sanitizeUrl(asString(record.posterUrl, '') || null);
+  if (!mp4Url || !posterUrl) return null;
+  return {
+    mp4Url,
+    webmUrl: sanitizeUrl(asString(record.webmUrl, '') || null),
+    posterUrl,
+    caption: asString(record.caption),
+  };
+}
+
 function mapProject(raw: Record<string, unknown>): ProjectItem {
   const category = raw.category;
   const detailTier = raw.detailTier;
@@ -240,6 +257,7 @@ function mapProject(raw: Record<string, unknown>): ProjectItem {
     slug: asString(raw.slug),
     title: asString(raw.title),
     summary: asString(raw.summary),
+    tagline: asString(raw.tagline, '') || null,
     category:
       category === 'live' ||
       category === 'private-system' ||
@@ -261,6 +279,7 @@ function mapProject(raw: Record<string, unknown>): ProjectItem {
       ? (raw.stackGroups as ProjectStackGroup[])
       : [],
     walkthroughSteps: mapWalkthroughSteps(raw.walkthroughSteps),
+    demoVideo: mapDemoVideo(raw.demoVideo),
     caseStudyBlocks: Array.isArray(raw.caseStudyBlocks)
       ? (raw.caseStudyBlocks as SafeTextBlock[])
       : [],

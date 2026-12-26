@@ -1,9 +1,5 @@
 import { useEffect, useState } from 'react';
 
-interface Props {
-  projectCount: number;
-}
-
 const TIME_FORMATTER = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Manila',
   hour: '2-digit',
@@ -12,7 +8,7 @@ const TIME_FORMATTER = new Intl.DateTimeFormat('en-GB', {
   hour12: false,
 });
 
-export default function CebuLocationRadar({ projectCount }: Props) {
+export default function CebuLocationRadar() {
   const [timeLabel, setTimeLabel] = useState('UTC+8');
 
   useEffect(() => {
@@ -69,9 +65,8 @@ export default function CebuLocationRadar({ projectCount }: Props) {
 
           <div className="absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2 font-mono text-[10px]">
             <p className="truncate text-ink-muted">10.3157° N, 123.8854° E</p>
-            <p className="shrink-0 font-medium uppercase tracking-wider text-accent-text">
-              <span className="hidden sm:inline">BSIT · </span>CTU-Naga ·{' '}
-              {projectCount} Shipped
+            <p className="shrink-0 font-semibold uppercase tracking-wider text-accent-text">
+              2 LIVE
             </p>
           </div>
         </div>

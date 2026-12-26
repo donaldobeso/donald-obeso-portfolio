@@ -14,6 +14,7 @@ function makeProject(overrides: Partial<ProjectItem>): ProjectItem {
     slug: 'sample',
     title: 'Sample',
     summary: 'Sample summary',
+    tagline: null,
     category: 'open-source',
     detailTier: 'compact',
     sourceVisibility: 'public',
@@ -25,6 +26,7 @@ function makeProject(overrides: Partial<ProjectItem>): ProjectItem {
     tags: [],
     stackGroups: [],
     walkthroughSteps: [],
+    demoVideo: null,
     caseStudyBlocks: [],
     ...overrides,
   };
@@ -156,8 +158,15 @@ describe('seed portfolio data', () => {
       ]);
       expect(data.profile.strengths.length).toBeGreaterThanOrEqual(4);
       expect(data.profile.timeline).toHaveLength(2);
+      expect(data.profile.timeline[0]?.period).toBe('2023 — 2027');
       expect(data.profile.timeline[0]?.organization).toContain(
         'Cebu Technological University',
+      );
+      expect(data.profile.timeline[0]?.highlights).toContain(
+        'Enterprise Resource Planning (ERP)',
+      );
+      expect(data.profile.timeline[0]?.highlights).not.toContain(
+        'Data Structures & Algorithms',
       );
       expect(data.profile.credentials).toEqual([]);
       expect(data.profile.testimonials).toEqual([]);
@@ -172,14 +181,16 @@ describe('seed portfolio data', () => {
         1, 2, 3, 4,
       ]);
       const allTools = data.stackGroups.flatMap((group) => group.tools);
-      expect(allTools).not.toContain('Sanity CMS');
       for (const tool of [
         'TypeScript',
         'React 19',
+        'Astro',
         'Supabase',
         'PostgreSQL 17',
-        '.NET MAUI',
-        'Playwright',
+        'Vercel',
+        'Sanity CMS',
+        'Google Workspace',
+        'Microsoft Office',
       ]) {
         expect(allTools).toContain(tool);
       }
@@ -197,6 +208,12 @@ describe('seed portfolio data', () => {
       const kleentech = data.projects.find((p) => p.slug === 'kleentech');
       expect(kleentech?.sourceVisibility).toBe('showcase-only');
       expect(kleentech?.walkthroughSteps).toHaveLength(5);
+      expect(kleentech?.demoVideo?.mp4Url).toBe(
+        '/videos/kleentech-walkthrough.mp4',
+      );
+      expect(kleentech?.demoVideo?.webmUrl).toBe(
+        '/videos/kleentech-walkthrough.webm',
+      );
       const imageCount =
         kleentech?.walkthroughSteps.reduce(
           (sum, step) => sum + step.images.length,
@@ -206,9 +223,11 @@ describe('seed portfolio data', () => {
 
       const ignitionKit = data.projects.find((p) => p.slug === 'ignition-kit');
       expect(ignitionKit?.walkthroughSteps).toHaveLength(7);
+      expect(ignitionKit?.demoVideo).toBeNull();
 
       const studysync = data.projects.find((p) => p.slug === 'studysync');
       expect(studysync?.detailTier).toBe('compact');
+      expect(studysync?.demoVideo).toBeNull();
       expect(studysync?.summary.toLowerCase()).not.toContain('null');
       expect(studysync?.summary.length).toBeGreaterThan(10);
     } finally {
@@ -308,23 +327,20 @@ describe('getProjectsForStackGroup', () => {
         ]),
       );
 
-      expect(byLabel.get('Languages & Frontend')).toEqual([
+      expect(byLabel.get('Languages & Web')).toEqual([
         'ignition-kit',
         'kleentech',
       ]);
-      expect(byLabel.get('Backend, Cloud & Database')).toEqual([
+      expect(byLabel.get('Backend, Data & .NET')).toEqual([
         'kleentech',
         'studysync',
         'pet-adoption-system-vb-net',
       ]);
-      expect(byLabel.get('Mobile & Desktop (.NET)')).toEqual([
-        'studysync',
-        'pet-adoption-system-vb-net',
-      ]);
-      expect(byLabel.get('Testing & Dev Tooling')).toEqual([
+      expect(byLabel.get('Dev Tools & Cloud')).toEqual([
         'ignition-kit',
         'kleentech',
       ]);
+      expect(byLabel.get('Productivity & General')).toEqual([]);
     } finally {
       if (prev === undefined) {
         delete process.env.SANITY_USE_SEED_FALLBACK;

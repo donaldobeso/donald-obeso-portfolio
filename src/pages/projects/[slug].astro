@@ -1,5 +1,6 @@
 ---
 import CliProfileExplorer from '@/components/islands/CliProfileExplorer';
+import DemoVideoPlayer from '@/components/islands/DemoVideoPlayer';
 import ScreenshotWalkthrough from '@/components/islands/ScreenshotWalkthrough';
 import SafeBlockRenderer from '@/components/projects/SafeBlockRenderer.astro';
 import StackRationale from '@/components/projects/StackRationale.astro';
@@ -153,9 +154,18 @@ const metadataRows = [
   </section>
 
   <div class="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-14">
+    {project.demoVideo && (
+      <DemoVideoPlayer
+        client:idle
+        demoVideo={project.demoVideo}
+        liveUrl={safeLiveUrl}
+        projectTitle={project.title}
+      />
+    )}
+
     {project.detailTier === 'walkthrough' && hasImages ? (
       <ScreenshotWalkthrough
-        client:visible
+        client:idle
         steps={project.walkthroughSteps}
         projectTitle={project.title}
         liveUrl={safeLiveUrl}

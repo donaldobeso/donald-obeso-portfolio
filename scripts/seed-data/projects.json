@@ -3,6 +3,7 @@
     "slug": "ignition-kit",
     "title": "ignition-kit",
     "summary": "Cross-harness AI engineering starter kit with 19 reusable skills, zero-dependency project bootstrapping, 4-stage verification pipelines, and a monitored tool radar.",
+    "tagline": "Zero-dependency AI engineering starter kit with 19 modular skills across 7 CLI profiles.",
     "category": "open-source",
     "detailTier": "walkthrough",
     "sourceVisibility": "public",
@@ -198,6 +199,7 @@
         }
       }
     ],
+    "demoVideo": null,
     "caseStudyBlocks": [
       {
         "type": "heading",
@@ -241,6 +243,7 @@
     "slug": "kleentech",
     "title": "KleenTech Multi-Branch Operations",
     "summary": "Multi-branch automotive detailing operations platform built with React 19, TypeScript, Tailwind CSS v4, Supabase (PostgreSQL 17 + RLS), Deno Edge Functions, and PayMongo across five roles.",
+    "tagline": "Multi-branch auto detailing web app with 5 user roles, booking wizard, and PayMongo payments.",
     "category": "private-system",
     "detailTier": "walkthrough",
     "sourceVisibility": "showcase-only",
@@ -418,6 +421,12 @@
         "snippet": null
       }
     ],
+    "demoVideo": {
+      "mp4Url": "/videos/kleentech-walkthrough.mp4",
+      "webmUrl": "/videos/kleentech-walkthrough.webm",
+      "posterUrl": "/images/projects/kleentech/screenshot_customer-landing-page.webp",
+      "caption": "Live guest walkthrough recorded on kleentechcapstone.vercel.app — landing showcase, services, memberships, branches, and 5-step booking flow."
+    },
     "caseStudyBlocks": [
       {
         "type": "heading",
@@ -462,6 +471,7 @@
     "slug": "studysync",
     "title": "StudySync",
     "summary": "Cross-platform .NET MAUI student productivity app featuring smart daily/weekly scheduling, Firebase Auth & Firestore cloud sync, offline SQLite fallback, and local reminder notifications.",
+    "tagline": "Cross-platform .NET MAUI student planner with Firebase sync and offline SQLite fallback.",
     "category": "open-source",
     "detailTier": "compact",
     "sourceVisibility": "public",
@@ -473,12 +483,14 @@
     "tags": [".NET MAUI", "C#", "XAML / MVVM", "Firebase", "SQLite"],
     "stackGroups": [],
     "walkthroughSteps": [],
+    "demoVideo": null,
     "caseStudyBlocks": []
   },
   {
     "slug": "pet-adoption-system-vb-net",
     "title": "Pet Adoption System",
     "summary": "Windows Forms (.NET 8) desktop application in Visual Basic .NET backed by MySQL with Admin, Staff, and Adopter roles, SMTP email verification, and SHA-256 password hashing.",
+    "tagline": "Windows Forms (.NET 8) desktop app in VB.NET with MySQL and role-based workflows.",
     "category": "open-source",
     "detailTier": "compact",
     "sourceVisibility": "public",
@@ -490,6 +502,7 @@
     "tags": ["VB.NET", ".NET 8", "Windows Forms", "MySQL", "RBAC"],
     "stackGroups": [],
     "walkthroughSteps": [],
+    "demoVideo": null,
     "caseStudyBlocks": []
   }
 ]

@@ -49,10 +49,10 @@ const SECTION_ITEMS: SearchItem[] = [
   {
     id: 'sec-work',
     group: 'Sections',
-    title: 'Featured Work',
-    subtitle: 'Flagship case studies & walkthroughs',
+    title: 'Projects',
+    subtitle: 'Selected projects, video demo & walkthroughs',
     href: '/#work',
-    keywords: 'work featured case studies home',
+    keywords: 'work featured case studies projects home',
   },
   {
     id: 'sec-projects',
@@ -65,10 +65,10 @@ const SECTION_ITEMS: SearchItem[] = [
   {
     id: 'sec-skills',
     group: 'Sections',
-    title: 'Skills & Tech Stack',
-    subtitle: 'Languages, frameworks, and tooling',
+    title: 'Skills',
+    subtitle: 'Languages, cloud, tooling, and productivity',
     href: '/#skills',
-    keywords: 'skills stack tech tools languages',
+    keywords: 'skills stack tech tools languages office workspace',
   },
   {
     id: 'sec-contact',

@@ -2,17 +2,17 @@
   "name": "Donald Obeso",
   "role": "BSIT Student & Software Developer",
   "location": "Cebu, Philippines",
-  "availability": "Open to software roles & collaborations",
-  "headline": "Systems-minded Full-Stack Craft.",
-  "bio": "BSIT student and software developer in Cebu building full-stack web platforms, .NET mobile and desktop apps, and reusable AI-assisted engineering tooling.",
+  "availability": "Open to internships & junior roles",
+  "headline": "Building practical web & .NET software.",
+  "bio": "Full-stack web platforms, cross-platform .NET apps, and practical developer tools — open to internships and junior software roles.",
   "githubUrl": "https://github.com/donaldobeso",
   "email": "donaldobeso15@gmail.com",
   "linkedinUrl": null,
   "avatarUrl": null,
   "resumeUrl": null,
   "aboutParagraphs": [
-    "I am a fourth-year Bachelor of Science in Information Technology student at Cebu Technological University — Naga Extension Campus, focused on building practical software for real operational workflows across web, mobile, and desktop.",
-    "On my client-based capstone project, KleenTech Auto Detailing, I serve as the sole programmer in a team of three—shipping the customer and staff interfaces, a 29-table PostgreSQL database with row-level security, PayMongo payments, and push notifications using disciplined AI-assisted engineering workflows."
+    "I'm a fourth-year BSIT student at Cebu Technological University — Naga Extension Campus focused on building reliable web, mobile, and desktop applications for everyday workflows.",
+    "I work across frontend interfaces, relational databases, and AI-assisted development tooling, and I'm open to internships or junior developer roles where I can contribute to production software."
   ],
   "languagesSpoken": ["English", "Filipino", "Cebuano"],
   "strengths": [
@@ -24,15 +24,15 @@
   ],
   "timeline": [
     {
-      "period": "2023 — Jun 2027 (Expected)",
+      "period": "2023 — 2027",
       "title": "B.S. in Information Technology",
       "organization": "Cebu Technological University — Naga Extension Campus",
       "kind": "education",
-      "summary": "Fourth-year BSIT student focusing on web engineering, relational databases, and software architecture.",
+      "summary": "Completing my BSIT degree while open to internships and entry-level roles in software development and IT.",
       "highlights": [
         "Web Systems & Technologies",
         "Database Management Systems",
-        "Data Structures & Algorithms",
+        "Enterprise Resource Planning (ERP)",
         "Object-Oriented Programming"
       ]
     },
@@ -41,11 +41,11 @@
       "title": "Sole Programmer — Client Capstone",
       "organization": "KleenTech Auto Detailing (Team of 3)",
       "kind": "experience",
-      "summary": "Owning the application codebase end to end—from responsive customer and staff UI screens to database security, payments, and testing.",
+      "summary": "Built the multi-branch automotive detailing web application as the sole programmer in a team of three — covering customer booking, 5 user roles, online payments via PayMongo, and push notifications.",
       "highlights": [
-        "5-role RBAC web platform",
-        "29-table PostgreSQL 17 RLS",
-        "PayMongo & Web Push notifications"
+        "5 User Roles",
+        "Customer & Staff Portals",
+        "PayMongo & Push Notifications"
       ]
     }
   ],

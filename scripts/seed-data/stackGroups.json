@@ -1,58 +1,58 @@
 [
   {
     "order": 1,
-    "label": "Languages & Frontend",
-    "rationale": "Typed web interfaces and component systems used across full-stack applications and showcases.",
+    "label": "Languages & Web",
+    "rationale": "Frontend languages and frameworks used across web applications and this portfolio.",
     "tools": [
       "TypeScript",
       "JavaScript",
       "React 19",
+      "Astro",
       "Tailwind CSS v4",
       "Vite",
-      "HTML",
-      "CSS"
+      "HTML / CSS"
     ]
   },
   {
     "order": 2,
-    "label": "Backend, Cloud & Database",
-    "rationale": "Relational schemas with row-level security, serverless edge functions, cloud sync, and local persistence.",
+    "label": "Backend, Data & .NET",
+    "rationale": "Databases, edge functions, and .NET platforms across web, mobile, and desktop systems.",
     "tools": [
       "Supabase",
       "PostgreSQL 17",
       "SQL",
       "Deno Edge Functions",
-      "Firebase",
-      "SQLite",
-      "MySQL"
+      "Firebase / SQLite / MySQL",
+      "C# / .NET MAUI",
+      "VB.NET / WinForms"
     ]
   },
   {
     "order": 3,
-    "label": "Mobile & Desktop (.NET)",
-    "rationale": "Cross-platform student productivity apps and role-based Windows desktop workflows built on .NET.",
+    "label": "Dev Tools & Cloud",
+    "rationale": "Version control, hosting, CMS, automated testing, and AI-assisted development tooling.",
     "tools": [
-      "C#",
-      ".NET",
-      ".NET MAUI",
-      "Visual Basic .NET",
-      "Windows Forms",
-      "XAML"
+      "Git / GitHub",
+      "GitHub Actions",
+      "Vercel",
+      "Sanity CMS",
+      "Vitest / Playwright",
+      "Node.js / ESLint",
+      "Google Antigravity"
     ]
   },
   {
     "order": 4,
-    "label": "Testing & Dev Tooling",
-    "rationale": "Automated unit and browser tests, linting, secret scanning, and continuous integration workflows.",
+    "label": "Productivity & General",
+    "rationale": "Everyday office, research, troubleshooting, and documentation tools.",
     "tools": [
-      "Git",
-      "GitHub",
-      "GitHub Actions",
-      "Vitest",
-      "Playwright",
-      "ESLint",
-      "Node.js",
-      "Gitleaks"
+      "Google Workspace",
+      "Microsoft Office",
+      "Canva",
+      "AI-Assisted Tools",
+      "Online Research",
+      "Software Troubleshooting",
+      "Fast Typing"
     ]
   }
 ]

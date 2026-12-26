@@ -10,11 +10,17 @@ function escapeRegex(value: string): string {
 }
 
 function getSearchTerms(tool: string): string[] {
-  const normalized = tool.trim().toLowerCase();
-  if (!normalized) return [];
-
-  const stem = normalized.replace(/\s+v?\d+(?:\.\d+)*$/i, '').trim();
-  return stem && stem !== normalized ? [normalized, stem] : [normalized];
+  const results: string[] = [];
+  for (const part of tool.split('/')) {
+    const normalized = part.trim().toLowerCase();
+    if (!normalized) continue;
+    results.push(normalized);
+    const stem = normalized.replace(/\s+v?\d+(?:\.\d+)*$/i, '').trim();
+    if (stem && stem !== normalized) {
+      results.push(stem);
+    }
+  }
+  return results;
 }
 
 function matchesTerm(corpus: string, term: string): boolean {

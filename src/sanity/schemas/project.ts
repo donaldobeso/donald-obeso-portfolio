@@ -26,6 +26,12 @@ export const projectSchema = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'tagline',
+      title: 'One-Line Tagline (Table View)',
+      type: 'string',
+      description: 'Concise single-line description for the projects index.',
+    }),
+    defineField({
       name: 'category',
       title: 'Archive Category',
       type: 'string',
@@ -191,6 +197,22 @@ export const projectSchema = defineType({
               ],
             }),
           ],
+        }),
+      ],
+    }),
+    defineField({
+      name: 'demoVideo',
+      title: 'Demo Video (Optional)',
+      type: 'object',
+      fields: [
+        defineField({ name: 'mp4Url', title: 'MP4 URL', type: 'string' }),
+        defineField({ name: 'webmUrl', title: 'WebM URL', type: 'string' }),
+        defineField({ name: 'posterUrl', title: 'Poster URL', type: 'string' }),
+        defineField({
+          name: 'caption',
+          title: 'Caption',
+          type: 'text',
+          rows: 2,
         }),
       ],
     }),

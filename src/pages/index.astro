@@ -1,44 +1,33 @@
 ---
 import CebuLocationRadar from '@/components/islands/CebuLocationRadar';
-import FeaturedShowcasePanel, {
-  type ShowcaseProject,
-} from '@/components/islands/FeaturedShowcasePanel';
+import ProjectsIndexTable, {
+  type TableProject,
+} from '@/components/islands/ProjectsIndexTable';
 import Badge from '@/components/ui/Badge.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPortfolioData } from '@/lib/content';
 import { sanitizeBareEmail, sanitizeUrl } from '@/lib/security/sanitize';
 import { getSafeAvatarUrl } from '@/lib/ui/profile-slots';
-import { getProjectsForStackGroup } from '@/lib/ui/skill-links';
 
 export const prerender = false;
 
 const { profile, stackGroups, projects } = await getPortfolioData();
-const featuredProjects = projects.filter((project) => project.featured);
-const moreProjects = projects.filter((project) => !project.featured);
 const avatarUrl = getSafeAvatarUrl(profile);
 const bareEmail = sanitizeBareEmail(profile.email);
 const safeResumeUrl = sanitizeUrl(profile.resumeUrl);
 
-const orderedFeatured = [...featuredProjects].sort((a, b) => {
-  const aHasImages = a.walkthroughSteps.some((step) => step.images.length > 0);
-  const bHasImages = b.walkthroughSteps.some((step) => step.images.length > 0);
-  if (aHasImages === bHasImages) return 0;
-  return aHasImages ? -1 : 1;
-});
-
-const showcaseProjects: ShowcaseProject[] = orderedFeatured.map((project) => ({
+const tableProjects: TableProject[] = projects.map((project) => ({
   slug: project.slug,
   title: project.title,
-  summary: project.summary,
+  tagline: project.tagline ?? project.summary,
   category: project.category,
   sourceVisibility: project.sourceVisibility,
-  language: project.language,
+  featured: project.featured,
   tags: project.tags,
-  stackGroups: project.stackGroups,
-  walkthroughSteps: project.walkthroughSteps,
-  liveUrl: sanitizeUrl(project.liveUrl),
-  repoUrl: sanitizeUrl(project.repoUrl),
+  updatedAt: project.updatedAt,
+  hasDemoVideo: Boolean(project.demoVideo),
+  previewImage: project.walkthroughSteps[0]?.images[0] ?? null,
 }));
 ---
 
@@ -51,17 +40,13 @@ const showcaseProjects: ShowcaseProject[] = orderedFeatured.map((project) => ({
 >
   <section class="atelier-hero-glow pb-12 pt-24 sm:pb-16 sm:pt-28">
     <div class="mx-auto max-w-5xl space-y-8 px-4 sm:px-6">
-      <div class="flex flex-wrap items-center gap-3">
-        <span class="inline-flex flex-wrap items-center gap-2 rounded-full border border-accent-text/30 bg-accent-soft px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-accent-text">
+      <div>
+        <span class="inline-flex items-center gap-2.5 rounded-full border border-accent-text/30 bg-accent-soft px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-accent-text">
           <span
             aria-hidden="true"
-            class="h-2 w-2 rounded-full bg-accent"
+            class="status-pulse relative h-2 w-2 rounded-full bg-accent"
           ></span>
           <span>CEBU, PH · UTC+8</span>
-          <span aria-hidden="true" class="hidden opacity-60 sm:inline">
-            ·
-          </span>
-          <span>{profile.availability}</span>
         </span>
       </div>
 
@@ -69,10 +54,10 @@ const showcaseProjects: ShowcaseProject[] = orderedFeatured.map((project) => ({
         <p class="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
           {profile.name} — {profile.role}
         </p>
-        <h1 class="font-display text-4xl font-semibold leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-[4.25rem]">
-          Systems-minded
+        <h1 class="font-display text-4xl font-semibold leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-[4.15rem]">
+          Building practical
           <br />
-          <span class="text-accent-text">Full-Stack Craft.</span>
+          <span class="text-accent-text">web &amp; .NET software.</span>
         </h1>
         <p class="max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
           {profile.bio}
@@ -107,37 +92,16 @@ const showcaseProjects: ShowcaseProject[] = orderedFeatured.map((project) => ({
             href="#about"
             class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent-text/60 hover:bg-surface-hover"
           >
-            <span>About &amp; Education</span>
+            <span>About Me</span>
             <span aria-hidden="true" class="font-mono text-xs">
               ↓
             </span>
           </a>
         )}
-
-        <a
-          href={profile.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1 px-2 py-2 text-sm font-medium text-ink-muted transition-colors hover:text-accent-text"
-        >
-          <span>GitHub</span>
-          <span aria-hidden="true" class="font-mono text-xs">
-            ↗
-          </span>
-        </a>
-
-        {bareEmail && (
-          <a
-            href={`mailto:${bareEmail}`}
-            class="inline-flex items-center gap-1 px-2 py-2 text-sm font-medium text-ink-muted transition-colors hover:text-accent-text"
-          >
-            <span>Email</span>
-          </a>
-        )}
       </div>
 
       <div class="pt-2">
-        <CebuLocationRadar client:idle projectCount={projects.length} />
+        <CebuLocationRadar client:idle />
       </div>
     </div>
   </section>
@@ -163,7 +127,7 @@ const showcaseProjects: ShowcaseProject[] = orderedFeatured.map((project) => ({
               />
             )}
             <h2 class="font-display text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl">
-              Builder behind the code.
+              About Me
             </h2>
           </div>
         </div>
@@ -176,11 +140,15 @@ const showcaseProjects: ShowcaseProject[] = orderedFeatured.map((project) => ({
 
         <dl class="divide-y divide-line border-y border-line text-sm">
           {profile.languagesSpoken.length > 0 && (
-            <div class="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-                Languages Spoken
+            <div class="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <dt class="inline-flex shrink-0 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink">
+                <span
+                  aria-hidden="true"
+                  class="h-1.5 w-1.5 rounded-full bg-accent"
+                />
+                <span>Languages Spoken</span>
               </dt>
-              <dd class="font-medium text-ink">
+              <dd class="font-medium text-ink-muted sm:text-right">
                 {profile.languagesSpoken.join(' · ')}
               </dd>
             </div>
@@ -188,18 +156,26 @@ const showcaseProjects: ShowcaseProject[] = orderedFeatured.map((project) => ({
 
           {profile.strengths.length > 0 && (
             <div class="flex flex-col gap-2 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <dt class="shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-                Working Strengths
+              <dt class="inline-flex shrink-0 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink">
+                <span
+                  aria-hidden="true"
+                  class="h-1.5 w-1.5 rounded-full bg-accent"
+                />
+                <span>Working Strengths</span>
               </dt>
-              <dd class="text-ink sm:text-right">
+              <dd class="text-ink-muted sm:text-right">
                 {profile.strengths.join(' · ')}
               </dd>
             </div>
           )}
 
-          <div class="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-              Resume / CV
+          <div class="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <dt class="inline-flex shrink-0 items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink">
+              <span
+                aria-hidden="true"
+                class="h-1.5 w-1.5 rounded-full bg-accent"
+              />
+              <span>Resume / CV</span>
             </dt>
             <dd>
               {safeResumeUrl ? (
@@ -227,7 +203,7 @@ const showcaseProjects: ShowcaseProject[] = orderedFeatured.map((project) => ({
       </div>
 
       <div class="min-w-0 space-y-6 lg:col-span-6">
-        <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink">
           Education &amp; Experience
         </p>
 
@@ -328,15 +304,15 @@ const showcaseProjects: ShowcaseProject[] = orderedFeatured.map((project) => ({
     )}
   </section>
 
-  {showcaseProjects.length > 0 && (
+  {tableProjects.length > 0 && (
     <section
       id="work"
       class="mx-auto max-w-5xl scroll-mt-24 border-t border-line px-4 py-14 sm:px-6 sm:py-20"
     >
       <SectionHeader
-        eyebrow="02 / Selected Work"
-        title="Featured Case Studies"
-        description="Interactive previews of my flagship systems—switch projects inline or open full case-study walkthroughs."
+        eyebrow="02 / Projects"
+        title="Selected Projects"
+        description="Short overview upfront — open any row for details, demos, and code."
       >
         <a
           slot="action"
@@ -349,51 +325,8 @@ const showcaseProjects: ShowcaseProject[] = orderedFeatured.map((project) => ({
       </SectionHeader>
 
       <div class="mt-8">
-        <FeaturedShowcasePanel client:idle projects={showcaseProjects} />
+        <ProjectsIndexTable client:idle projects={tableProjects} />
       </div>
-
-      {moreProjects.length > 0 && (
-        <div id="projects" class="mt-12 scroll-mt-24">
-          <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
-            Additional Builds
-          </p>
-          <div class="mt-4 divide-y divide-line border-y border-line">
-            {moreProjects.map((project, idx) => (
-              <a
-                href={`/projects/${project.slug}`}
-                class="group grid grid-cols-1 items-baseline gap-2.5 py-5 transition-colors hover:bg-surface/40 md:grid-cols-12 md:gap-4 md:px-2"
-              >
-                <span class="font-mono text-xs font-semibold text-accent-text md:col-span-1">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-
-                <div class="min-w-0 space-y-1 md:col-span-6">
-                  <h3 class="font-display text-lg font-semibold tracking-tight text-ink transition-colors group-hover:text-accent-text sm:text-xl">
-                    {project.title}
-                  </h3>
-                  <p class="line-clamp-2 text-sm leading-relaxed text-ink-muted">
-                    {project.summary}
-                  </p>
-                </div>
-
-                <p class="font-mono text-xs text-ink-muted md:col-span-3">
-                  {project.tags.slice(0, 3).join(' · ')}
-                </p>
-
-                <div class="flex items-center justify-between gap-2 font-mono text-xs md:col-span-2 md:justify-end">
-                  <span class="text-ink-muted">{project.updatedAt ?? '—'}</span>
-                  <span
-                    aria-hidden="true"
-                    class="text-accent-text transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  >
-                    ↗
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
     </section>
   )}
 
@@ -402,54 +335,26 @@ const showcaseProjects: ShowcaseProject[] = orderedFeatured.map((project) => ({
     class="mx-auto max-w-5xl scroll-mt-24 border-t border-line px-4 py-14 sm:px-6 sm:py-20"
   >
     <SectionHeader
-      eyebrow="03 / Capabilities"
-      title="Technical Stack"
-      description="Core languages, frameworks, databases, and tooling linked directly to where they are used."
+      eyebrow="03 / Skills"
+      title="Skills"
+      description="Core development, tooling, cloud, and everyday productivity skills."
     />
 
-    <div class="mt-8 divide-y divide-line border-y border-line">
-      {stackGroups.map((group) => {
-        const linkedProjects = getProjectsForStackGroup(group, projects);
-        return (
-          <div class="grid grid-cols-1 items-start gap-5 py-7 lg:grid-cols-12">
-            <div class="min-w-0 space-y-1.5 lg:col-span-4">
-              <div class="flex items-center gap-2.5">
-                <span class="font-mono text-xs font-semibold text-accent-text">
-                  {String(group.order).padStart(2, '0')}
-                </span>
-                <h3 class="font-display text-lg font-semibold tracking-tight text-ink">
-                  {group.label}
-                </h3>
-              </div>
-              <p class="text-sm leading-relaxed text-ink-muted">
-                {group.rationale}
-              </p>
+    <div class="mt-8 overflow-hidden rounded-xl border border-line bg-surface/65">
+      <div class="grid grid-cols-1 divide-y divide-line sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        {stackGroups.map((group) => (
+          <div class="min-w-0 sm:odd:border-r sm:odd:border-line lg:odd:border-r-0">
+            <div class="border-b border-line bg-surface-alt/65 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-accent-text">
+              / {group.label}
             </div>
-
-            <div class="flex min-w-0 flex-wrap gap-1.5 lg:col-span-4">
+            <ul class="divide-y divide-line/65">
               {group.tools.map((tool) => (
-                <span class="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs text-ink">
-                  {tool}
-                </span>
+                <li class="px-4 py-2.5 text-sm text-ink">{tool}</li>
               ))}
-            </div>
-
-            <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 lg:col-span-4 lg:justify-end">
-              {linkedProjects.map((project) => (
-                <a
-                  href={`/projects/${project.slug}`}
-                  class="inline-flex max-w-full items-center gap-1 font-mono text-xs font-medium text-accent-text transition-colors hover:underline"
-                >
-                  <span class="truncate">{project.title}</span>
-                  <span aria-hidden="true" class="shrink-0">
-                    ↗
-                  </span>
-                </a>
-              ))}
-            </div>
+            </ul>
           </div>
-        );
-      })}
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>

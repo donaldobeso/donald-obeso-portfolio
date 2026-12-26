@@ -113,7 +113,7 @@ test('all public routes render without overflow, frame clipping, or runtime erro
   expect(errors.failedRequests, 'failed local requests').toEqual([]);
 });
 
-test('home page shows radar, complete about/education timeline, inline work switcher, skills ledger, and Search nav', async ({
+test('home page shows clean hero, 2 LIVE radar, About Me, compact Projects table, 4-col Skills table, and Search', async ({
   page,
 }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
@@ -121,78 +121,87 @@ test('home page shows radar, complete about/education timeline, inline work swit
   const bodyText = await page.evaluate(() => document.body.innerText);
   const lower = bodyText.toLowerCase();
   for (const forbidden of [
-    'sanity',
-    'groq',
     '0929',
     '0922',
     'lipata',
     'minglanilla',
+    'data structures',
+    'builder behind the code',
   ]) {
     expect(lower).not.toContain(forbidden);
   }
   expect(bodyText).not.toContain('⌘K');
 
+  const hero = page.locator('main > section').first();
+  await expect(hero.getByText('CEBU, PH · UTC+8')).toBeVisible();
+  await expect(hero.getByText(/Building practical/i)).toBeVisible();
+  await expect(hero.locator('a', { hasText: /^GitHub/i })).toHaveCount(0);
+  await expect(hero.locator('a', { hasText: /^Email/i })).toHaveCount(0);
+
   await expect(page.getByText('Cebu City, Philippines')).toBeVisible();
   await expect(page.getByText('10.3157° N, 123.8854° E')).toBeVisible();
+  await expect(page.getByText('2 LIVE')).toBeVisible();
   await expect(
     page.locator('[aria-label="Current local time in Cebu"]'),
   ).toHaveText(/\b\d{2}:\d{2}:\d{2}\b/);
 
   const aboutSection = page.locator('#about');
-  await expect(aboutSection).toBeVisible();
   await expect(
-    aboutSection.getByText(/Cebu Technological University/i).first(),
+    aboutSection.getByRole('heading', { name: 'About Me' }),
+  ).toBeVisible();
+  await expect(aboutSection.getByText('2023 — 2027')).toBeVisible();
+  await expect(
+    aboutSection.getByText('Enterprise Resource Planning (ERP)'),
   ).toBeVisible();
   await expect(
-    aboutSection.getByText(/KleenTech Auto Detailing/i).first(),
+    aboutSection.getByText('5 User Roles', { exact: true }),
   ).toBeVisible();
 
+  const workSection = page.locator('#work');
+  await expect(
+    workSection.locator('[data-project-row="kleentech"]'),
+  ).toBeVisible();
+  await expect(
+    workSection.locator('[data-project-row="ignition-kit"]'),
+  ).toBeVisible();
+  await expect(
+    workSection.locator('[data-project-row="studysync"]'),
+  ).toBeVisible();
+  await expect(
+    workSection.locator('[data-project-row="pet-adoption-system-vb-net"]'),
+  ).toBeVisible();
+  await expect(
+    workSection.locator('[data-project-row="kleentech"]').getByText('LIVE'),
+  ).toBeVisible();
+
+  const kleentechThumb = workSection
+    .locator('[data-project-row="kleentech"] img')
+    .first();
+  await expect(kleentechThumb).toBeVisible();
+  const thumbLoaded = await kleentechThumb.evaluate(
+    (img) =>
+      (img as HTMLImageElement).complete &&
+      (img as HTMLImageElement).naturalWidth > 0,
+  );
+  expect(thumbLoaded).toBe(true);
+
   const skillsSection = page.locator('#skills');
-  await expect(skillsSection).toBeVisible();
   await expect(
-    skillsSection.locator('a[href="/projects/kleentech"]').first(),
+    skillsSection.getByRole('heading', { name: 'Skills' }),
   ).toBeVisible();
-  await expect(
-    skillsSection.locator('a[href="/projects/studysync"]').first(),
-  ).toBeVisible();
+  for (const skill of [
+    'TypeScript',
+    'Google Workspace',
+    'Microsoft Office',
+    'Sanity CMS',
+    'Vercel',
+  ]) {
+    await expect(skillsSection.getByText(skill, { exact: true })).toBeVisible();
+  }
 
   await expect(
     page.locator('#contact [data-copy-email="donaldobeso15@gmail.com"]'),
   ).toBeVisible();
-
-  const workSection = page.locator('#work');
-  await expect(workSection).toBeVisible();
-  await workSection
-    .getByRole('button', { name: /Receptionist/i })
-    .waitFor({ state: 'visible' });
-
-  const homeImages = await page.evaluate(() =>
-    [
-      ...document.querySelectorAll('img[src*="/images/projects/kleentech/"]'),
-    ].map((img) => {
-      const el = img as HTMLImageElement;
-      return {
-        src: el.getAttribute('src'),
-        complete: el.complete,
-        width: el.naturalWidth,
-      };
-    }),
-  );
-  expect(homeImages.length).toBe(5);
-  for (const img of homeImages) {
-    expect(img.complete && img.width > 0, `home image loaded: ${img.src}`).toBe(
-      true,
-    );
-  }
-
-  await workSection.getByRole('button', { name: /Receptionist/i }).click();
-  await expect(
-    workSection.locator('a[href="/projects/kleentech"] img').first(),
-  ).toHaveAttribute('src', /receptionist/);
-
-  await workSection.getByRole('tab', { name: /ignition-kit/i }).click();
-  await expect(workSection.getByText('01 Core').first()).toBeVisible();
-  await expect(workSection.getByText(/init-project\.js/).first()).toBeVisible();
 
   await page.keyboard.press('Tab');
   const hasFocusOutline = await page.evaluate(() => {
@@ -238,7 +247,7 @@ test('dark and light theme toggle restores Option A dark, elevates light floatin
 
   await assertNoOverflowOrClippedFrames(page, '/ (light)');
 
-  await page.locator('nav[aria-label="Primary"] a[href="/projects"]').click();
+  await page.locator('#work a[href="/projects"]').click();
   await expect(page).toHaveURL(/\/projects$/);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 
@@ -249,13 +258,21 @@ test('dark and light theme toggle restores Option A dark, elevates light floatin
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('KleenTech walkthrough loads all 10 WebP images and supports keyboard navigation', async ({
+test('KleenTech loads guest video + all 10 WebP images and supports keyboard navigation', async ({
   page,
+  request,
 }) => {
+  const mp4Res = await request.get('/videos/kleentech-walkthrough.mp4');
+  expect(mp4Res.status()).toBe(200);
+  expect((await mp4Res.body()).byteLength).toBeGreaterThan(50_000);
+
   await page.goto('/projects/kleentech', { waitUntil: 'networkidle' });
   await expect(
     page.getByText('Public Showcase · Core Source Private').first(),
   ).toBeVisible();
+  await expect(
+    page.locator('video source[src="/videos/kleentech-walkthrough.mp4"]'),
+  ).toHaveCount(1);
 
   const images = await page.evaluate(() =>
     [
@@ -291,7 +308,7 @@ test('KleenTech walkthrough loads all 10 WebP images and supports keyboard navig
   await expect(page).toHaveURL(/\/projects$/);
 });
 
-test('ignition-kit explorer switches profiles and StudySync stays compact without null text', async ({
+test('ignition-kit explorer switches profiles and StudySync stays compact without video or null text', async ({
   page,
 }) => {
   await page.goto('/projects/ignition-kit', { waitUntil: 'networkidle' });
@@ -300,6 +317,7 @@ test('ignition-kit explorer switches profiles and StudySync stays compact withou
 
   await page.goto('/projects/studysync', { waitUntil: 'networkidle' });
   await expect(page.getByRole('tab')).toHaveCount(0);
+  await expect(page.locator('video')).toHaveCount(0);
   const bodyText = await page.evaluate(() => document.body.innerText);
   expect(bodyText).not.toMatch(/\bnull\b/i);
 });

@@ -52,6 +52,16 @@ const searchStacks = stackGroups.map((group) => ({
     <ClientRouter />
   </head>
   <body class="min-h-screen bg-canvas text-ink font-sans antialiased selection:bg-accent/25 selection:text-ink">
+    <div
+      aria-hidden="true"
+      class="ambient-glow-layer pointer-events-none fixed inset-0 z-0"
+    ></div>
+    <div
+      aria-hidden="true"
+      data-cursor-glow
+      class="cursor-glow-layer pointer-events-none fixed inset-0 z-0"
+    ></div>
+
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[var(--z-skip-link)] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-fg"
@@ -61,11 +71,13 @@ const searchStacks = stackGroups.map((group) => ({
 
     <SiteNav profile={profile} />
 
-    <main id="main-content" tabindex="-1" class="outline-none">
+    <main id="main-content" tabindex="-1" class="relative z-[1] outline-none">
       <slot />
     </main>
 
-    <SiteFooter profile={profile} />
+    <div class="relative z-[1]">
+      <SiteFooter profile={profile} />
+    </div>
 
     <QuickSearch
       client:idle
@@ -138,6 +150,33 @@ const searchStacks = stackGroups.map((group) => ({
               });
           }
         });
+
+        const finePointer = window.matchMedia('(pointer: fine)');
+        const reducedMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)',
+        );
+        let rafId = 0;
+        let nextX = 0;
+        let nextY = 0;
+
+        window.addEventListener(
+          'pointermove',
+          (event) => {
+            if (!finePointer.matches || reducedMotion.matches) return;
+            nextX = event.clientX;
+            nextY = event.clientY;
+            if (rafId) return;
+            rafId = window.requestAnimationFrame(() => {
+              rafId = 0;
+              const glow =
+                document.querySelector<HTMLElement>('[data-cursor-glow]');
+              if (!glow) return;
+              glow.style.setProperty('--cursor-x', `${nextX}px`);
+              glow.style.setProperty('--cursor-y', `${nextY}px`);
+            });
+          },
+          { passive: true },
+        );
 
         document.addEventListener('astro:after-swap', () => {
           if (!window.location.hash) {

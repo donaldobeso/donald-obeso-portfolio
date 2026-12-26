@@ -78,10 +78,18 @@ export interface SiteProfile {
   testimonials: ProfileTestimonial[];
 }
 
+export interface ProjectDemoVideo {
+  mp4Url: string;
+  webmUrl: string | null;
+  posterUrl: string;
+  caption: string;
+}
+
 export interface ProjectItem {
   slug: string;
   title: string;
   summary: string;
+  tagline: string | null;
   category: 'live' | 'private-system' | 'open-source';
   detailTier: 'walkthrough' | 'compact';
   sourceVisibility: 'public' | 'showcase-only';
@@ -93,6 +101,7 @@ export interface ProjectItem {
   tags: string[];
   stackGroups: ProjectStackGroup[];
   walkthroughSteps: WalkthroughStep[];
+  demoVideo: ProjectDemoVideo | null;
   caseStudyBlocks: SafeTextBlock[];
 }
 

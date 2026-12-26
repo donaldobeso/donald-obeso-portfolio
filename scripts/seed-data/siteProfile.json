@@ -1,18 +1,19 @@
 {
   "name": "Donald Obeso",
-  "role": "BSIT Student & Software Developer",
+  "role": "BSIT Student · Web Development & IT",
   "location": "Cebu, Philippines",
-  "availability": "Open to internships & junior roles",
-  "headline": "Building practical web & .NET software.",
-  "bio": "Full-stack web platforms, cross-platform .NET apps, and practical developer tools — open to internships and junior software roles.",
+  "availability": "Open to internships, web development, IT-related work & virtual assistant roles",
+  "headline": "Donald Obeso",
+  "bio": "Specializing in web development and open to any IT-related work — including custom business systems, tech support, and virtual assistant roles.",
   "githubUrl": "https://github.com/donaldobeso",
   "email": "donaldobeso15@gmail.com",
   "linkedinUrl": null,
   "avatarUrl": null,
   "resumeUrl": null,
   "aboutParagraphs": [
-    "I'm a fourth-year BSIT student at Cebu Technological University — Naga Extension Campus focused on building reliable web, mobile, and desktop applications for everyday workflows.",
-    "I work across frontend interfaces, relational databases, and AI-assisted development tooling, and I'm open to internships or junior developer roles where I can contribute to production software."
+    "I'm a fourth-year BSIT student at Cebu Technological University — Naga Extension Campus focused on building practical, reliable software and helping teams run smoother day-to-day workflows.",
+    "In web development, what I offer ranges from business websites and landing pages to custom business systems — such as booking platforms, CRM and ERP-style tools, and internal admin dashboards.",
+    "I'm also open to any IT-related work, including virtual assistant and remote support roles — handling Google Workspace and Microsoft Office workflows, documentation, online research, and software troubleshooting."
   ],
   "languagesSpoken": ["English", "Filipino", "Cebuano"],
   "strengths": [
@@ -28,7 +29,7 @@
       "title": "B.S. in Information Technology",
       "organization": "Cebu Technological University — Naga Extension Campus",
       "kind": "education",
-      "summary": "Completing my BSIT degree while open to internships and entry-level roles in software development and IT.",
+      "summary": "Completing my BSIT degree while open to internships and entry-level roles in web development and any IT-related field.",
       "highlights": [
         "Web Systems & Technologies",
         "Database Management Systems",

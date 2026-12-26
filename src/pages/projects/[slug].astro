@@ -61,11 +61,9 @@ const metadataRows = [
   },
   {
     label: 'Source Visibility',
-    value: isShowcaseOnly ? 'Public Showcase (Core Private)' : 'Public Repo',
+    value: isShowcaseOnly ? 'Live Showcase' : 'Public Repo',
   },
-  ...(project.updatedAt
-    ? [{ label: 'Last Updated', value: project.updatedAt }]
-    : []),
+  ...(project.updatedAt ? [{ label: 'Date', value: project.updatedAt }] : []),
 ];
 ---
 
@@ -91,10 +89,7 @@ const metadataRows = [
           <Badge tone="neutral">{categoryLabels[project.category]}</Badge>
           {project.language && <Badge tone="neutral">{project.language}</Badge>}
           {project.updatedAt && (
-            <Badge tone="neutral">Updated {project.updatedAt}</Badge>
-          )}
-          {isShowcaseOnly && (
-            <Badge tone="warn">Public Showcase · Core Source Private</Badge>
+            <Badge tone="neutral">{project.updatedAt}</Badge>
           )}
         </div>
 
@@ -155,29 +150,28 @@ const metadataRows = [
 
   <div class="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-14">
     {project.demoVideo && (
-      <DemoVideoPlayer
-        client:idle
-        demoVideo={project.demoVideo}
-        liveUrl={safeLiveUrl}
-        projectTitle={project.title}
-      />
+      <div>
+        <DemoVideoPlayer
+          client:idle
+          demoVideo={project.demoVideo}
+          liveUrl={safeLiveUrl}
+          projectTitle={project.title}
+        />
+      </div>
     )}
 
     {project.detailTier === 'walkthrough' && hasImages ? (
-      <ScreenshotWalkthrough
-        client:idle
-        steps={project.walkthroughSteps}
-        projectTitle={project.title}
-        liveUrl={safeLiveUrl}
-        repoUrl={safeRepoUrl}
-        sourceVisibility={project.sourceVisibility}
-      />
+      <div>
+        <ScreenshotWalkthrough
+          client:idle
+          steps={project.walkthroughSteps}
+          projectTitle={project.title}
+        />
+      </div>
     ) : project.detailTier === 'walkthrough' && hasSnippets ? (
-      <CliProfileExplorer
-        client:visible
-        steps={project.walkthroughSteps}
-        repoUrl={safeRepoUrl}
-      />
+      <div>
+        <CliProfileExplorer client:visible steps={project.walkthroughSteps} />
+      </div>
     ) : (
       <section
         aria-label="Project overview"
@@ -206,33 +200,6 @@ const metadataRows = [
             {project.tags.map((tag) => (
               <Badge tone="neutral">{tag}</Badge>
             ))}
-          </div>
-        )}
-
-        {(safeLiveUrl || safeRepoUrl) && (
-          <div class="mt-6 flex flex-wrap gap-3 border-t border-line pt-5">
-            {safeRepoUrl && (
-              <a
-                href={safeRepoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-mono text-xs font-semibold text-accent-fg transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
-              >
-                <span>View Repository</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {safeLiveUrl && (
-              <a
-                href={safeLiveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-alt px-4 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-accent-text/60"
-              >
-                <span>Open Live Demo</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            )}
           </div>
         )}
       </section>

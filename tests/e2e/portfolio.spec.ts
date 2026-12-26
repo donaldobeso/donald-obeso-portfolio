@@ -134,7 +134,13 @@ test('home page shows clean hero, 2 LIVE radar, About Me, compact Projects table
 
   const hero = page.locator('main > section').first();
   await expect(hero.getByText('CEBU, PH · UTC+8')).toBeVisible();
-  await expect(hero.getByText(/Building practical/i)).toBeVisible();
+  await expect(
+    hero.getByRole('heading', { name: /Donald Obeso/i }),
+  ).toBeVisible();
+  await expect(
+    hero.getByText(/Specializing in web development/i),
+  ).toBeVisible();
+  await expect(hero.getByText(/virtual assistant/i)).toBeVisible();
   await expect(hero.locator('a', { hasText: /^GitHub/i })).toHaveCount(0);
   await expect(hero.locator('a', { hasText: /^Email/i })).toHaveCount(0);
 
@@ -149,6 +155,8 @@ test('home page shows clean hero, 2 LIVE radar, About Me, compact Projects table
   await expect(
     aboutSection.getByRole('heading', { name: 'About Me' }),
   ).toBeVisible();
+  await expect(aboutSection.getByText(/IT-related field/i)).toBeVisible();
+  await expect(aboutSection.getByText(/virtual assistant/i)).toBeVisible();
   await expect(aboutSection.getByText('2023 — 2027')).toBeVisible();
   await expect(
     aboutSection.getByText('Enterprise Resource Planning (ERP)'),
@@ -202,6 +210,27 @@ test('home page shows clean hero, 2 LIVE radar, About Me, compact Projects table
   await expect(
     page.locator('#contact [data-copy-email="donaldobeso15@gmail.com"]'),
   ).toBeVisible();
+
+  const contactNavLink = page.locator(
+    '[data-floating-nav] a[href="/#contact"]',
+  );
+  const skillsNavLink = page.locator('[data-floating-nav] a[href="/#skills"]');
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.documentElement.scrollHeight }),
+  );
+  await page.waitForTimeout(250);
+  await expect(contactNavLink).toHaveAttribute('aria-current', 'location');
+  await expect(skillsNavLink).not.toHaveAttribute('aria-current', 'location');
+
+  await page.evaluate(() => window.scrollTo({ top: 0 }));
+  await page.waitForTimeout(150);
+
+  await contactNavLink.click();
+  await expect(contactNavLink).toHaveAttribute('aria-current', 'location');
+  await expect(skillsNavLink).not.toHaveAttribute('aria-current', 'location');
+
+  await page.evaluate(() => window.scrollTo({ top: 0 }));
+  await page.waitForTimeout(150);
 
   await page.keyboard.press('Tab');
   const hasFocusOutline = await page.evaluate(() => {
@@ -268,8 +297,16 @@ test('KleenTech loads guest video + all 10 WebP images and supports keyboard nav
 
   await page.goto('/projects/kleentech', { waitUntil: 'networkidle' });
   await expect(
-    page.getByText('Public Showcase · Core Source Private').first(),
-  ).toBeVisible();
+    page.getByText('Public Showcase · Core Source Private'),
+  ).toHaveCount(0);
+  await expect(page.getByText('Updated 2026-11-15')).toHaveCount(0);
+  await expect(page.getByText('2026-11-15', { exact: true })).toBeVisible();
+  await expect(
+    page.locator('a[href="https://kleentechcapstone.vercel.app/"]'),
+  ).toHaveCount(1);
+  await expect(
+    page.locator('a[href*="Kleentech-Auto-Detailing-Multi-Branch-Operations"]'),
+  ).toHaveCount(1);
   await expect(
     page.locator('video source[src="/videos/kleentech-walkthrough.mp4"]'),
   ).toHaveCount(1);

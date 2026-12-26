@@ -17,6 +17,10 @@ const avatarUrl = getSafeAvatarUrl(profile);
 const bareEmail = sanitizeBareEmail(profile.email);
 const safeResumeUrl = sanitizeUrl(profile.resumeUrl);
 
+const nameParts = profile.name.trim().split(/\s+/);
+const firstName = nameParts.slice(0, -1).join(' ') || profile.name;
+const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : '';
+
 const tableProjects: TableProject[] = projects.map((project) => ({
   slug: project.slug,
   title: project.title,
@@ -52,12 +56,16 @@ const tableProjects: TableProject[] = projects.map((project) => ({
 
       <div class="space-y-4">
         <p class="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
-          {profile.name} — {profile.role}
+          {profile.role}
         </p>
-        <h1 class="font-display text-4xl font-semibold leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-[4.15rem]">
-          Building practical
-          <br />
-          <span class="text-accent-text">web &amp; .NET software.</span>
+        <h1 class="font-display text-5xl font-semibold leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-[4.5rem]">
+          {lastName ? (
+            <>
+              {firstName} <span class="text-accent-text">{lastName}.</span>
+            </>
+          ) : (
+            profile.name
+          )}
         </h1>
         <p class="max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
           {profile.bio}

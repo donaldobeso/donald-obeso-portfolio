@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { Moon, Search, Sun } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface Props {
   name: string;
@@ -33,12 +33,12 @@ export default function FloatingPillNav({
   const [activeId, setActiveId] = useState<string>(() =>
     currentPath.startsWith('/projects') ? 'work' : '',
   );
+  const clickLockRef = useRef<{ id: string; until: number } | null>(null);
 
   useEffect(() => {
-    let observer: IntersectionObserver | null = null;
+    let rafId: number | null = null;
 
-    const bindScrollSpy = () => {
-      observer?.disconnect();
+    const updateActiveSection = () => {
       const nextPath = window.location.pathname;
       setPathname(nextPath);
 
@@ -52,67 +52,67 @@ export default function FloatingPillNav({
         return;
       }
 
-      const sections = OBSERVED_SECTION_IDS.map((id) =>
-        document.getElementById(id),
-      ).filter((el): el is HTMLElement => el !== null);
+      if (clickLockRef.current && Date.now() < clickLockRef.current.until) {
+        setActiveId(clickLockRef.current.id);
+        return;
+      }
+      clickLockRef.current = null;
 
-      if (sections.length === 0) {
+      if (window.scrollY < 160 && window.location.hash !== '#contact') {
         setActiveId('');
         return;
       }
 
-      const visibility = new Map<string, number>();
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            visibility.set(entry.target.id, entry.intersectionRatio);
-          }
-
-          if (window.scrollY < 160) {
-            setActiveId('');
-            return;
-          }
-
-          let bestId = '';
-          let bestRatio = 0;
-          for (const id of OBSERVED_SECTION_IDS) {
-            const ratio = visibility.get(id) ?? 0;
-            if (ratio > bestRatio) {
-              bestRatio = ratio;
-              bestId = id;
-            }
-          }
-
-          if (bestId) {
-            setActiveId(bestId);
-          }
-        },
-        {
-          rootMargin: '-22% 0px -45% 0px',
-          threshold: [0, 0.15, 0.35, 0.6, 1],
-        },
-      );
-
-      for (const section of sections) {
-        observer.observe(section);
+      const nearBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 24;
+      if (nearBottom && document.getElementById('contact')) {
+        setActiveId('contact');
+        return;
       }
+
+      const threshold = Math.min(200, window.innerHeight * 0.28);
+      let currentId = '';
+      for (const id of OBSERVED_SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= threshold) {
+          currentId = id;
+        }
+      }
+      setActiveId(currentId);
     };
 
-    const onScroll = () => {
-      if (window.location.pathname === '/' && window.scrollY < 160) {
-        setActiveId('');
-      }
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        updateActiveSection();
+      });
     };
 
-    bindScrollSpy();
-    document.addEventListener('astro:page-load', bindScrollSpy);
-    window.addEventListener('scroll', onScroll, { passive: true });
+    const clearClickLock = () => {
+      clickLockRef.current = null;
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    window.addEventListener('hashchange', scheduleUpdate);
+    window.addEventListener('wheel', clearClickLock, { passive: true });
+    window.addEventListener('touchmove', clearClickLock, { passive: true });
+    document.addEventListener('astro:page-load', scheduleUpdate);
 
     return () => {
-      observer?.disconnect();
-      document.removeEventListener('astro:page-load', bindScrollSpy);
-      window.removeEventListener('scroll', onScroll);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('hashchange', scheduleUpdate);
+      window.removeEventListener('wheel', clearClickLock);
+      window.removeEventListener('touchmove', clearClickLock);
+      document.removeEventListener('astro:page-load', scheduleUpdate);
     };
   }, []);
 
@@ -162,7 +162,13 @@ export default function FloatingPillNav({
                 aria-current={
                   isActive ? (isProjectsRoute ? 'page' : 'location') : undefined
                 }
-                onClick={() => setActiveId(item.id)}
+                onClick={() => {
+                  clickLockRef.current = {
+                    id: item.id,
+                    until: Date.now() + 800,
+                  };
+                  setActiveId(item.id);
+                }}
                 className={`relative inline-flex rounded-full px-1.5 py-2 text-[11px] font-medium whitespace-nowrap transition-colors sm:px-3 sm:py-1.5 sm:text-xs ${
                   isActive
                     ? 'text-accent-text'

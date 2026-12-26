@@ -150,7 +150,7 @@ describe('seed portfolio data', () => {
       expect(data.profile.linkedinUrl).toBeNull();
       expect(data.profile.avatarUrl).toBeNull();
       expect(data.profile.resumeUrl).toBeNull();
-      expect(data.profile.aboutParagraphs.length).toBeGreaterThanOrEqual(2);
+      expect(data.profile.aboutParagraphs.length).toBeGreaterThanOrEqual(3);
       expect(data.profile.languagesSpoken).toEqual([
         'English',
         'Filipino',
@@ -159,6 +159,7 @@ describe('seed portfolio data', () => {
       expect(data.profile.strengths.length).toBeGreaterThanOrEqual(4);
       expect(data.profile.timeline).toHaveLength(2);
       expect(data.profile.timeline[0]?.period).toBe('2023 — 2027');
+      expect(data.profile.timeline[0]?.summary).toContain('IT-related field');
       expect(data.profile.timeline[0]?.organization).toContain(
         'Cebu Technological University',
       );

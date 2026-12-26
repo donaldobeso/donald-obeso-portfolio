@@ -1,10 +1,9 @@
-import { ArrowUpRight, Check, Copy, Terminal } from 'lucide-react';
+import { Check, Copy, Terminal } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import type { WalkthroughStep } from '@/lib/content/types';
 
 interface Props {
   steps: WalkthroughStep[];
-  repoUrl: string | null;
 }
 
 function isEditableOrDialogOpen(target: EventTarget | null): boolean {
@@ -19,7 +18,7 @@ function isEditableOrDialogOpen(target: EventTarget | null): boolean {
   );
 }
 
-export default function CliProfileExplorer({ steps, repoUrl }: Props) {
+export default function CliProfileExplorer({ steps }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
 
@@ -69,7 +68,7 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
       className="space-y-6"
       aria-label="ignition-kit CLI profile explorer"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+      <div className="border-b border-line pb-4">
         <div className="space-y-1">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
             Interactive Profile Explorer
@@ -82,18 +81,6 @@ export default function CliProfileExplorer({ steps, repoUrl }: Props) {
             to preview copied files and bootstrap command.
           </p>
         </div>
-
-        {repoUrl && (
-          <a
-            href={repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3.5 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-accent-text/60 hover:bg-surface-hover"
-          >
-            <span>View on GitHub</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        )}
       </div>
 
       <div

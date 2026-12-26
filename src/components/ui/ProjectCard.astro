@@ -10,7 +10,6 @@ interface Props {
 
 const { project, indexLabel, variant = 'default' } = Astro.props;
 const isCompact = variant === 'compact';
-const isShowcaseOnly = project.sourceVisibility === 'showcase-only';
 const leadImage = !isCompact
   ? (project.walkthroughSteps[0]?.images[0] ?? null)
   : null;
@@ -52,8 +51,8 @@ const actionLabel =
           )}
         </div>
 
-        {isShowcaseOnly ? (
-          <Badge tone="warn">Public Showcase · Core Source Private</Badge>
+        {project.liveUrl ? (
+          <Badge tone="emerald">Live Demo</Badge>
         ) : project.detailTier === 'walkthrough' ? (
           <Badge tone="emerald">Guided Walkthrough</Badge>
         ) : (

@@ -64,7 +64,7 @@ export const projectSchema = defineType({
         list: [
           { title: 'Public Source', value: 'public' },
           {
-            title: 'Public Showcase · Core Source Private',
+            title: 'Live Showcase',
             value: 'showcase-only',
           },
         ],
@@ -86,7 +86,7 @@ export const projectSchema = defineType({
     }),
     defineField({
       name: 'updatedAt',
-      title: 'Last Updated (YYYY-MM-DD)',
+      title: 'Project Date (YYYY-MM-DD)',
       type: 'date',
     }),
     defineField({

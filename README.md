@@ -4,7 +4,7 @@ Personal portfolio for Donald Obeso (Cebu, Philippines) built with **Astro 7**, 
 
 - Compact projects table featuring live demos and guided walkthroughs (KleenTech guest walkthrough video + 5-role screenshot inspector, `ignition-kit` CLI profile explorer), plus concise cards for academic builds (`StudySync`, `Pet Adoption System`).
 - Dual-theme Emerald Atelier design (Dark default + Light toggle) with zero-FOUC theme initialization (`/theme-init.js`).
-- Editable content via `/studio` (`siteProfile`, `stackGroup`, `project`) with standard edge `Cache-Control` caching (`s-maxage=300, stale-while-revalidate=86400`). All `@sanity/client` imports stay isolated in `src/lib/content/sanity.ts`.
+- Editable content via `/studio` (`siteProfile`, `stackGroup`, `project`) with immediate reload freshness (`Cache-Control: public, max-age=0, must-revalidate`, `CDN-Cache-Control: no-store`, and `useCdn: false`). All `@sanity/client` imports stay isolated in `src/lib/content/sanity.ts`.
 
 ## Local Setup
 

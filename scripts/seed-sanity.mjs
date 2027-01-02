@@ -230,7 +230,7 @@ async function runSeed() {
   }
 }
 
-if (!process.env.VITEST) {
+if (!process.env.VITEST && process.env.SANITY_SEED_IMPORT_ONLY !== 'true') {
   runSeed().catch((err) => {
     console.error(err);
     process.exit(1);

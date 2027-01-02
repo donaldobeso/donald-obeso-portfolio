@@ -54,22 +54,36 @@ const tableProjects: TableProject[] = projects.map((project) => ({
         </span>
       </div>
 
-      <div class="space-y-4">
-        <p class="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
-          {profile.role}
-        </p>
-        <h1 class="font-display text-5xl font-semibold leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-[4.5rem]">
-          {lastName ? (
-            <>
-              {firstName} <span class="text-accent-text">{lastName}.</span>
-            </>
-          ) : (
-            profile.name
-          )}
-        </h1>
-        <p class="max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-          {profile.bio}
-        </p>
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div class="min-w-0 space-y-4">
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
+            {profile.role}
+          </p>
+          <h1 class="font-display text-5xl font-semibold leading-[1.03] tracking-tight text-ink sm:text-6xl lg:text-[4.5rem]">
+            {lastName ? (
+              <>
+                {firstName} <span class="text-accent-text">{lastName}.</span>
+              </>
+            ) : (
+              profile.name
+            )}
+          </h1>
+          <p class="max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+            {profile.bio}
+          </p>
+        </div>
+
+        {avatarUrl && (
+          <div class="shrink-0">
+            <img
+              src={avatarUrl}
+              alt={profile.name}
+              width="128"
+              height="128"
+              class="h-24 w-24 rounded-full border-2 border-accent-text/40 bg-surface-alt object-cover object-top shadow-lg ring-4 ring-accent-soft sm:h-28 sm:w-28"
+            />
+          </div>
+        )}
       </div>
 
       <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -135,7 +149,7 @@ const tableProjects: TableProject[] = projects.map((project) => ({
                   alt={profile.name}
                   width="64"
                   height="64"
-                  class="h-14 w-14 shrink-0 rounded-full border border-line-strong object-cover"
+                  class="h-16 w-16 shrink-0 rounded-full border border-line-strong object-cover ring-2 ring-accent/20"
                 />
               )}
               <h2 class="font-display text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl">

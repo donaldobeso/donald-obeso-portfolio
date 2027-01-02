@@ -292,7 +292,7 @@ export async function fetchSanityPortfolio(
 ): Promise<PortfolioData | null> {
   const client = createClient({
     ...config,
-    useCdn: true,
+    useCdn: false,
     perspective: 'published',
   });
 

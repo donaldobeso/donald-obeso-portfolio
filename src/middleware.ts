@@ -18,10 +18,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   if (response.status < 400 && !pathname.startsWith('/_astro/')) {
-    response.headers.set(
-      'Cache-Control',
-      'public, max-age=0, s-maxage=300, stale-while-revalidate=86400',
-    );
+    response.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+    response.headers.set('CDN-Cache-Control', 'no-store');
   }
 
   return response;

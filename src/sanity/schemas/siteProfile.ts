@@ -27,6 +27,8 @@ export const siteProfileSchema = defineType({
       name: 'availability',
       title: 'Availability Status',
       type: 'string',
+      description:
+        'Shown inside the Contact section at the bottom of the page.',
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -40,6 +42,8 @@ export const siteProfileSchema = defineType({
       title: 'Short Bio',
       type: 'text',
       rows: 4,
+      description:
+        'Shown directly below your name at the top of the home page.',
       validation: (rule) => rule.required(),
     }),
     defineField({

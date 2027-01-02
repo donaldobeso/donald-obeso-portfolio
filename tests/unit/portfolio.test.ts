@@ -488,4 +488,20 @@ describe('vercel.json security headers', () => {
       expect(getHeader(studioRoute, 'Cache-Control')).toBe('private, no-store');
     }
   });
+
+  it('keeps Sanity-backed SSR routes fresh without stale edge HTML caching', () => {
+    const middlewareSrc = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/middleware.ts'),
+      'utf8',
+    );
+    expect(middlewareSrc).not.toContain('s-maxage');
+    expect(middlewareSrc).not.toContain('stale-while-revalidate');
+    expect(middlewareSrc).toContain("'CDN-Cache-Control', 'no-store'");
+
+    const sanitySrc = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/lib/content/sanity.ts'),
+      'utf8',
+    );
+    expect(sanitySrc).toContain('useCdn: false');
+  });
 });

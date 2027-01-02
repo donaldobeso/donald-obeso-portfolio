@@ -266,7 +266,7 @@ test('home page shows clean hero, 2 LIVE radar, About Me, compact Projects table
 
 test('dark and light theme toggle restores Option A dark, elevates light floating pill, and persists', async ({
   page,
-}) => {
+}, testInfo) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
@@ -275,25 +275,103 @@ test('dark and light theme toggle restores Option A dark, elevates light floatin
   );
   expect(darkBg).toBe('rgb(7, 11, 10)');
 
+  const darkGlowState = await page.evaluate(() => {
+    const ambient = document.querySelector('.ambient-glow-layer');
+    const cursor = document.querySelector('[data-cursor-glow]');
+    const mainEl = document.getElementById('main-content');
+    const aStyle = ambient ? window.getComputedStyle(ambient) : null;
+    const cStyle = cursor ? window.getComputedStyle(cursor) : null;
+    const mStyle = mainEl ? window.getComputedStyle(mainEl) : null;
+    return {
+      ambientZ: aStyle?.zIndex,
+      cursorZ: cStyle?.zIndex,
+      mainZ: mStyle?.zIndex,
+      ambientPE: aStyle?.pointerEvents,
+      cursorPE: cStyle?.pointerEvents,
+    };
+  });
+  expect(darkGlowState).toEqual({
+    ambientZ: '2',
+    cursorZ: '2',
+    mainZ: '1',
+    ambientPE: 'none',
+    cursorPE: 'none',
+  });
+
+  const isDesktop = testInfo.project.name === 'desktop';
+  if (isDesktop) {
+    await page.mouse.move(420, 340);
+    await page.waitForTimeout(80);
+    const cursorAfterDarkMove = await page.evaluate(() => {
+      const el = document.querySelector('[data-cursor-glow]');
+      return el instanceof HTMLElement
+        ? {
+            x: el.style.getPropertyValue('--cursor-x'),
+            y: el.style.getPropertyValue('--cursor-y'),
+          }
+        : null;
+    });
+    expect(cursorAfterDarkMove).toEqual({ x: '420px', y: '340px' });
+  }
+
   const toggle = page.locator('[data-theme-toggle]');
   await toggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
 
+  if (isDesktop) {
+    await page.mouse.move(540, 260);
+    await page.waitForTimeout(80);
+  }
   const lightStyles = await page.evaluate(() => {
     const bodyBg = window.getComputedStyle(document.body).backgroundColor;
     const nav = document.querySelector('[data-floating-nav]');
     const navBg = nav ? window.getComputedStyle(nav).backgroundColor : '';
-    return { bodyBg, navBg };
+    const glow = document.querySelector('[data-cursor-glow]');
+    const glowToken = window
+      .getComputedStyle(document.documentElement)
+      .getPropertyValue('--theme-cursor-glow')
+      .trim();
+    return {
+      bodyBg,
+      navBg,
+      glowToken,
+      cursorX:
+        glow instanceof HTMLElement
+          ? glow.style.getPropertyValue('--cursor-x')
+          : undefined,
+      cursorY:
+        glow instanceof HTMLElement
+          ? glow.style.getPropertyValue('--cursor-y')
+          : undefined,
+    };
   });
   expect(lightStyles.bodyBg).toBe('rgb(238, 243, 240)');
   expect(lightStyles.navBg).not.toBe(lightStyles.bodyBg);
+  expect(lightStyles.glowToken).not.toBe('');
+  if (isDesktop) {
+    expect(lightStyles.cursorX).toBe('540px');
+    expect(lightStyles.cursorY).toBe('260px');
+  }
 
   await assertNoOverflowOrClippedFrames(page, '/ (light)');
 
   await page.locator('#work a[href="/projects"]').click();
   await expect(page).toHaveURL(/\/projects$/);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  if (isDesktop) {
+    const persistedCursor = await page.evaluate(() => {
+      const glow = document.querySelector('[data-cursor-glow]');
+      return glow instanceof HTMLElement
+        ? {
+            x: glow.style.getPropertyValue('--cursor-x'),
+            y: glow.style.getPropertyValue('--cursor-y'),
+          }
+        : null;
+    });
+    expect(persistedCursor?.x).toMatch(/^\d+(\.\d+)?px$/);
+    expect(persistedCursor?.y).toMatch(/^\d+(\.\d+)?px$/);
+  }
 
   await page.reload({ waitUntil: 'networkidle' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');

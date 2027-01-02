@@ -99,22 +99,29 @@
     const finePointer = window.matchMedia('(pointer: fine)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let rafId = 0;
+    let hasCursor = false;
     let nextX = 0;
     let nextY = 0;
+
+    const applyCursorGlow = () => {
+      if (!hasCursor || !finePointer.matches || reducedMotion.matches) return;
+      const glow = document.querySelector('[data-cursor-glow]');
+      if (!glow) return;
+      glow.style.setProperty('--cursor-x', `${nextX}px`);
+      glow.style.setProperty('--cursor-y', `${nextY}px`);
+    };
 
     window.addEventListener(
       'pointermove',
       (event) => {
         if (!finePointer.matches || reducedMotion.matches) return;
+        hasCursor = true;
         nextX = event.clientX;
         nextY = event.clientY;
         if (rafId) return;
         rafId = window.requestAnimationFrame(() => {
           rafId = 0;
-          const glow = document.querySelector('[data-cursor-glow]');
-          if (!glow) return;
-          glow.style.setProperty('--cursor-x', `${nextX}px`);
-          glow.style.setProperty('--cursor-y', `${nextY}px`);
+          applyCursorGlow();
         });
       },
       { passive: true },
@@ -132,10 +139,12 @@
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
       syncThemeButtons(getCurrentTheme());
+      applyCursorGlow();
     });
 
     document.addEventListener('astro:page-load', () => {
       syncThemeButtons(getCurrentTheme());
+      applyCursorGlow();
       initScrollReveals();
     });
   }

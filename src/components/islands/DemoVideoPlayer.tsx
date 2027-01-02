@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'motion/react';
-import { Play } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import type { ProjectDemoVideo } from '@/lib/content/types';
 
@@ -25,23 +25,40 @@ export default function DemoVideoPlayer({
     });
   }, [prefersReducedMotion]);
 
+  const displayHost = liveUrl
+    ? liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+    : null;
+
   return (
     <section
       aria-label={`${projectTitle} live walkthrough video`}
       className="space-y-3"
     >
       <div className="media-bezel overflow-hidden rounded-xl shadow-2xl">
-        <div className="flex items-center gap-2 border-b border-bezel-line px-4 py-2.5 font-mono text-[11px] text-bezel-muted">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-bezel-line px-4 py-2.5 font-mono text-[11px] text-bezel-muted">
           <Play
             className="h-3.5 w-3.5 shrink-0 text-[#34d399]"
             aria-hidden="true"
           />
-          <span className="truncate uppercase tracking-[0.12em] text-bezel-ink">
+          <span className="uppercase tracking-[0.12em] text-bezel-ink">
             Live Guest Walkthrough
-            {liveUrl
-              ? ` · ${liveUrl.replace(/^https:\/\//, '').replace(/\/$/, '')}`
-              : ''}
           </span>
+          {liveUrl && displayHost && (
+            <>
+              <span aria-hidden="true" className="text-bezel-muted">
+                ·
+              </span>
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-w-0 items-center gap-1 font-medium text-[#34d399] underline decoration-[#34d399]/75 underline-offset-4 transition-colors hover:text-[#6ee7b7] hover:decoration-[#6ee7b7]"
+              >
+                <span className="truncate">{displayHost}</span>
+                <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+              </a>
+            </>
+          )}
         </div>
 
         <video

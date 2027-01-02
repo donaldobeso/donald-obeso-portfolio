@@ -396,7 +396,16 @@ test('KleenTech loads guest video + all 10 WebP images and supports keyboard nav
   await expect(page.getByText('2026-11-15', { exact: true })).toBeVisible();
   await expect(
     page.locator('a[href="https://kleentechcapstone.vercel.app/"]'),
-  ).toHaveCount(1);
+  ).toHaveCount(2);
+  const videoHostLink = page.locator(
+    'section[aria-label*="live walkthrough video"] a[href="https://kleentechcapstone.vercel.app/"]',
+  );
+  await expect(videoHostLink).toBeVisible();
+  await expect(videoHostLink).toHaveText('kleentechcapstone.vercel.app');
+  const videoLinkUnderline = await videoHostLink.evaluate(
+    (el) => window.getComputedStyle(el).textDecorationLine,
+  );
+  expect(videoLinkUnderline).toContain('underline');
   await expect(
     page.locator('a[href*="Kleentech-Auto-Detailing-Multi-Branch-Operations"]'),
   ).toHaveCount(1);

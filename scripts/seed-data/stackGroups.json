@@ -2,7 +2,7 @@
   {
     "order": 1,
     "label": "Languages & Web",
-    "rationale": "Frontend languages and frameworks used across web applications and this portfolio.",
+    "rationale": "Websites, interfaces & interactive web apps",
     "tools": [
       "TypeScript",
       "JavaScript",
@@ -16,7 +16,7 @@
   {
     "order": 2,
     "label": "Backend, Data & .NET",
-    "rationale": "Databases, edge functions, and .NET platforms across web, mobile, and desktop systems.",
+    "rationale": "Databases, business logic & .NET apps",
     "tools": [
       "Supabase",
       "PostgreSQL 17",
@@ -30,7 +30,7 @@
   {
     "order": 3,
     "label": "Dev Tools & Cloud",
-    "rationale": "Version control, hosting, CMS, automated testing, and AI-assisted development tooling.",
+    "rationale": "Testing, hosting, content editing & delivery",
     "tools": [
       "Git / GitHub",
       "GitHub Actions",
@@ -44,7 +44,7 @@
   {
     "order": 4,
     "label": "Productivity & General",
-    "rationale": "Everyday office, research, troubleshooting, and documentation tools.",
+    "rationale": "Office workflows, research & tech support",
     "tools": [
       "Google Workspace",
       "Microsoft Office",

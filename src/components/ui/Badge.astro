@@ -16,7 +16,7 @@ const toneClasses: Record<NonNullable<Props['tone']>, string> = {
 ---
 
 <span
-  class={`inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium leading-4 tracking-wide ${toneClasses[tone]} ${className}`}
+  class={`inline-flex items-center rounded-md border px-2.5 py-0.5 font-mono text-xs font-medium leading-4 tracking-wide ${toneClasses[tone]} ${className}`}
 >
   <slot />
 </span>

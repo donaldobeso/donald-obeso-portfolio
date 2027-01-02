@@ -1,5 +1,5 @@
 ---
-import Badge from '@/components/ui/Badge.astro';
+import TechBadge from '@/components/ui/TechBadge.astro';
 import type { ProjectStackGroup } from '@/lib/content/types';
 
 interface Props {
@@ -11,7 +11,7 @@ const { groups } = Astro.props;
 
 {groups.length > 0 && (
   <section class="space-y-5">
-    <div class="border-b border-line pb-3">
+    <div data-reveal class="border-b border-line pb-3">
       <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
         Architecture &amp; Stack Decisions
       </p>
@@ -22,7 +22,11 @@ const { groups } = Astro.props;
 
     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
       {groups.map((group, idx) => (
-        <article class="atelier-panel flex min-w-0 flex-col justify-between rounded-xl p-5">
+        <article
+          data-reveal
+          data-reveal-delay={String((idx % 3) + 1)}
+          class="atelier-panel flex min-w-0 flex-col justify-between rounded-xl p-5"
+        >
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-2">
               <h3 class="font-display text-lg font-semibold leading-snug tracking-tight text-ink">
@@ -37,9 +41,9 @@ const { groups } = Astro.props;
             </p>
           </div>
 
-          <div class="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-3">
+          <div class="mt-4 flex flex-wrap gap-2 border-t border-line pt-3">
             {group.tools.map((tool) => (
-              <Badge tone="neutral">{tool}</Badge>
+              <TechBadge label={tool} tone="neutral" />
             ))}
           </div>
         </article>

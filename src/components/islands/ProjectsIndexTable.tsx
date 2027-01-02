@@ -48,7 +48,7 @@ export default function ProjectsIndexTable({ projects }: Props) {
       <div className="overflow-hidden border-y border-line">
         <div
           aria-hidden="true"
-          className="hidden grid-cols-12 gap-4 border-b border-line bg-surface-alt/55 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted md:grid"
+          className="hidden grid-cols-12 gap-4 border-b border-line bg-surface-alt/55 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted md:grid"
         >
           <span className="col-span-1">ID</span>
           <span className="col-span-6">Project</span>
@@ -115,7 +115,7 @@ export default function ProjectsIndexTable({ projects }: Props) {
                         {project.title}
                       </h3>
                       {badge.isLive ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-text/40 bg-accent-soft px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-accent-text">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-text/40 bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-accent-text">
                           <span
                             aria-hidden="true"
                             className="status-pulse relative h-1.5 w-1.5 rounded-full bg-accent"
@@ -123,7 +123,7 @@ export default function ProjectsIndexTable({ projects }: Props) {
                           {badge.label}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center rounded-full border border-line bg-surface-alt px-2 py-0.5 font-mono text-[10px] font-medium tracking-wider text-ink-muted">
+                        <span className="inline-flex items-center rounded-full border border-line bg-surface-alt px-2 py-0.5 font-mono text-[11px] font-medium tracking-wider text-ink-muted">
                           {badge.label}
                         </span>
                       )}
@@ -176,7 +176,7 @@ export default function ProjectsIndexTable({ projects }: Props) {
               height={activePreviewProject.previewImage.height}
               className="aspect-video w-full object-cover object-top"
             />
-            <div className="flex items-center justify-between gap-2 border-t border-bezel-line px-3 py-2 font-mono text-[10px] text-bezel-ink">
+            <div className="flex items-center justify-between gap-2 border-t border-bezel-line px-3 py-2 font-mono text-[11px] text-bezel-ink">
               <span className="truncate">
                 Guest video &amp; 5-role walkthrough
               </span>

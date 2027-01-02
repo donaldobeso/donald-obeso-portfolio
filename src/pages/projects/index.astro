@@ -74,29 +74,39 @@ const groups = [
     </div>
   </section>
 
-  <div class="mx-auto max-w-5xl space-y-12 px-4 py-12 sm:px-6 sm:py-14">
-    {groups.map((group) => (
-      <section id={group.key} class="scroll-mt-20">
-        <SectionHeader
-          eyebrow={group.eyebrow}
-          title={group.title}
-          description={group.description}
-        >
-          <Badge slot="action" tone="neutral">
-            {group.items.length} {group.items.length === 1 ? 'Item' : 'Items'}
-          </Badge>
-        </SectionHeader>
+  <div>
+    {groups.map((group, groupIdx) => (
+      <section
+        id={group.key}
+        class={`scroll-mt-20 border-b border-line last:border-b-0 ${
+          groupIdx % 2 === 0 ? 'section-band-tinted' : ''
+        }`}
+      >
+        <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
+          <div data-reveal>
+            <SectionHeader
+              eyebrow={group.eyebrow}
+              title={group.title}
+              description={group.description}
+            >
+              <Badge slot="action" tone="neutral">
+                {group.items.length}{' '}
+                {group.items.length === 1 ? 'Item' : 'Items'}
+              </Badge>
+            </SectionHeader>
+          </div>
 
-        <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {group.items.map((project, idx) => (
-            <ProjectCard
-              project={project}
-              indexLabel={String(idx + 1).padStart(2, '0')}
-              variant={
-                project.detailTier === 'walkthrough' ? 'default' : 'compact'
-              }
-            />
-          ))}
+          <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {group.items.map((project, idx) => (
+              <ProjectCard
+                project={project}
+                indexLabel={String(idx + 1).padStart(2, '0')}
+                variant={
+                  project.detailTier === 'walkthrough' ? 'default' : 'compact'
+                }
+              />
+            ))}
+          </div>
         </div>
       </section>
     ))}

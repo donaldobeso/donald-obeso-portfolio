@@ -2,8 +2,8 @@
   {
     "slug": "ignition-kit",
     "title": "ignition-kit",
-    "summary": "Cross-harness AI engineering starter kit with 19 reusable skills, zero-dependency project bootstrapping, 4-stage verification pipelines, and a monitored tool radar.",
-    "tagline": "Zero-dependency AI engineering starter kit with 19 modular skills across 7 CLI profiles.",
+    "summary": "Reusable project starter toolkit that sets up coding standards, security checks, and guided workflows for new software projects in seconds.",
+    "tagline": "Sets up clean project templates, security checks, and guided AI workflows in seconds.",
     "category": "open-source",
     "detailTier": "walkthrough",
     "sourceVisibility": "public",
@@ -242,8 +242,8 @@
   {
     "slug": "kleentech",
     "title": "KleenTech Multi-Branch Operations",
-    "summary": "Multi-branch automotive detailing operations platform built with React 19, TypeScript, Tailwind CSS v4, Supabase (PostgreSQL 17 + RLS), Deno Edge Functions, and PayMongo across five roles.",
-    "tagline": "Multi-branch auto detailing web app with 5 user roles, booking wizard, and PayMongo payments.",
+    "summary": "Online booking and daily operations system for a multi-branch auto detailing business — helping customers book services and pay online while staff manage bays, schedules, checklists, and branch reports across five user roles.",
+    "tagline": "Lets customers book and pay online while staff run bays, schedules, and branch reports across 5 roles.",
     "category": "private-system",
     "detailTier": "walkthrough",
     "sourceVisibility": "showcase-only",
@@ -267,8 +267,8 @@
         "tools": ["React 19.2", "TypeScript 6", "Vite 8", "Tailwind CSS v4"]
       },
       {
-        "label": "Backend, Realtime & RLS",
-        "rationale": "Enforces branch isolation and 5-role access boundaries across 29 PostgreSQL tables using Row-Level Security.",
+        "label": "Backend, Realtime & Access Control",
+        "rationale": "Keeps each branch's data separated and enforces strict permissions for all five staff and customer roles.",
         "tools": [
           "Supabase",
           "PostgreSQL 17",
@@ -279,7 +279,7 @@
       },
       {
         "label": "Payments, Edge & Testing",
-        "rationale": "Handles PayMongo webhooks, Turnstile guest verification, VAPID push notifications, and desktop + mobile E2E checks.",
+        "rationale": "Handles verified PayMongo payments, guest booking checks, push notifications, and desktop + mobile end-to-end tests.",
         "tools": [
           "Deno Edge Functions",
           "PayMongo",
@@ -297,7 +297,7 @@
         "caption": "Landing page, 5-step multi-service booking wizard across 10 services and 5 vehicle tiers, live appointment tracking, vehicle garage, and tiered club plans.",
         "highlights": [
           "Bundles 1 to 4 detailing services with car-only filtering for motorcycles",
-          "Registered garage owners plus passwordless guest checkout with SHA-256 tracking links",
+          "Registered garage owners plus passwordless guest checkout with private tracking links",
           "Tier-scaled pricing, deposits (₱100–₱500), and 3-tier sliding cancellation rules"
         ],
         "images": [
@@ -386,7 +386,7 @@
         "title": "Branch Operations & Shift Matrix",
         "caption": "Branch-scoped console coordinating multi-technician crew dispatch, weekly shift templates, schedule overrides, and tier pricing requests.",
         "highlights": [
-          "Restricted strictly to the manager's assigned branch via PostgreSQL RLS",
+          "Restricted strictly to the manager's assigned branch so teams only see their own data",
           "Manages weekly shift templates, leave approvals, and daily routines",
           "Submits localized tier price proposals for Super Admin review"
         ],
@@ -404,11 +404,11 @@
         "index": 5,
         "label": "05 Super Admin",
         "title": "Executive Governance & Financial Ledger",
-        "caption": "Cross-branch console managing branch setup, master service and subscription catalogs, global payment ledgers, and immutable audit logs.",
+        "caption": "Cross-branch console managing branch setup, master service and subscription catalogs, payment reports, and activity history.",
         "highlights": [
-          "Add, edit, or remove branches across a single shared multi-branch database",
-          "Maintains master service catalog, club plans, and cross-branch revenue ledger",
-          "Tracks privileged actions inside immutable audit_logs with IP allowlisting"
+          "Add, edit, or remove branches across a single shared multi-branch platform",
+          "Maintains master service catalog, club plans, and cross-branch revenue reports",
+          "Records sensitive admin changes in a tamper-resistant activity history"
         ],
         "images": [
           {
@@ -431,11 +431,11 @@
       {
         "type": "heading",
         "level": 2,
-        "text": "Scope & Private Core"
+        "text": "What It Solves"
       },
       {
         "type": "paragraph",
-        "text": "KleenTech is a client-based capstone platform engineered for a 4-branch automotive detailing network across Cebu (configurable by Super Admins). The public repository shares documentation, TypeScript domain contracts, and screenshots while application source code stays private."
+        "text": "KleenTech replaces manual spreadsheets and chat-based scheduling for a multi-branch automotive detailing business in Cebu. Customers book and pay online, receptionists assign bays in real time, technicians follow digital checklists, and managers oversee daily operations from one system."
       },
       {
         "type": "heading",
@@ -445,24 +445,24 @@
       {
         "type": "list",
         "items": [
-          "5-step booking wizard covering 10 detailing services and 5 vehicle tiers with duration multipliers (0.6x–1.8x)",
-          "Dual-gate bay capacity engine, Haversine branch discovery with Leaflet previews, and Lead/Co-Technician dispatch",
+          "5-step booking wizard covering 10 detailing services and 5 vehicle tiers with scaled service times",
+          "Prevents double-booked bays, helps customers find the nearest branch on a map, and coordinates detailing crews",
           "30-day tiered club subscriptions, 2-strike no-show tracking, and pardon appeal workflows",
-          "Dual-channel real-time notifications across Supabase Realtime and Web Push VAPID"
+          "Instant live updates inside the app and browser push notifications for booking changes"
         ]
       },
       {
         "type": "heading",
         "level": 2,
-        "text": "Database & Security Guardrails"
+        "text": "Reliability & Access Controls"
       },
       {
         "type": "list",
         "items": [
-          "PostgreSQL 17 Row-Level Security (RLS) enabled across all 29 tables in public",
-          "Database triggers block client-side tampering with role, branch_id, totals, and vehicle-tier compatibility",
-          "PayMongo webhook verification using HMAC-SHA256 inside Deno Edge Functions",
-          "Atomic SECURITY DEFINER RPC locks for booking slots, 5-attempt/15-min login lockouts, and staff IP allowlisting"
+          "Strict per-role and per-branch access rules enforced on the server, not just the browser",
+          "Server-side checks validate pricing, service compatibility, and user permissions on every booking",
+          "Verified PayMongo payment callbacks confirm deposits automatically before updating appointments",
+          "Atomic slot locking prevents overlapping bookings, paired with rate-limited login protection and staff access controls"
         ]
       }
     ]
@@ -470,8 +470,8 @@
   {
     "slug": "studysync",
     "title": "StudySync",
-    "summary": "Cross-platform .NET MAUI student productivity app featuring smart daily/weekly scheduling, Firebase Auth & Firestore cloud sync, offline SQLite fallback, and local reminder notifications.",
-    "tagline": "Cross-platform .NET MAUI student planner with Firebase sync and offline SQLite fallback.",
+    "summary": "Student study planner app for phones and desktops that organizes daily and weekly schedules, sends reminder alerts, syncs across devices in the cloud, and keeps working offline.",
+    "tagline": "Organizes student schedules with reminders, cloud sync across devices, and offline access.",
     "category": "open-source",
     "detailTier": "compact",
     "sourceVisibility": "public",
@@ -489,8 +489,8 @@
   {
     "slug": "pet-adoption-system-vb-net",
     "title": "Pet Adoption System",
-    "summary": "Windows Forms (.NET 8) desktop application in Visual Basic .NET backed by MySQL with Admin, Staff, and Adopter roles, SMTP email verification, and SHA-256 password hashing.",
-    "tagline": "Windows Forms (.NET 8) desktop app in VB.NET with MySQL and role-based workflows.",
+    "summary": "Desktop shelter management app that helps admins, staff, and adopters manage pet listings, adoption requests, email verification, and user accounts from one database.",
+    "tagline": "Desktop shelter app for managing pet listings, adoption requests, and staff workflows.",
     "category": "open-source",
     "detailTier": "compact",
     "sourceVisibility": "public",

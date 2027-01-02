@@ -5,6 +5,7 @@ import ScreenshotWalkthrough from '@/components/islands/ScreenshotWalkthrough';
 import SafeBlockRenderer from '@/components/projects/SafeBlockRenderer.astro';
 import StackRationale from '@/components/projects/StackRationale.astro';
 import Badge from '@/components/ui/Badge.astro';
+import TechBadge from '@/components/ui/TechBadge.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProjectBySlug } from '@/lib/content';
 import { sanitizeUrl } from '@/lib/security/sanitize';
@@ -138,9 +139,9 @@ const metadataRows = [
         )}
 
         {project.tags.length > 0 && (
-          <div class="flex flex-wrap gap-1.5 pt-1">
+          <div class="flex flex-wrap gap-2 pt-1">
             {project.tags.map((tag) => (
-              <Badge tone="emerald">{tag}</Badge>
+              <TechBadge label={tag} tone="emerald" />
             ))}
           </div>
         )}
@@ -148,110 +149,121 @@ const metadataRows = [
     </div>
   </section>
 
-  <div class="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-14">
-    {project.demoVideo && (
-      <div>
-        <DemoVideoPlayer
-          client:idle
-          demoVideo={project.demoVideo}
-          liveUrl={safeLiveUrl}
-          projectTitle={project.title}
-        />
-      </div>
-    )}
+  <section class="section-band-tinted border-b border-line">
+    <div class="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 sm:py-14">
+      {project.demoVideo && (
+        <div data-reveal>
+          <DemoVideoPlayer
+            client:idle
+            demoVideo={project.demoVideo}
+            liveUrl={safeLiveUrl}
+            projectTitle={project.title}
+          />
+        </div>
+      )}
 
-    {project.detailTier === 'walkthrough' && hasImages ? (
-      <div>
-        <ScreenshotWalkthrough
-          client:idle
-          steps={project.walkthroughSteps}
-          projectTitle={project.title}
-        />
-      </div>
-    ) : project.detailTier === 'walkthrough' && hasSnippets ? (
-      <div>
-        <CliProfileExplorer client:visible steps={project.walkthroughSteps} />
-      </div>
-    ) : (
-      <section
-        aria-label="Project overview"
-        class="atelier-panel rounded-xl p-6 sm:p-8"
-      >
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
-          Repository Snapshot
-        </p>
-        <h2 class="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">
-          Technical Summary
-        </h2>
+      {project.detailTier === 'walkthrough' && hasImages ? (
+        <div data-reveal>
+          <ScreenshotWalkthrough
+            client:idle
+            steps={project.walkthroughSteps}
+            projectTitle={project.title}
+          />
+        </div>
+      ) : project.detailTier === 'walkthrough' && hasSnippets ? (
+        <div data-reveal>
+          <CliProfileExplorer client:visible steps={project.walkthroughSteps} />
+        </div>
+      ) : (
+        <section
+          aria-label="Project overview"
+          data-reveal
+          class="atelier-panel rounded-xl p-6 sm:p-8"
+        >
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
+            Repository Snapshot
+          </p>
+          <h2 class="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">
+            Technical Summary
+          </h2>
 
-        <dl class="mt-6 grid grid-cols-1 gap-5 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4">
-          {metadataRows.map((row) => (
-            <div class="min-w-0 space-y-1">
-              <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-                {row.label}
-              </dt>
-              <dd class="text-sm font-semibold text-ink">{row.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        {project.tags.length > 0 && (
-          <div class="mt-6 flex flex-wrap gap-1.5 border-t border-line pt-5">
-            {project.tags.map((tag) => (
-              <Badge tone="neutral">{tag}</Badge>
+          <dl class="mt-6 grid grid-cols-1 gap-5 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4">
+            {metadataRows.map((row) => (
+              <div class="min-w-0 space-y-1">
+                <dt class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
+                  {row.label}
+                </dt>
+                <dd class="text-sm font-semibold text-ink">{row.value}</dd>
+              </div>
             ))}
-          </div>
-        )}
-      </section>
-    )}
+          </dl>
 
-    {project.caseStudyBlocks.length > 0 && (
-      <section class="border-t border-line pt-10">
+          {project.tags.length > 0 && (
+            <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-5">
+              {project.tags.map((tag) => (
+                <TechBadge label={tag} tone="neutral" />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+    </div>
+  </section>
+
+  {project.caseStudyBlocks.length > 0 && (
+    <section class="border-b border-line">
+      <div data-reveal class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
         <SafeBlockRenderer blocks={project.caseStudyBlocks} />
-      </section>
-    )}
+      </div>
+    </section>
+  )}
 
-    {project.stackGroups.length > 0 && (
-      <section class="border-t border-line pt-10">
+  {project.stackGroups.length > 0 && (
+    <section class="section-band-tinted border-b border-line">
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
         <StackRationale groups={project.stackGroups} />
-      </section>
-    )}
+      </div>
+    </section>
+  )}
 
-    {(prevProject || nextProject) && (
-      <nav
-        aria-label="Adjacent projects"
-        class="grid grid-cols-1 gap-4 border-t border-line pt-10 sm:grid-cols-2"
-      >
-        {prevProject ? (
-          <a
-            href={`/projects/${prevProject.slug}`}
-            class="atelier-panel group rounded-xl p-5 transition-colors hover:border-accent-text/60"
-          >
-            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-              ← Previous Project
-            </p>
-            <p class="mt-1 font-display text-lg font-semibold text-ink group-hover:text-accent-text">
-              {prevProject.title}
-            </p>
-          </a>
-        ) : (
-          <div />
-        )}
+  {(prevProject || nextProject) && (
+    <section>
+      <div data-reveal class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
+        <nav
+          aria-label="Adjacent projects"
+          class="grid grid-cols-1 gap-4 sm:grid-cols-2"
+        >
+          {prevProject ? (
+            <a
+              href={`/projects/${prevProject.slug}`}
+              class="atelier-panel group rounded-xl p-5 transition-colors hover:border-accent-text/60"
+            >
+              <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
+                ← Previous Project
+              </p>
+              <p class="mt-1 font-display text-lg font-semibold text-ink group-hover:text-accent-text">
+                {prevProject.title}
+              </p>
+            </a>
+          ) : (
+            <div />
+          )}
 
-        {nextProject && (
-          <a
-            href={`/projects/${nextProject.slug}`}
-            class="atelier-panel group rounded-xl p-5 text-left transition-colors hover:border-accent-text/60 sm:text-right"
-          >
-            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-              Next Project →
-            </p>
-            <p class="mt-1 font-display text-lg font-semibold text-ink group-hover:text-accent-text">
-              {nextProject.title}
-            </p>
-          </a>
-        )}
-      </nav>
-    )}
-  </div>
+          {nextProject && (
+            <a
+              href={`/projects/${nextProject.slug}`}
+              class="atelier-panel group rounded-xl p-5 text-left transition-colors hover:border-accent-text/60 sm:text-right"
+            >
+              <p class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
+                Next Project →
+              </p>
+              <p class="mt-1 font-display text-lg font-semibold text-ink group-hover:text-accent-text">
+                {nextProject.title}
+              </p>
+            </a>
+          )}
+        </nav>
+      </div>
+    </section>
+  )}
 </BaseLayout>

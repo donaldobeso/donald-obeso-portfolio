@@ -29,7 +29,8 @@ function attachErrorListeners(page: Page) {
   page.on('console', (msg) => {
     if (msg.type() === 'error') {
       const text = msg.text();
-      if (!isDevToolbarNoise(text)) {
+      const locationUrl = msg.location().url ?? '';
+      if (!isDevToolbarNoise(text) && !isDevToolbarNoise(locationUrl)) {
         consoleErrors.push(text);
       }
     }
@@ -138,9 +139,9 @@ test('home page shows clean hero, 2 LIVE radar, About Me, compact Projects table
     hero.getByRole('heading', { name: /Donald Obeso/i }),
   ).toBeVisible();
   await expect(
-    hero.getByText(/entry-level jobs and open to internships/i),
+    hero.getByText(/websites and custom business systems/i),
   ).toBeVisible();
-  await expect(hero.getByText(/virtual assistant/i)).toBeVisible();
+  await expect(hero.getByText(/entry-level roles/i)).toBeVisible();
   await expect(hero.locator('a', { hasText: /^GitHub/i })).toHaveCount(0);
   await expect(hero.locator('a', { hasText: /^Email/i })).toHaveCount(0);
 
@@ -164,6 +165,12 @@ test('home page shows clean hero, 2 LIVE radar, About Me, compact Projects table
   await expect(
     aboutSection.getByText('5 User Roles', { exact: true }),
   ).toBeVisible();
+
+  const helpServices = aboutSection.locator('[data-help-services]');
+  await expect(
+    helpServices.getByRole('heading', { name: 'How I Can Help' }),
+  ).toBeVisible();
+  await expect(helpServices.locator('article')).toHaveCount(3);
 
   const workSection = page.locator('#work');
   await expect(
@@ -318,6 +325,19 @@ test('KleenTech loads guest video + all 10 WebP images and supports keyboard nav
   await expect(
     page.locator('video source[src="/videos/kleentech-walkthrough.mp4"]'),
   ).toHaveCount(1);
+  expect(
+    await page.locator('[data-tech-badge] svg').count(),
+  ).toBeGreaterThanOrEqual(6);
+  const kleentechText = await page.evaluate(() => document.body.innerText);
+  for (const internalDetail of [
+    '29 tables',
+    'audit_logs',
+    'SECURITY DEFINER',
+    'IP allowlisting',
+    '5-attempt',
+  ]) {
+    expect(kleentechText).not.toContain(internalDetail);
+  }
 
   const images = await page.evaluate(() =>
     [
@@ -395,6 +415,29 @@ test('public routes exclude Sanity Studio JS bundles', async ({ request }) => {
       /<script[^>]+src=["'][^"']*\/studio\//i,
     );
   }
+});
+
+test('prefers-reduced-motion keeps scroll-reveal blocks visible immediately', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/', { waitUntil: 'networkidle' });
+
+  const hiddenCount = await page.evaluate(() => {
+    const nodes = document.querySelectorAll('[data-reveal]');
+    let hidden = 0;
+    for (const node of nodes) {
+      if (window.getComputedStyle(node).opacity !== '1') {
+        hidden += 1;
+      }
+    }
+    return { total: nodes.length, hidden };
+  });
+
+  expect(hiddenCount.total).toBeGreaterThan(0);
+  expect(hiddenCount.hidden).toBe(0);
+  await context.close();
 });
 
 for (const theme of ['dark', 'light'] as const) {

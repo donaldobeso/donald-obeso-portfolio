@@ -237,6 +237,19 @@ describe('seed portfolio data', () => {
       expect(studysync?.demoVideo).toBeNull();
       expect(studysync?.summary.toLowerCase()).not.toContain('null');
       expect(studysync?.summary.length).toBeGreaterThan(10);
+
+      const serializedProjects = JSON.stringify(data.projects);
+      for (const internalDetail of [
+        '29 tables',
+        'audit_logs',
+        'SECURITY DEFINER',
+        'IP allowlisting',
+        '5-attempt',
+        'branch_id',
+        'SHA-256 tracking',
+      ]) {
+        expect(serializedProjects).not.toContain(internalDetail);
+      }
     } finally {
       if (prev === undefined) {
         delete process.env.SANITY_USE_SEED_FALLBACK;

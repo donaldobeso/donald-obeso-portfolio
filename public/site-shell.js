@@ -29,6 +29,61 @@
     syncThemeButtons(theme);
   }
 
+  let revealObserver = null;
+
+  function initScrollReveals() {
+    if (revealObserver) {
+      revealObserver.disconnect();
+      revealObserver = null;
+    }
+
+    const targets = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (targets.length === 0) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+      for (const el of targets) {
+        el.classList.remove('reveal-pending');
+        el.classList.add('reveal-in');
+      }
+      return;
+    }
+
+    const revealThreshold = window.innerHeight * 0.92;
+    const pending = [];
+
+    for (const el of targets) {
+      el.classList.remove('reveal-in');
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= revealThreshold) {
+        el.classList.remove('reveal-pending');
+        el.classList.add('reveal-in');
+      } else {
+        el.classList.add('reveal-pending');
+        pending.push(el);
+      }
+    }
+
+    if (pending.length === 0) return;
+
+    revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
+            entry.target.classList.remove('reveal-pending');
+            entry.target.classList.add('reveal-in');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
+    );
+
+    for (const el of pending) {
+      revealObserver.observe(el);
+    }
+  }
+
   if (!window.__portfolioNavBound) {
     window.__portfolioNavBound = true;
 
@@ -65,6 +120,13 @@
       { passive: true },
     );
 
+    document.addEventListener('astro:before-swap', () => {
+      if (revealObserver) {
+        revealObserver.disconnect();
+        revealObserver = null;
+      }
+    });
+
     document.addEventListener('astro:after-swap', () => {
       if (!window.location.hash) {
         window.scrollTo({ top: 0, behavior: 'auto' });
@@ -74,8 +136,10 @@
 
     document.addEventListener('astro:page-load', () => {
       syncThemeButtons(getCurrentTheme());
+      initScrollReveals();
     });
   }
 
   syncThemeButtons(getCurrentTheme());
+  initScrollReveals();
 })();

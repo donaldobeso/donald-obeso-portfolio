@@ -1,5 +1,6 @@
 ---
 import Badge from '@/components/ui/Badge.astro';
+import TechBadge from '@/components/ui/TechBadge.astro';
 import type { ProjectItem } from '@/lib/content/types';
 
 interface Props {
@@ -20,6 +21,7 @@ const actionLabel =
 
 <a
   href={`/projects/${project.slug}`}
+  data-reveal
   class="atelier-panel group relative flex flex-col justify-between overflow-hidden rounded-xl transition-colors duration-200 ease-out hover:border-accent-text/50 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2"
 >
   <slot name="accent" />
@@ -72,9 +74,9 @@ const actionLabel =
       </div>
 
       {!isCompact && project.tags.length > 0 && (
-        <div class="flex flex-wrap gap-1.5 pt-1">
+        <div class="flex flex-wrap gap-2 pt-1">
           {project.tags.slice(0, 4).map((tag) => (
-            <Badge tone="neutral">{tag}</Badge>
+            <TechBadge label={tag} tone="neutral" />
           ))}
         </div>
       )}

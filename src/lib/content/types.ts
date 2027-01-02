@@ -50,6 +50,7 @@ export interface ProfileCredential {
   issuer: string;
   year: string;
   url: string | null;
+  fileUrl: string | null;
 }
 
 export interface ProfileTestimonial {

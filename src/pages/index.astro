@@ -271,8 +271,18 @@ const tableProjects: TableProject[] = projects.map((project) => ({
                 </p>
                 <p class="text-sm text-ink-muted">{cred.issuer}</p>
               </div>
-              <div class="flex items-center gap-4 font-mono text-xs">
+              <div class="flex flex-wrap items-center gap-4 font-mono text-xs">
                 <span class="text-ink-muted">{cred.year}</span>
+                {cred.fileUrl && (
+                  <a
+                    href={cred.fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-accent-text hover:underline"
+                  >
+                    View PDF ↗
+                  </a>
+                )}
                 {cred.url && (
                   <a
                     href={cred.url}

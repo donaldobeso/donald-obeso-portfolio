@@ -41,7 +41,7 @@ const PORTFOLIO_QUERY = `{
     languagesSpoken,
     strengths,
     timeline[]{period, title, organization, kind, summary, highlights},
-    credentials[]{title, issuer, year, url},
+    credentials[]{title, issuer, year, url, "fileUrl": certificateFile.asset->url},
     testimonials[]{quote, author, role}
   },
   "stackGroups": *[_type == "stackGroup"] | order(order asc){
@@ -143,6 +143,7 @@ function mapCredentials(raw: unknown): ProfileCredential[] {
         issuer: asString(record.issuer),
         year: asString(record.year),
         url: sanitizeUrl(asString(record.url, '') || null),
+        fileUrl: sanitizeUrl(asString(record.fileUrl, '') || null),
       } satisfies ProfileCredential;
     })
     .filter((entry): entry is ProfileCredential => entry !== null);

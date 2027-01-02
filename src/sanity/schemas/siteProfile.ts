@@ -183,6 +183,14 @@ export const siteProfileSchema = defineType({
               title: 'Verification URL (Optional)',
               type: 'url',
             }),
+            defineField({
+              name: 'certificateFile',
+              title: 'Certificate PDF (Optional)',
+              type: 'file',
+              options: { accept: 'application/pdf' },
+              description:
+                'Upload your certificate PDF if you want visitors to view or download it.',
+            }),
           ],
         }),
       ],

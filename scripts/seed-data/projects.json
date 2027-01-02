@@ -242,7 +242,7 @@
   {
     "slug": "kleentech",
     "title": "KleenTech Multi-Branch Operations",
-    "summary": "Online booking and multi-branch automotive detailing platform where customers book and pay online while receptionists, technicians, branch managers, and super admins run detailing bays, schedules, checklists, and POS ledgers across five user roles.",
+    "summary": "Multi-branch automotive detailing operations platform built for a 4-branch business (with dynamic Super Admin branch management), coordinating real-time bay allocation, a 5-step customer booking wizard, technician shop-floor execution queues, a cashier POS ledger, and PayMongo payments across five user roles.",
     "tagline": "Multi-branch auto detailing platform with 5 user roles, booking wizard, bay grid, and PayMongo payments.",
     "category": "private-system",
     "detailTier": "walkthrough",
@@ -294,11 +294,11 @@
         "index": 1,
         "label": "01 Customer Portal",
         "title": "Customer Experience & 5-Step Booking",
-        "caption": "Landing page, 5-step multi-service booking wizard across 10 services and 5 vehicle tiers, live appointment tracking, vehicle garage, and tiered club plans.",
+        "caption": "Landing page, 5-step multi-service booking wizard across 10 services and 5 vehicle tiers (Motorcycle / Scooter through Long Truck), live appointment tracking, vehicle garage, and tiered club plans.",
         "highlights": [
-          "Bundles 1 to 4 detailing services with car-only filtering for motorcycles",
-          "Registered garage owners plus passwordless guest checkout with private tracking links",
-          "Tier-scaled pricing, deposits (₱100–₱500), and 3-tier sliding cancellation rules"
+          "Bundles 1 to 4 services for both cars and motorcycles, filtering out car-only packages (Window Tint, Leather Reupholstery, Rustproofing) when a motorcycle is selected",
+          "Registered garage owners plus passwordless guest checkout with Turnstile bot verification and private tracking links",
+          "5-tier vehicle pricing, deposits (₱100–₱500), and 3-tier sliding cancellation rules"
         ],
         "images": [
           {
@@ -408,7 +408,7 @@
         "highlights": [
           "Add, edit, or remove branches across a single shared multi-branch platform",
           "Maintains master service catalog, club plans, and cross-branch revenue ledger",
-          "Records privileged admin changes inside immutable audit logs"
+          "Tracks privileged admin actions inside immutable audit logs"
         ],
         "images": [
           {
@@ -435,7 +435,7 @@
       },
       {
         "type": "paragraph",
-        "text": "KleenTech is a client-based capstone platform engineered for a 4-branch automotive detailing network across Cebu (configurable by Super Admins). The public repository shares documentation, shared TypeScript types, and screenshots while application source code stays private."
+        "text": "KleenTech is a client-based capstone platform engineered for a 4-branch automotive detailing business across Cebu (configurable to add, edit, or delete branches through Super Admin controls). The public repository shares system documentation, shared TypeScript data types, and visual captures while application source code stays private."
       },
       {
         "type": "heading",
@@ -445,10 +445,10 @@
       {
         "type": "list",
         "items": [
-          "5-step booking wizard covering 10 detailing services and 5 vehicle tiers with duration multipliers (0.6x–1.8x)",
-          "Dual-gate bay capacity engine, Haversine branch discovery with Leaflet previews, and Lead/Co-Technician dispatch",
+          "5-step booking wizard covering 10 services and 5 vehicle tiers (Motorcycle / Scooter through Long Truck) with duration multipliers (0.6x–1.8x)",
+          "Dual-gate bay capacity engine, Haversine branch discovery with Leaflet previews, and Lead/Co-Technician crew dispatch",
           "30-day tiered club subscriptions, 2-strike no-show tracking, and pardon appeal workflows",
-          "Dual-channel real-time notifications across Supabase Realtime and Web Push VAPID"
+          "Dual-channel real-time notifications (15 operational events) across Supabase Realtime and Web Push VAPID"
         ]
       },
       {
@@ -461,8 +461,8 @@
         "items": [
           "PostgreSQL 17 Row-Level Security (RLS) enforces strict branch isolation and per-role data boundaries",
           "Database triggers prevent client-side tampering with user roles, branch assignments, totals, and vehicle-tier compatibility",
-          "PayMongo webhook verification using HMAC-SHA256 inside Deno Edge Functions",
-          "Database-level locking prevents conflicting slot bookings, paired with rate-limited login lockout and staff access controls"
+          "PayMongo webhook signature verification using Web Crypto API HMAC-SHA256 inside Deno Edge Functions",
+          "Atomic database-level locking prevents conflicting slot reservations, paired with WebAuthn Passkeys, rate-limited login lockout protection, and staff access controls"
         ]
       }
     ]
@@ -470,8 +470,8 @@
   {
     "slug": "studysync",
     "title": "StudySync",
-    "summary": "Cross-platform .NET MAUI student planner app for daily/weekly schedules with Firebase Auth & Firestore cloud sync, offline SQLite fallback, and local reminder notifications.",
-    "tagline": "Cross-platform .NET MAUI student planner with Firebase sync and offline SQLite fallback.",
+    "summary": "Cross-platform student productivity app built with .NET MAUI (.NET 10) that helps students manage assignments, track subjects, and auto-generate daily and weekly schedules, with Firebase Auth & Firestore cloud sync, local SQLite storage, and local reminder notifications.",
+    "tagline": "Cross-platform .NET MAUI student productivity app for assignments, subjects, smart schedules, and Firebase/SQLite sync.",
     "category": "open-source",
     "detailTier": "compact",
     "sourceVisibility": "public",
@@ -489,8 +489,8 @@
   {
     "slug": "pet-adoption-system-vb-net",
     "title": "Pet Adoption System",
-    "summary": "Windows Forms (.NET 8) desktop shelter management app in Visual Basic .NET backed by MySQL with Admin, Staff, and Adopter roles, SMTP email verification, and SHA-256 password hashing.",
-    "tagline": "Windows Forms (.NET 8) desktop app in VB.NET with MySQL and role-based workflows.",
+    "summary": "Windows Forms (.NET 8) desktop application in Visual Basic .NET and MySQL designed to manage the complete pet adoption workflow — browse and filter pets, submit qualification requests, and process applications across Admin, Staff, and Adopter roles with SMTP email verification and SHA-256 password hashing.",
+    "tagline": "Windows Forms (.NET 8) desktop app in VB.NET with MySQL managing pet listings, adoption requests, and 3 user roles.",
     "category": "open-source",
     "detailTier": "compact",
     "sourceVisibility": "public",

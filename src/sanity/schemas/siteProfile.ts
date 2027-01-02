@@ -174,8 +174,11 @@ export const siteProfileSchema = defineType({
             }),
             defineField({
               name: 'year',
-              title: 'Year',
+              title: 'Date Issued',
               type: 'string',
+              description:
+                'Month, day, and year (or just month/year if that is all the certificate lists).',
+              placeholder: 'January 2, 2027',
               validation: (rule) => rule.required(),
             }),
             defineField({
